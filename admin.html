@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUVIFLICK EARN — Admin Panel</title>
+<style>
+:root{
+ --bg:#080a10;--panel:#11141e;--panel2:#171b28;
+ --border:#252b3a;--text:#f4f5fa;--muted:#8991a5;
+ --accent:#8b5cf6;--green:#22c55e;--red:#ef4444;
+ --orange:#f59e0b;--blue:#38bdf8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#0d1018;border-right:1px solid var(--border);padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 25px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand h2{font-size:16px;letter-spacing:.5px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.nav-label{color:#657087;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:16px 10px 9px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#aab1c2;padding:12px 13px;border-radius:10px;text-align:left;margin:3px 0;font-size:13px;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:#211b38;color:#c4a7ff}
+.nav-btn.active{border-left:3px solid var(--accent)}
+.nav-btn span:first-child{width:20px;text-align:center;font-size:16px}
+.side-bottom{border-top:1px solid var(--border);margin-top:25px;padding-top:16px}
+.main{margin-left:250px;width:calc(100% - 250px);padding:25px 30px 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+.top-left{display:flex;align-items:center;gap:12px}
+.topbar h1{font-size:23px}
+.topbar p{color:var(--muted);font-size:12px;margin-top:5px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.admin-chip{display:flex;align-items:center;gap:9px;padding:8px 12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;font-size:12px}
+.avatar{width:30px;height:30px;border-radius:50%;background:#34245b;display:grid;place-items:center;color:#d9c5ff;font-weight:bold}
+.menu-toggle{display:none;background:var(--panel);color:white;border:1px solid var(--border);padding:9px 12px;border-radius:9px}
+.page{display:none}
+.page.active{display:block}
+.page-heading{margin-bottom:20px}
+.page-heading h2{font-size:19px}
+.page-heading p{color:var(--muted);font-size:12px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#292044}
+.stat-value{font-size:25px;font-weight:800;margin:15px 0 5px}
+.stat-note{color:var(--muted);font-size:11px}
+.green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--orange)}.blue{color:var(--blue)}
+.columns{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-bottom:20px}
+.card h3{font-size:14px;margin-bottom:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick{padding:15px 10px;border:1px solid var(--border);background:var(--panel2);border-radius:12px;color:var(--text);text-align:center;font-size:12px}
+.quick span{display:block;font-size:21px;margin-bottom:8px}
+.quick:hover{border-color:var(--accent)}
+.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
+.activity:last-child{border:0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:4px;flex-shrink:0}
+.activity small{display:block;color:var(--muted);margin-top:5px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px 13px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted);font-weight:600;background:#151925}
+td{color:#d8dbea}
+tr:last-child td{border:0}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;background:#20283a;color:#9db6ff}
+.status.pending{background:#392c16;color:#fbbf24}
+.status.approved{background:#143523;color:#4ade80}
+.status.blocked{background:#3b1d25;color:#fb7185}
+.action{border:1px solid var(--border);background:#202638;color:white;border-radius:7px;padding:7px 10px;font-size:11px}
+.action:hover{border-color:var(--accent)}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;color:#b9c0d0}
+.field input,.field select,.field textarea{width:100%;background:#0c1019;border:1px solid var(--border);border-radius:9px;padding:12px;color:white;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+.primary{border:0;background:linear-gradient(120deg,#7c3aed,#a855f7);color:white;border-radius:9px;padding:11px 17px;font-weight:700;font-size:12px}
+.secondary{border:1px solid var(--border);background:#202638;color:white;border-radius:9px;padding:10px 15px;font-size:12px}
+.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.theme-option{border:1px solid var(--border);border-radius:12px;padding:13px;background:#0b0e16;color:white;text-align:left}
+.theme-option.active{border:2px solid var(--accent)}
+.theme-swatch{height:45px;border-radius:8px;margin-bottom:10px}
+.theme-option strong{font-size:12px}
+.notice{padding:13px 15px;border:1px solid #55431e;background:#261f12;color:#f5c76c;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:17px}
+.info{padding:13px 15px;border:1px solid #263c5c;background:#111e31;color:#9bc9ff;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:17px}
+.section-gap{margin-top:18px}
+.mobile-overlay{display:none}
+.toast{position:fixed;right:20px;bottom:20px;background:#20283a;border:1px solid var(--border);padding:13px 17px;border-radius:10px;font-size:12px;display:none;z-index:99}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:15}
+ .main{margin-left:0;width:100%;padding:17px 14px 35px}
+ .menu-toggle{display:block}
+ .topbar h1{font-size:18px}
+ .admin-chip .admin-name{display:none}
+ .grid{gap:10px}
+ .card{padding:14px}
+ .stat-value{font-size:21px}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .theme-grid{grid-template-columns:repeat(2,1fr)}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="mobile-overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="logo">N</div>
+  <div><h2>NUVIFLICK EARN</h2><small>SUPER ADMIN PANEL</small></div>
+ </div>
+
+ <div class="nav-label">MAIN MENU</div>
+ <button class="nav-btn active" data-page="overview"><span>▦</span> Overview</button>
+ <button class="nav-btn" data-page="users"><span>♙</span> Users Management</button>
+ <button class="nav-btn" data-page="wallet"><span>◈</span> Coins & Wallet</button>
+ <button class="nav-btn" data-page="withdrawals"><span>₹</span> Withdrawals</button>
+ <button class="nav-btn" data-page="links"><span>↗</span> Short Links</button>
+
+ <div class="nav-label">EARNING SYSTEM</div>
+ <button class="nav-btn" data-page="rewards"><span>🎁</span> Rewards & Spin</button>
+ <button class="nav-btn" data-page="referrals"><span>♧</span> Referrals</button>
+ <button class="nav-btn" data-page="ads"><span>▣</span> Rewarded Ads</button>
+
+ <div class="nav-label">WEBSITE CONTROL</div>
+ <button class="nav-btn" data-page="appearance"><span>◐</span> Global Theme</button>
+ <button class="nav-btn" data-page="settings"><span>⚙</span> Website Settings</button>
+ <button class="nav-btn" data-page="security"><span>⬡</span> Security</button>
+ <button class="nav-btn" data-page="reports"><span>▤</span> Reports & Logs</button>
+
+ <div class="side-bottom">
+  <button class="nav-btn" data-page="support"><span>✉</span> Support & Notices</button>
+  <button class="nav-btn" onclick="showToast('Admin logout will be connected to secure authentication.')"><span>⇥</span> Logout</button>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div class="top-left">
+   <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+   <div><h1 id="pageTitle">Overview</h1><p>Welcome to NUVIFLICK EARN Control Center</p></div>
+  </div>
+  <div class="top-actions">
+   <div class="admin-chip"><div class="avatar">A</div><span class="admin-name">Super Admin</span></div>
+  </div>
+ </header>
+
+ <!-- OVERVIEW -->
+ <section class="page active" id="overview">
+  <div class="grid">
+   <div class="card"><div class="stat-top">Total Users <span class="stat-icon">♙</span></div><div class="stat-value">—</div><div class="stat-note">Backend connection pending</div></div>
+   <div class="card"><div class="stat-top">Total Short Links <span class="stat-icon">↗</span></div><div class="stat-value">—</div><div class="stat-note">Backend connection pending</div></div>
+   <div class="card"><div class="stat-top">Coins Distributed <span class="stat-icon">◈</span></div><div class="stat-value">—</div><div class="stat-note">Backend connection pending</div></div>
+   <div class="card"><div class="stat-top">Pending Withdrawals <span class="stat-icon">₹</span></div><div class="stat-value">—</div><div class="stat-note">Backend connection pending</div></div>
+  </div>
+  <div class="columns">
+   <div class="card">
+    <h3>Quick Management</h3>
+    <div class="quick-grid">
+     <button class="quick" onclick="go('users')"><span>♙</span>Manage Users</button>
+     <button class="quick" onclick="go('wallet')"><span>◈</span>Manage Coins</button>
+     <button class="quick" onclick="go('withdrawals')"><span>₹</span>Withdrawals</button>
+     <button class="quick" onclick="go('appearance')"><span>◐</span>Change Theme</button>
+     <button class="quick" onclick="go('rewards')"><span>🎁</span>Rewards</button>
+     <button class="quick" onclick="go('reports')"><span>▤</span>Reports</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3>System Status</h3>
+    <div class="activity"><span class="dot"></span><div>Admin interface loaded<small>Frontend preview only</small></div></div>
+    <div class="activity"><span class="dot" style="background:var(--orange)"></span><div>Backend integration pending<small>API connection required</small></div></div>
+    <div class="activity"><span class="dot" style="background:var(--orange)"></span><div>Admin authentication pending<small>Secure access must be configured</small></div></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Recent Activity</h3>
+   <div class="empty">Activity records will appear here after backend integration.</div>
+  </div>
+ </section>
+
+ <!-- USERS -->
+ <section class="page" id="users">
+  <div class="page-heading"><h2>Users Management</h2><p>Search and manage registered accounts.</p></div>
+  <div class="notice">User records and account actions will become available after connecting the secure Users API.</div>
+  <div class="card">
+   <div class="form-grid">
+    <div class="field"><label>Search User</label><input placeholder="Search by name, email or user ID"></div>
+    <div class="field"><label>Account Status</label><select><option>All Users</option><option>Active</option><option>Blocked</option></select></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('User search will work after API integration.')">Search Users</button></div>
+  </div>
+  <div class="card section-gap"><h3>Registered Users</h3><div class="table-wrap"><table><thead><tr><th>User</th><th>Email</th><th>Coins</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td colspan="5" class="empty">No user data connected yet.</td></tr></tbody></table></div></div>
+ </section>
+
+ <!-- WALLET -->
+ <section class="page" id="wallet">
+  <div class="page-heading"><h2>Coins & Wallet</h2><p>Manage coin balances and wallet transactions.</p></div>
+  <div class="notice">Coin adjustments must be validated and recorded by the backend. This preview does not change real balances.</div>
+  <div class="card">
+   <h3>Manual Coin Adjustment</h3>
+   <div class="form-grid">
+    <div class="field"><label>User ID or Email</label><input id="coinUser" placeholder="Enter user ID"></div>
+    <div class="field"><label>Action</label><select id="coinAction"><option value="add">Add Coins</option><option value="deduct">Deduct Coins</option></select></div>
+    <div class="field"><label>Coin Amount</label><input id="coinAmount" type="number" min="1" placeholder="Enter amount"></div>
+    <div class="field"><label>Reason</label><input id="coinReason" placeholder="Enter reason"></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Connect the secure wallet API before adjusting coins.')">Submit Adjustment</button></div>
+  </div>
+  <div class="card section-gap"><h3>Wallet Transactions</h3><div class="empty">Transactions will appear after API integration.</div></div>
+ </section>
+
+ <!-- WITHDRAWALS -->
+ <section class="page" id="withdrawals">
+  <div class="page-heading"><h2>Withdraw Management</h2><p>Review and manage user withdrawal requests.</p></div>
+  <div class="notice">Never mark a withdrawal as paid without verifying the actual payment. Approval and payment records will be handled through the backend.</div>
+  <div class="card">
+   <div class="form-grid">
+    <div class="field"><label>Search Request</label><input placeholder="Request ID or User ID"></div>
+    <div class="field"><label>Request Status</label><select><option>All Requests</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Paid</option></select></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Withdrawal search requires backend API.')">Search</button></div>
+  </div>
+  <div class="card section-gap"><h3>Withdrawal Requests</h3><div class="table-wrap"><table><thead><tr><th>Request ID</th><th>User</th><th>Coins</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td colspan="6" class="empty">No withdrawal data connected yet.</td></tr></tbody></table></div></div>
+ </section>
+
+ <!-- LINKS -->
+ <section class="page" id="links">
+  <div class="page-heading"><h2>Short Link Management</h2><p>Monitor links, clicks and suspicious activity.</p></div>
+  <div class="card">
+   <div class="form-grid">
+    <div class="field"><label>Search Link</label><input placeholder="Short code or original URL"></div>
+    <div class="field"><label>Filter</label><select><option>All Links</option><option>Active</option><option>Blocked</option><option>Flagged</option></select></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Link search requires backend API.')">Search Links</button></div>
+  </div>
+  <div class="card section-gap"><h3>All Short Links</h3><div class="table-wrap"><table><thead><tr><th>Short Code</th><th>Owner</th><th>Clicks</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td colspan="5" class="empty">Link records will appear after API integration.</td></tr></tbody></table></div></div>
+ </section>
+
+ <!-- REWARDS -->
+ <section class="page" id="rewards">
+  <div class="page-heading"><h2>Rewards & Spin Settings</h2><p>Configure daily login rewards and Spin & Win.</p></div>
+  <div class="notice">These settings are currently a frontend preview. Actual reward limits, eligibility, cooldowns and anti-abuse checks must be enforced server-side.</div>
+  <div class="card">
+   <h3>Daily Login Reward</h3>
+   <div class="form-grid">
+    <div class="field"><label>Reward Coins</label><input type="number" min="0" placeholder="Example: 20"></div>
+    <div class="field"><label>Reward Interval</label><select><option>Every 24 Hours</option><option>Once Per Calendar Day</option></select></div>
+    <div class="field"><label>Daily Reward</label><select><option>Enabled</option><option>Disabled</option></select></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Save settings after backend integration.')">Save Login Reward</button></div>
+  </div>
+  <div class="card section-gap">
+   <h3>Spin & Win</h3>
+   <div class="form-grid">
+    <div class="field"><label>Spin Cost (Coins)</label><input type="number" min="0" placeholder="0"></div>
+    <div class="field"><label>Daily Spin Limit</label><input type="number" min="0" placeholder="1"></div>
+    <div class="field"><label>Minimum Reward</label><input type="number" min="0" placeholder="5"></div>
+    <div class="field"><label>Maximum Reward</label><input type="number" min="0" placeholder="100"></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Spin settings require backend integration.')">Save Spin Settings</button></div>
+  </div>
+ </section>
+
+ <!-- REFERRALS -->
+ <section class="page" id="referrals">
+  <div class="page-heading"><h2>Referral Management</h2><p>Control referral rewards and monitor referral activity.</p></div>
+  <div class="card">
+   <div class="form-grid">
+    <div class="field"><label>Referrer Reward (Coins)</label><input type="number" min="0" placeholder="Enter coins"></div>
+    <div class="field"><label>New User Reward (Coins)</label><input type="number" min="0" placeholder="Enter coins"></div>
+    <div class="field"><label>Referral Reward Status</label><select><option>Enabled</option><option>Disabled</option></select></div>
+    <div class="field"><label>Reward Condition</label><select><option>After verified activity</option><option>After first eligible action</option></select></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Referral settings require backend integration.')">Save Referral Settings</button></div>
+  </div>
+  <div class="card section-gap"><h3>Referral Activity</h3><div class="empty">Referral records will appear here after API integration.</div></div>
+ </section>
+
+ <!-- ADS -->
+ <section class="page" id="ads">
+  <div class="page-heading"><h2>Rewarded Ads Management</h2><p>Configure eligible rewarded advertising providers.</p></div>
+  <div class="notice">Important: Only use ad networks that explicitly permit incentivized/rewarded traffic. Never reward ordinary ad clicks or impressions. Validate completed rewards on the server using provider verification where available.</div>
+  <div class="card">
+   <h3>Rewarded Ad Settings</h3>
+   <div class="form-grid">
+    <div class="field"><label>Reward Per Verified Ad (Coins)</label><input type="number" min="0" placeholder="Example: 10"></div>
+    <div class="field"><label>Daily Reward Limit</label><input type="number" min="0" placeholder="Example: 10"></div>
+    <div class="field"><label>Rewarded Ads</label><select><option>Disabled until provider setup</option><option>Enabled</option></select></div>
+    <div class="field"><label>Ad Provider</label><input placeholder="Approved provider name"></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Ad settings require provider and backend verification.')">Save Ad Settings</button></div>
+  </div>
+ </section>
+
+ <!-- THEME -->
+ <section class="page" id="appearance">
+  <div class="page-heading"><h2>Global Theme Control</h2><p>Choose the website-wide appearance for all users.</p></div>
+  <div class="info">Theme selection below is a local preview only. Once the public settings API is connected, the saved Admin theme will apply across the website.</div>
+  <div class="card">
+   <h3>Select Website Theme</h3>
+   <div class="theme-grid">
+    <button class="theme-option active" onclick="previewTheme('black',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#080a10,#34394c)"></div><strong>Premium Black</strong></button>
+    <button class="theme-option" onclick="previewTheme('snow',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#dce5f2,#fff)"></div><strong>Snow White</strong></button>
+    <button class="theme-option" onclick="previewTheme('rain',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#063b56,#19a8c7)"></div><strong>Ocean Blue</strong></button>
+    <button class="theme-option" onclick="previewTheme('fire',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#501b12,#f97316)"></div><strong>Fire Orange</strong></button>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Global theme saving will be enabled after secure Admin API setup.')">Save Global Theme</button></div>
+  </div>
+ </section>
+
+ <!-- SETTINGS -->
+ <section class="page" id="settings">
+  <div class="page-heading"><h2>Website Settings</h2><p>Manage general site configuration.</p></div>
+  <div class="card">
+   <h3>General Configuration</h3>
+   <div class="form-grid">
+    <div class="field"><label>Website Name</label><input value="NUVIFLICK EARN"></div>
+    <div class="field"><label>Website Tagline</label><input value="Smart Links. Better Sharing."></div>
+    <div class="field"><label>Website Status</label><select><option>Online</option><option>Maintenance Mode</option></select></div>
+    <div class="field"><label>Coin Conversion</label><input value="1000 Coins = ₹20" readonly></div>
+    <div class="field"><label>Minimum Withdrawal (Coins)</label><input type="number" placeholder="Set minimum"></div>
+    <div class="field"><label>Maximum Per Withdrawal (Coins)</label><input type="number" value="10000"></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Website settings require backend integration.')">Save Website Settings</button></div>
+  </div>
+ </section>
+  <!-- SECURITY -->
+ <section class="page" id="security">
+  <div class="page-heading"><h2>Security Center</h2><p>Protect users, admin access and earning systems.</p></div>
+  <div class="notice">Admin access must be verified by the backend. Hiding this page or adding a frontend password is not sufficient security.</div>
+  <div class="grid">
+   <div class="card"><div class="stat-top">Admin Authentication</div><div class="stat-value" style="font-size:17px">Not Connected</div><div class="stat-note">Secure login required</div></div>
+   <div class="card"><div class="stat-top">Fraud Detection</div><div class="stat-value" style="font-size:17px">Pending</div><div class="stat-note">Server-side checks required</div></div>
+   <div class="card"><div class="stat-top">Audit Logs</div><div class="stat-value" style="font-size:17px">Pending</div><div class="stat-note">Admin actions must be logged</div></div>
+   <div class="card"><div class="stat-top">Database Backup</div><div class="stat-value" style="font-size:17px">Not Configured</div><div class="stat-note">Backup plan required</div></div>
+  </div>
+  <div class="card">
+   <h3>Security Checklist</h3>
+   <div class="activity"><span class="dot"></span><div>Verify Google login tokens on the backend</div></div>
+   <div class="activity"><span class="dot"></span><div>Use secure admin roles and permissions</div></div>
+   <div class="activity"><span class="dot"></span><div>Protect coin adjustments and withdrawal actions</div></div>
+   <div class="activity"><span class="dot"></span><div>Rate-limit sensitive APIs and detect suspicious activity</div></div>
+   <div class="activity"><span class="dot"></span><div>Keep secrets in Cloudflare environment secrets</div></div>
+  </div>
+ </section>
+
+ <!-- REPORTS -->
+ <section class="page" id="reports">
+  <div class="page-heading"><h2>Reports & Activity Logs</h2><p>Review platform statistics and administrative actions.</p></div>
+  <div class="card">
+   <h3>Report Filters</h3>
+   <div class="form-grid">
+    <div class="field"><label>Report Type</label><select><option>All Reports</option><option>User Activity</option><option>Coin Transactions</option><option>Withdrawals</option><option>Short Link Clicks</option><option>Admin Actions</option></select></div>
+    <div class="field"><label>Date Range</label><select><option>Last 7 Days</option><option>Last 30 Days</option><option>This Month</option><option>All Time</option></select></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Reports will be available after database integration.')">Generate Report</button><button class="secondary" onclick="showToast('Export will be added with the Reports API.')">Export CSV</button></div>
+  </div>
+  <div class="card section-gap"><h3>Admin Activity Logs</h3><div class="empty">Audit logs will appear here after backend integration.</div></div>
+ </section>
+
+ <!-- SUPPORT -->
+ <section class="page" id="support">
+  <div class="page-heading"><h2>Support & Notices</h2><p>Manage user announcements and support messages.</p></div>
+  <div class="card">
+   <h3>Create Website Announcement</h3>
+   <div class="form-grid">
+    <div class="field"><label>Announcement Title</label><input placeholder="Enter title"></div>
+    <div class="field"><label>Announcement Type</label><select><option>Information</option><option>Important</option><option>Maintenance</option></select></div>
+    <div class="field full"><label>Message</label><textarea placeholder="Write your announcement..."></textarea></div>
+   </div>
+   <div class="form-actions"><button class="primary" onclick="showToast('Announcements require backend integration.')">Publish Announcement</button></div>
+  </div>
+  <div class="card section-gap"><h3>Support Messages</h3><div class="empty">Support inbox will be connected later.</div></div>
+ </section>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const navButtons=document.querySelectorAll('.nav-btn[data-page]');
+const pages=document.querySelectorAll('.page');
+const titles={
+ overview:'Overview',users:'Users Management',wallet:'Coins & Wallet',
+ withdrawals:'Withdrawals',links:'Short Links',rewards:'Rewards & Spin',
+ referrals:'Referral Management',ads:'Rewarded Ads',
+ appearance:'Global Theme',settings:'Website Settings',
+ security:'Security Center',reports:'Reports & Logs',support:'Support & Notices'
+};
+
+function go(id){
+ pages.forEach(p=>p.classList.toggle('active',p.id===id));
+ navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.getElementById('pageTitle').textContent=titles[id]||'Admin Panel';
+ closeSidebar();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+navButtons.forEach(btn=>{
+ btn.addEventListener('click',()=>go(btn.dataset.page));
+});
+function toggleSidebar(){
+ document.getElementById('sidebar').classList.toggle('open');
+ document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar(){
+ document.getElementById('sidebar').classList.remove('open');
+ document.getElementById('overlay').classList.remove('show');
+}
+let toastTimer;
+function showToast(message){
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.style.display='block';
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.style.display='none',3000);
+}
+function previewTheme(theme,button){
+ document.querySelectorAll('.theme-option').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const root=document.documentElement;
+ const themes={
+  black:{bg:'#080a10',panel:'#11141e',panel2:'#171b28',text:'#f4f5fa',border:'#252b3a',muted:'#8991a5',accent:'#8b5cf6'},
+  snow:{bg:'#eef2f8',panel:'#ffffff',panel2:'#f3f5fa',text:'#182033',border:'#dce2ed',muted:'#657087',accent:'#6d4aff'},
+  rain:{bg:'#071722',panel:'#0c2432',panel2:'#123447',text:'#effaff',border:'#21495e',muted:'#94b8c8',accent:'#16b9d4'},
+  fire:{bg:'#1b0c08',panel:'#2b1510',panel2:'#3b1e15',text:'#fff4eb',border:'#593023',muted:'#c6a394',accent:'#f97316'}
+ };
+ Object.entries(themes[theme]).forEach(([key,value])=>{
+  root.style.setProperty('--'+key,value);
+ });
+ showToast('Theme preview changed. Not saved to website.');
+}
+</script>
+</body>
+</html>
