@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>NUVIFLICK EARN | Smart Links. Better Rewards.</title>
+<meta name="description" content="NUVIFLICK EARN — Create smart short links and manage your rewards in one place.">
+<style>
+:root{
+ --bg:#080808;
+ --surface:#11110f;
+ --surface2:#191713;
+ --gold:#d6ad61;
+ --gold2:#f4d28a;
+ --text:#f8f5ed;
+ --muted:#a5a095;
+ --border:rgba(214,173,97,.19);
+ --shadow:0 20px 65px #0008;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+.gold{color:var(--gold2)}
+.top-line{
+ height:2px;
+ background:linear-gradient(90deg,transparent,#9c7436,#f7d994,#9c7436,transparent);
+}
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(8,8,8,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{
+ width:43px;height:43px;border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(140deg,#f5d58d,#a77730);
+ color:#171008;font-weight:1000;font-size:22px;
+ box-shadow:0 5px 25px #d6ad6133;
+}
+.brand-name{font-weight:850;font-size:16px;letter-spacing:1.2px}
+.brand-name small{
+ display:block;font-size:9px;letter-spacing:3px;
+ color:var(--gold);margin-top:4px;
+}
+.nav-links{display:flex;align-items:center;gap:29px}
+.nav-links a{font-size:12px;color:#c3bdb0;transition:.2s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;border-radius:9px;padding:12px 18px;
+ font-size:12px;font-weight:750;transition:.25s;
+}
+.btn-gold{
+ background:linear-gradient(120deg,#a77a36,#f3d28d);
+ color:#171008;border:1px solid #f3d28d;
+ box-shadow:0 6px 25px #d6ad6120;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 9px 30px #d6ad6140}
+.btn-outline{border:1px solid var(--border);color:var(--gold2)}
+.btn-outline:hover{background:#d6ad6115}
+.menu{
+ display:none;background:none;color:white;border:1px solid var(--border);
+ border-radius:8px;padding:8px 12px;font-size:20px;
+}
+.hero{
+ position:relative;min-height:650px;
+ display:flex;align-items:center;
+ overflow:hidden;
+}
+.hero:before{
+ content:"";position:absolute;width:620px;height:620px;
+ border-radius:50%;background:#c08c3815;
+ filter:blur(100px);right:-180px;top:-100px;
+}
+.hero:after{
+ content:"";position:absolute;width:400px;height:400px;
+ border-radius:50%;background:#a7773010;
+ filter:blur(90px);left:-200px;bottom:-180px;
+}
+.hero-content{
+ position:relative;z-index:2;max-width:780px;
+ padding:100px 0 90px;
+}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ border:1px solid var(--border);border-radius:30px;
+ padding:9px 14px;color:var(--gold2);
+ font-size:10px;letter-spacing:1.8px;font-weight:800;
+ background:#d6ad610b;
+}
+.eyebrow i{
+ width:7px;height:7px;border-radius:50%;
+ background:var(--gold2);box-shadow:0 0 12px var(--gold);
+}
+.hero h1{
+ font-size:clamp(43px,7vw,82px);
+ line-height:1.07;letter-spacing:-3px;
+ margin:27px 0 20px;font-weight:900;
+}
+.hero h1 span{
+ background:linear-gradient(100deg,#b98a43,#ffe5a7,#bd914d);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+ color:var(--muted);font-size:15px;line-height:1.9;
+ max-width:570px;
+}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.hero-note{font-size:10px;color:#81796b;margin-top:23px}
+.hero-note span{color:var(--gold)}
+.hero-decoration{
+ position:absolute;right:2%;top:50%;transform:translateY(-50%);
+ width:310px;height:310px;border-radius:50%;
+ border:1px solid #d6ad6125;
+ display:grid;place-items:center;
+}
+.hero-decoration:before,.hero-decoration:after{
+ content:"";position:absolute;border:1px solid #d6ad6125;border-radius:50%;
+}
+.hero-decoration:before{inset:25px}
+.hero-decoration:after{inset:55px}
+.hero-symbol{
+ font-size:100px;font-weight:1000;
+ color:var(--gold);text-shadow:0 0 50px #d6ad6140;
+}
+.section{padding:90px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 43px}
+.kicker{
+ color:var(--gold);font-size:10px;letter-spacing:3px;
+ font-weight:800;margin-bottom:13px;
+}
+.section-head h2{font-size:clamp(28px,4vw,43px);letter-spacing:-1px}
+.section-head p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:13px}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.feature{
+ padding:27px;background:linear-gradient(145deg,#15130f,#0e0e0d);
+ border:1px solid var(--border);border-radius:16px;
+ transition:.3s;position:relative;overflow:hidden;
+}
+.feature:hover{transform:translateY(-6px);border-color:#d6ad6170}
+.feature-icon{
+ width:49px;height:49px;border-radius:13px;
+ display:grid;place-items:center;
+ background:#d6ad6115;color:var(--gold2);font-size:22px;
+ margin-bottom:22px;
+}
+.feature h3{font-size:16px;margin-bottom:10px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.8}
+.feature .number{
+ position:absolute;right:20px;top:18px;
+ font-size:11px;color:#665438;letter-spacing:2px;
+}
+.earning-section{
+ background:linear-gradient(130deg,#15120c,#0b0b0a 60%);
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
+}
+.earning-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:45px;align-items:center;
+}
+.earning-copy h2{font-size:clamp(29px,4vw,44px);line-height:1.2}
+.earning-copy p{font-size:13px;color:var(--muted);line-height:1.9;margin:18px 0}
+.earning-list{list-style:none;display:grid;gap:15px;margin-top:25px}
+.earning-list li{display:flex;gap:12px;align-items:center;font-size:13px;color:#ddd5c5}
+.check{
+ width:24px;height:24px;border-radius:50%;
+ background:#d6ad6120;color:var(--gold2);
+ display:grid;place-items:center;flex-shrink:0;
+}
+.wallet-card{
+ background:linear-gradient(145deg,#242016,#11100d);
+ border:1px solid #d6ad6150;border-radius:20px;
+ padding:28px;box-shadow:var(--shadow);
+}
+.wallet-top{display:flex;justify-content:space-between;align-items:center}
+.wallet-top span{font-size:11px;color:var(--muted)}
+.wallet-badge{color:var(--gold2);font-size:11px}
+.wallet-label{font-size:12px;color:var(--muted);margin-top:35px}
+.wallet-amount{font-size:43px;font-weight:900;margin:7px 0;color:var(--gold2)}
+.wallet-bottom{border-top:1px solid var(--border);margin-top:23px;padding-top:18px;display:flex;justify-content:space-between;gap:12px}
+.wallet-bottom small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+.wallet-bottom strong{font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{text-align:center;padding:25px 15px}
+.step-num{
+ width:55px;height:55px;border:1px solid #d6ad6150;
+ border-radius:50%;display:grid;place-items:center;
+ margin:0 auto 19px;color:var(--gold2);font-size:18px;font-weight:900;
+ background:#d6ad610c;
+}
+.step h3{font-size:15px;margin-bottom:10px}
+.step p{font-size:12px;line-height:1.8;color:var(--muted)}
+.cta{
+ padding:55px 25px;text-align:center;
+ border:1px solid #d6ad6145;border-radius:20px;
+ background:radial-gradient(ellipse at center,#44331b55,#11100d 70%);
+}
+.cta h2{font-size:clamp(27px,4vw,42px)}
+.cta p{font-size:13px;color:var(--muted);margin:14px auto 25px;line-height:1.8}
+footer{border-top:1px solid var(--border);padding:35px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:#b4aa98}
+.footer-links a:hover{color:var(--gold2)}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  background:#0d0d0c;border-bottom:1px solid var(--border);
+  padding:20px;flex-direction:column;align-items:stretch;gap:19px;
+ }
+ .nav-links.open{display:flex}
+ .menu{display:block}
+ .nav-actions .btn-outline{display:none}
+ .hero{min-height:570px}
+ .hero-decoration{opacity:.25;right:-120px}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .earning-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ .nav{height:68px}
+ .brand-name{font-size:13px}
+ .brand-logo{width:38px;height:38px}
+ .nav-links{top:68px}
+ .hero-content{padding:85px 0}
+ .hero h1{letter-spacing:-2px}
+ .hero p{font-size:13px}
+ .hero-decoration{width:230px;height:230px;right:-125px}
+ .hero-symbol{font-size:70px}
+ .features{grid-template-columns:1fr}
+ .section{padding:68px 0}
+ .steps{grid-template-columns:1fr}
+ .wallet-card{padding:22px}
+ .wallet-amount{font-size:36px}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="top-line"></div>
+
+<header>
+ <div class="container nav">
+  <a class="brand" href="home.html">
+   <div class="brand-logo">N</div>
+   <div class="brand-name">NUVIFLICK EARN<small>SMART LINKS · BETTER REWARDS</small></div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home" onclick="closeMenu()">Home</a>
+   <a href="#features" onclick="closeMenu()">Features</a>
+   <a href="#earning" onclick="closeMenu()">Earning</a>
+   <a href="#how" onclick="closeMenu()">How It Works</a>
+  </nav>
+
+  <div class="nav-actions">
+   <a class="btn btn-outline" href="dashboard.html">My Dashboard</a>
+   <a class="btn btn-gold" href="index.html">Get Started ↗</a>
+   <button class="menu" onclick="toggleMenu()">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow"><i></i> YOUR SMART LINK PLATFORM</div>
+   <h1>Make Every Link<br>More <span>Valuable.</span></h1>
+   <p>
+    Create smart short links, manage your activity and explore
+    reward opportunities — all from one modern platform.
+    Welcome to a smarter way to share.
+   </p>
+   <div class="hero-buttons">
+    <a href="index.html" class="btn btn-gold">Create Your Link ↗</a>
+    <a href="dashboard.html" class="btn btn-outline">Explore Dashboard →</a>
+   </div>
+   <div class="hero-note"><span>✦</span> SMART LINKS. SIMPLE TOOLS. ONE PLATFORM.</div>
+  </div>
+  <div class="hero-decoration"><div class="hero-symbol">N</div></div>
+ </div>
+</section>
+
+<section class="section" id="features">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">PLATFORM FEATURES</div>
+   <h2>Everything You Need.<br><span class="gold">One Place.</span></h2>
+   <p>A clean and organized experience designed to make link management and account activity simple.</p>
+  </div>
+
+  <div class="features">
+   <article class="feature reveal">
+    <span class="number">01</span>
+    <div class="feature-icon">↗</div>
+    <h3>Smart URL Shortener</h3>
+    <p>Turn long URLs into short, shareable links with a simple workflow.</p>
+   </article>
+   <article class="feature reveal">
+    <span class="number">02</span>
+    <div class="feature-icon">◈</div>
+    <h3>Wallet & Coins</h3>
+    <p>Keep track of your coin balance and account transactions in one place.</p>
+   </article>
+   <article class="feature reveal">
+    <span class="number">03</span>
+    <div class="feature-icon">🎁</div>
+    <h3>Daily Rewards</h3>
+    <p>Explore daily reward features and eligible activities when available.</p>
+   </article>
+   <article class="feature reveal">
+    <span class="number">04</span>
+    <div class="feature-icon">◉</div>
+    <h3>Spin & Win</h3>
+    <p>A fun reward feature with clearly defined limits and reward rules.</p>
+   </article>
+   <article class="feature reveal">
+    <span class="number">05</span>
+    <div class="feature-icon">♧</div>
+    <h3>Referral Program</h3>
+    <p>Share your referral link and track eligible referral activity.</p>
+   </article>
+   <article class="feature reveal">
+    <span class="number">06</span>
+    <div class="feature-icon">▤</div>
+    <h3>Activity History</h3>
+    <p>View your links, account activity and transaction records together.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section earning-section" id="earning">
+ <div class="container earning-grid">
+  <div class="earning-copy reveal">
+   <div class="kicker">YOUR ACCOUNT. YOUR CONTROL.</div>
+   <h2>A Better Way to<br><span class="gold">Manage Your Activity.</span></h2>
+   <p>
+    Your dashboard brings important account tools together.
+    Follow your link activity, explore available rewards and
+    keep your wallet information organized.
+   </p>
+   <ul class="earning-list">
+    <li><span class="check">✓</span> Manage your short links</li>
+    <li><span class="check">✓</span> Track eligible coin rewards</li>
+    <li><span class="check">✓</span> Review wallet and transactions</li>
+    <li><span class="check">✓</span> Manage referral activity</li>
+   </ul>
+   <div style="margin-top:29px">
+    <a href="dashboard.html" class="btn btn-gold">Open My Dashboard →</a>
+   </div>
+  </div>
+
+  <div class="wallet-card reveal">
+   <div class="wallet-top">
+    <strong>NUVIFLICK WALLET</strong>
+    <span class="wallet-badge">✦ ACCOUNT OVERVIEW</span>
+   </div>
+   <div class="wallet-label">Your Coin Balance</div>
+   <div class="wallet-amount">••••••</div>
+   <div style="font-size:11px;color:#aaa08e">Your private account information</div>
+   <div class="wallet-bottom">
+    <div><small>COIN VALUE</small><strong>1000 Coins = ₹20</strong></div>
+    <div><small>WITHDRAWAL LIMIT</small><strong>Up to 10,000 Coins</strong></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="how">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">GETTING STARTED</div>
+   <h2>Simple Steps.<br><span class="gold">Smarter Sharing.</span></h2>
+   <p>Start with the tools you need and manage your account from your dashboard.</p>
+  </div>
+  <div class="steps">
+   <div class="step reveal">
+    <div class="step-num">01</div>
+    <h3>Create Your Account</h3>
+    <p>Sign in securely and access your personal dashboard.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-num">02</div>
+    <h3>Create & Share Links</h3>
+    <p>Use the URL shortener to create and share your links.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-num">03</div>
+    <h3>Manage Your Activity</h3>
+    <p>Track your eligible rewards, wallet and account history.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="cta reveal">
+   <div class="kicker">READY TO GET STARTED?</div>
+   <h2>Step Into a <span class="gold">Smarter Platform.</span></h2>
+   <p>Create short links and manage your account with NUVIFLICK EARN.</p>
+   <a href="index.html" class="btn btn-gold">Explore NUVIFLICK EARN ↗</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div class="brand">
+   <div class="brand-logo">N</div>
+   <div class="brand-name">NUVIFLICK EARN<small>SMART LINKS · BETTER REWARDS</small></div>
+  </div>
+  <div class="footer-links">
+   <a href="index.html">URL Shortener</a>
+   <a href="dashboard.html">Dashboard</a>
+   <a href="#features">Features</a>
+   <a href="#how">How It Works</a>
+  </div>
+  <p>© <span id="year"></span> NUVIFLICK EARN. All rights reserved.</p>
+ </div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('navLinks').classList.toggle('open');
+}
+function closeMenu(){
+ document.getElementById('navLinks').classList.remove('open');
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+  </html>
+  
