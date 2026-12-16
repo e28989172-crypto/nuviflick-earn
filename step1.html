@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Step 1 | NUVIFLICK EARN</title>
+
+<style>
+:root{
+  --bg:#080808;
+  --panel:#121212;
+  --panel2:#1c1c1c;
+  --gold:#d9ad45;
+  --gold2:#ffe29a;
+  --text:#fff;
+  --muted:#aaa;
+  --border:rgba(217,173,69,.25);
+  --glow:rgba(217,173,69,.15);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  display:flex;
+  flex-direction:column;
+  transition:.4s;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:radial-gradient(circle at 50% 25%,var(--glow),transparent 48%);
+}
+
+body.theme-snow{
+  --bg:#071321;--panel:#102338;--panel2:#1a354e;
+  --gold:#9edfff;--gold2:#e1f7ff;
+  --border:rgba(158,223,255,.25);
+  --glow:rgba(100,190,255,.16);
+}
+body.theme-rain{
+  --bg:#071014;--panel:#101d23;--panel2:#1a3039;
+  --gold:#54c8d9;--gold2:#b0f3ff;
+  --border:rgba(84,200,217,.25);
+  --glow:rgba(30,170,200,.16);
+}
+body.theme-fire{
+  --bg:#130805;--panel:#21110d;--panel2:#361b13;
+  --gold:#ff8a35;--gold2:#ffd08c;
+  --border:rgba(255,138,53,.25);
+  --glow:rgba(255,80,20,.17);
+}
+
+header{
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+  backdrop-filter:blur(12px);
+}
+
+.logo{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span{color:var(--gold)}
+
+.header-step{
+  color:var(--gold);
+  font-size:11px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:8px 12px;
+}
+
+main{
+  width:min(620px,92%);
+  margin:auto;
+  padding:42px 0;
+  text-align:center;
+}
+
+.top-label{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:16px;
+}
+
+h1{
+  font-size:clamp(29px,6vw,43px);
+  margin-bottom:12px;
+}
+h1 span{color:var(--gold)}
+
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  max-width:450px;
+  margin:0 auto;
+}
+
+.step-card{
+  margin-top:34px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:23px;
+  padding:30px 20px;
+  box-shadow:0 20px 55px rgba(0,0,0,.28);
+}
+
+.step-label{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+
+.ring{
+  width:190px;
+  height:190px;
+  margin:0 auto 23px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+
+.ring svg{
+  width:190px;
+  height:190px;
+  transform:rotate(-90deg);
+  position:absolute;
+}
+
+.ring circle{
+  fill:none;
+  stroke-width:8;
+}
+
+.ring .track{stroke:var(--panel2)}
+
+.ring .progress{
+  stroke:var(--gold);
+  stroke-linecap:round;
+  stroke-dasharray:515;
+  stroke-dashoffset:515;
+  transition:stroke-dashoffset .9s linear;
+  filter:drop-shadow(0 0 7px var(--gold));
+}
+
+.timer-content{
+  position:relative;
+  z-index:1;
+}
+
+.timer-number{
+  font-size:67px;
+  line-height:1;
+  font-weight:900;
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 22px var(--glow);
+}
+
+.timer-caption{
+  margin-top:9px;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.status{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:24px;
+  min-height:20px;
+}
+
+.continue-btn{
+  width:100%;
+  max-width:350px;
+  min-height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:0 auto;
+  border:0;
+  border-radius:13px;
+  background:linear-gradient(110deg,var(--gold),var(--gold2));
+  color:#170f04;
+  font-weight:900;
+  font-size:15px;
+  cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 8px 25px var(--glow);
+  transition:.25s;
+}
+
+.continue-btn:hover{transform:translateY(-3px)}
+
+.continue-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+.hidden{display:none!important}
+
+.next-info{
+  margin-top:23px;
+  padding:17px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:15px;
+  animation:appear .5s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.next-info h3{
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.next-info p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+footer{
+  text-align:center;
+  padding:22px 10px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:480px){
+  header{padding:15px 4%}
+  .logo{font-size:14px}
+  main{padding:32px 0}
+  .step-card{padding:25px 16px}
+  .ring,.ring svg{width:175px;height:175px}
+  .timer-number{font-size:61px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NUVIFLICK <span>EARN</span></div>
+  <div class="header-step">STEP 1 OF 3</div>
+</header>
+
+<main>
+
+  <div class="top-label">LINK UNLOCK PROCESS</div>
+
+  <h1>Complete <span>Step 1</span></h1>
+
+  <p class="subtitle">
+    Your link is getting ready. Please wait for the countdown
+    to finish before continuing.
+  </p>
+
+  <section class="step-card">
+
+    <div class="step-label">✦ FIRST VERIFICATION ✦</div>
+
+    <div class="ring">
+      <svg viewBox="0 0 180 180">
+        <circle class="track" cx="90" cy="90" r="82"/>
+        <circle class="progress" id="ringProgress"
+          cx="90" cy="90" r="82"/>
+      </svg>
+
+      <div class="timer-content">
+        <div class="timer-number" id="timer">3</div>
+        <div class="timer-caption">SECONDS LEFT</div>
+      </div>
+    </div>
+
+    <div class="status" id="status">
+      Please wait... your next step is preparing.
+    </div>
+
+    <button class="continue-btn" id="continueBtn" disabled>
+      PLEASE WAIT...
+    </button>
+
+    <div class="next-info hidden" id="nextInfo">
+      <h3>✓ STEP 1 COMPLETED</h3>
+      <p>
+        Great! Your first step is complete.
+        Continue to Step 2 to move closer to your destination link.
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 NUVIFLICK EARN · All Rights Reserved
+</footer>
+
+<script>
+const API="https://nuviflick-api.e28989172.workers.dev";
+
+/* Load theme selected by Admin */
+async function loadAdminTheme(){
+  try{
+    const response=await fetch(API+"/api/public-settings");
+    if(!response.ok)return;
+
+    const data=await response.json();
+    const theme=data?.settings?.theme;
+
+    document.body.classList.remove(
+      "theme-snow","theme-rain","theme-fire"
+    );
+
+    if(["snow","rain","fire"].includes(theme)){
+      document.body.classList.add("theme-"+theme);
+    }
+  }catch(error){
+    console.log("Default theme active.");
+  }
+}
+loadAdminTheme();
+
+/* 3-second countdown */
+const TOTAL=3;
+let remaining=TOTAL;
+let finished=false;
+
+const timer=document.getElementById("timer");
+const status=document.getElementById("status");
+const button=document.getElementById("continueBtn");
+const progress=document.getElementById("ringProgress");
+const nextInfo=document.getElementById("nextInfo");
+
+const circumference=2*Math.PI*82;
+progress.style.strokeDasharray=circumference;
+progress.style.strokeDashoffset=circumference;
+
+function updateTimer(){
+  timer.textContent=remaining;
+
+  const completed=(TOTAL-remaining)/TOTAL;
+  progress.style.strokeDashoffset=
+    circumference-(completed*circumference);
+}
+
+const countdown=setInterval(()=>{
+  remaining--;
+  updateTimer();
+
+  if(remaining<=0){
+    clearInterval(countdown);
+    finishStep();
+  }
+},1000);
+
+function finishStep(){
+  finished=true;
+  timer.textContent="✓";
+  progress.style.strokeDashoffset=0;
+
+  document.querySelector(".timer-caption").textContent="COMPLETED";
+
+  status.textContent="Step 1 completed! You can continue now.";
+
+  button.disabled=false;
+  button.textContent="CONTINUE TO STEP 2  ➜";
+
+  nextInfo.classList.remove("hidden");
+}
+
+button.addEventListener("click",()=>{
+  if(!finished)return;
+
+  window.location.href="step2.html";
+});
+</script>
+
+</body>
+</html>
