@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Final Step | NUVIFLICK EARN</title>
+
+<style>
+:root{
+  --bg:#080808;
+  --panel:#121212;
+  --panel2:#202020;
+  --gold:#d9ad45;
+  --gold2:#ffe29a;
+  --text:#fff;
+  --muted:#aaa;
+  --border:rgba(217,173,69,.25);
+  --glow:rgba(217,173,69,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 25%,var(--glow),transparent 48%);
+}
+body.theme-snow{
+  --bg:#071321;--panel:#102338;--panel2:#1a354e;
+  --gold:#9edfff;--gold2:#e1f7ff;
+  --border:rgba(158,223,255,.25);--glow:rgba(100,190,255,.16);
+}
+body.theme-rain{
+  --bg:#071014;--panel:#101d23;--panel2:#1a3039;
+  --gold:#54c8d9;--gold2:#b0f3ff;
+  --border:rgba(84,200,217,.25);--glow:rgba(30,170,200,.16);
+}
+body.theme-fire{
+  --bg:#130805;--panel:#21110d;--panel2:#361b13;
+  --gold:#ff8a35;--gold2:#ffd08c;
+  --border:rgba(255,138,53,.25);--glow:rgba(255,80,20,.17);
+}
+
+header{
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+  backdrop-filter:blur(12px);
+}
+.logo{font-size:17px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.header-step{
+  font-size:11px;
+  color:var(--gold);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:8px 12px;
+}
+
+main{
+  width:min(620px,92%);
+  margin:auto;
+  padding:42px 0;
+  text-align:center;
+}
+.top-label{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:16px;
+}
+h1{font-size:clamp(29px,6vw,43px);margin-bottom:12px}
+h1 span{color:var(--gold)}
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  max-width:450px;
+  margin:auto;
+}
+
+.progress-box{
+  margin-top:27px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  text-align:left;
+}
+.progress-title{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-bottom:12px;
+}
+.progress-title span{color:var(--gold)}
+.progress-track{
+  height:6px;
+  background:var(--panel2);
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:20px;
+}
+
+.step-card{
+  margin-top:20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:23px;
+  padding:30px 20px;
+  box-shadow:0 20px 55px rgba(0,0,0,.28);
+}
+.step-label{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:24px;
+}
+.ring{
+  width:190px;
+  height:190px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  margin:0 auto 23px;
+}
+.ring svg{
+  width:190px;
+  height:190px;
+  position:absolute;
+  transform:rotate(-90deg);
+}
+.ring circle{fill:none;stroke-width:8}
+.track{stroke:var(--panel2)}
+.progress{
+  stroke:var(--gold);
+  stroke-linecap:round;
+  stroke-dasharray:515;
+  stroke-dashoffset:515;
+  transition:stroke-dashoffset .9s linear;
+  filter:drop-shadow(0 0 7px var(--gold));
+}
+.timer-content{position:relative;z-index:1}
+.timer-number{
+  font-size:67px;
+  font-weight:900;
+  line-height:1;
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 22px var(--glow);
+}
+.timer-caption{
+  margin-top:9px;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+.status{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:24px;
+  min-height:20px;
+}
+.continue-btn{
+  width:100%;
+  max-width:350px;
+  min-height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:auto;
+  border:0;
+  border-radius:13px;
+  background:linear-gradient(110deg,var(--gold),var(--gold2));
+  color:#170f04;
+  font-weight:900;
+  font-size:15px;
+  cursor:pointer;
+  transition:.25s;
+}
+.continue-btn:hover{transform:translateY(-3px)}
+.continue-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
+}
+.next-info{
+  margin-top:22px;
+  padding:17px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  border-radius:14px;
+  animation:appear .5s ease;
+}
+.next-info h3{color:var(--gold);font-size:14px;margin-bottom:7px}
+.next-info p{color:var(--muted);font-size:12px;line-height:1.6}
+.hidden{display:none!important}
+footer{
+  text-align:center;
+  padding:22px 10px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:480px){
+  header{padding:15px 4%}
+  .logo{font-size:14px}
+  main{padding:32px 0}
+  .step-card{padding:25px 16px}
+  .ring,.ring svg{width:175px;height:175px}
+  .timer-number{font-size:61px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NUVIFLICK <span>EARN</span></div>
+  <div class="header-step">FINAL STEP · 3 OF 3</div>
+</header>
+
+<main>
+  <div class="top-label">FINAL VERIFICATION</div>
+
+  <h1>Almost <span>Unlocked!</span></h1>
+
+  <p class="subtitle">
+    This is your final step. Complete the countdown
+    and continue to get your destination link.
+  </p>
+
+  <section class="progress-box">
+    <div class="progress-title">
+      <strong>Unlock Progress</strong>
+      <span>STEP 3 / 3</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+  </section>
+
+  <section class="step-card">
+    <div class="step-label">✦ FINAL COUNTDOWN ✦</div>
+
+    <div class="ring">
+      <svg viewBox="0 0 180 180">
+        <circle class="track" cx="90" cy="90" r="82"/>
+        <circle class="progress" id="ringProgress"
+          cx="90" cy="90" r="82"/>
+      </svg>
+
+      <div class="timer-content">
+        <div class="timer-number" id="timer">9</div>
+        <div class="timer-caption" id="caption">SECONDS LEFT</div>
+      </div>
+    </div>
+
+    <div class="status" id="status">
+      Your destination link is getting ready...
+    </div>
+
+    <button class="continue-btn" id="continueBtn" disabled>
+      PLEASE WAIT...
+    </button>
+
+    <div class="next-info hidden" id="nextInfo">
+      <h3>✓ ALL STEPS COMPLETED!</h3>
+      <p>
+        Congratulations! You have completed all three steps.
+        Continue to the final page to access your destination link.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 NUVIFLICK EARN · All Rights Reserved
+</footer>
+
+<script>
+const API="https://nuviflick-api.e28989172.workers.dev";
+
+/* Load theme selected by Admin */
+async function loadAdminTheme(){
+  try{
+    const response=await fetch(API+"/api/public-settings");
+    if(!response.ok)return;
+
+    const data=await response.json();
+    const theme=data?.settings?.theme;
+
+    document.body.classList.remove(
+      "theme-snow","theme-rain","theme-fire"
+    );
+
+    if(["snow","rain","fire"].includes(theme)){
+      document.body.classList.add("theme-"+theme);
+    }
+  }catch(error){
+    console.log("Default theme active.");
+  }
+}
+loadAdminTheme();
+
+/* Nine-second final countdown */
+const TOTAL=9;
+let remaining=TOTAL;
+let finished=false;
+
+const timer=document.getElementById("timer");
+const status=document.getElementById("status");
+const button=document.getElementById("continueBtn");
+const progress=document.getElementById("ringProgress");
+const nextInfo=document.getElementById("nextInfo");
+const caption=document.getElementById("caption");
+
+const circumference=2*Math.PI*82;
+progress.style.strokeDasharray=circumference;
+progress.style.strokeDashoffset=circumference;
+
+function updateTimer(){
+  timer.textContent=remaining;
+
+  const completed=(TOTAL-remaining)/TOTAL;
+  progress.style.strokeDashoffset=
+    circumference-(completed*circumference);
+}
+
+const countdown=setInterval(()=>{
+  remaining--;
+  updateTimer();
+
+  if(remaining<=0){
+    clearInterval(countdown);
+    finishStep();
+  }
+},1000);
+
+function finishStep(){
+  finished=true;
+  timer.textContent="✓";
+  caption.textContent="COMPLETED";
+  progress.style.strokeDashoffset=0;
+
+  status.textContent="All three steps are complete!";
+
+  button.disabled=false;
+  button.textContent="GET YOUR LINK  ➜";
+
+  nextInfo.classList.remove("hidden");
+}
+
+button.addEventListener("click",()=>{
+  if(!finished)return;
+  window.location.href="link.html";
+});
+</script>
+
+</body>
+</html>
