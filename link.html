@@ -9,7 +9,6 @@
 <style>
 :root{
   --bg:#080808;
-  --card:#15130e;
   --gold:#e8b84b;
   --gold2:#ffdf83;
   --text:#fff;
@@ -22,129 +21,87 @@ body{
   font-family:Arial,sans-serif;
   color:var(--text);
   background:radial-gradient(ellipse at top,#29200e 0%,var(--bg) 60%);
-  display:flex;
-  flex-direction:column;
+  display:flex;flex-direction:column;
 }
 header{
-  padding:20px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  padding:20px 7%;display:flex;
+  align-items:center;justify-content:space-between;
   border-bottom:1px solid var(--border);
 }
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--gold)}
 .status{font-size:12px;color:#9ce6ad}
 main{
-  width:100%;
-  max-width:620px;
-  margin:auto;
-  padding:35px 18px 55px;
-  text-align:center;
+  width:100%;max-width:620px;
+  margin:auto;padding:35px 18px 55px;text-align:center;
 }
 .card{
   background:linear-gradient(145deg,#1b1811,#100f0d);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:35px 23px;
-  box-shadow:0 20px 70px #0009;
+  border:1px solid var(--border);border-radius:24px;
+  padding:35px 23px;box-shadow:0 20px 70px #0009;
 }
 .success-icon{
-  width:82px;height:82px;
-  margin:0 auto 22px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:38px;
-  color:#101008;
+  width:82px;height:82px;margin:0 auto 22px;
+  border-radius:50%;display:grid;place-items:center;
+  font-size:38px;color:#101008;
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   box-shadow:0 0 35px #e8b84b44;
 }
 h1{font-size:30px;margin-bottom:12px}
 h1 span{color:var(--gold)}
 .subtitle{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.7;
-  margin-bottom:27px;
+  color:var(--muted);font-size:14px;
+  line-height:1.7;margin-bottom:27px;
 }
 .completed{
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:15px;
-  margin-bottom:24px;
-  background:#ffffff05;
+  border:1px solid var(--border);border-radius:14px;
+  padding:15px;margin-bottom:24px;background:#ffffff05;
 }
 .completed strong{color:var(--gold)}
 .completed p{font-size:13px;color:var(--muted);margin-top:6px}
 .link-area{
-  border:1px dashed var(--border);
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:20px;
-  background:#0005;
+  border:1px dashed var(--border);border-radius:14px;
+  padding:18px;margin-bottom:15px;background:#0005;
 }
-.link-label{
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:10px;
-}
+.link-label{color:var(--muted);font-size:12px;margin-bottom:10px}
 #linkStatus{
-  font-size:14px;
-  line-height:1.6;
-  color:var(--gold2);
-  overflow-wrap:anywhere;
+  font-size:14px;line-height:1.6;
+  color:var(--gold2);overflow-wrap:anywhere;
 }
 .btn{
-  display:block;
-  width:100%;
-  padding:16px;
-  border:0;
-  border-radius:12px;
+  display:block;width:100%;padding:16px;
+  border:0;border-radius:12px;
   background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#171006;
-  font-size:15px;
-  font-weight:900;
-  cursor:pointer;
-  text-decoration:none;
-  transition:.2s;
+  color:#171006;font-size:15px;font-weight:900;
+  cursor:pointer;text-decoration:none;transition:.2s;
 }
-.btn:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:not(:disabled):hover{transform:translateY(-2px)}
+.copy-btn{
+  margin-bottom:12px;background:transparent;
+  border:1px solid var(--border);color:var(--gold2);
+}
 .note{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
-  margin-top:18px;
+  font-size:12px;color:var(--muted);
+  line-height:1.6;margin-top:18px;
 }
-footer{
-  text-align:center;
-  padding:20px;
-  color:#777;
-  font-size:12px;
-}
+footer{text-align:center;padding:20px;color:#777;font-size:12px}
+
 body.theme-snow{
-  --bg:#edf2f8;--card:#fff;--text:#182333;
-  --muted:#627083;--border:#cbd7e6;
-  background:linear-gradient(135deg,#edf2f8,#dce8f5);
+  --bg:#edf2f8;--text:#182333;--muted:#627083;
+  --border:#cbd7e6;background:linear-gradient(135deg,#edf2f8,#dce8f5);
 }
 body.theme-snow .card{background:#fff}
-body.theme-snow .link-area,
-body.theme-snow .completed{background:#f3f6fa}
+body.theme-snow .link-area,body.theme-snow .completed{background:#f3f6fa}
 body.theme-rain{
-  --bg:#071522;--card:#0d2333;--text:#e7f5ff;
-  --muted:#9bb7c9;--border:#244b63;
-  --gold:#50c9df;--gold2:#a4efff;
+  --bg:#071522;--text:#e7f5ff;--muted:#9bb7c9;
+  --border:#244b63;--gold:#50c9df;--gold2:#a4efff;
   background:linear-gradient(140deg,#071522,#102c40);
 }
 body.theme-rain .card{background:#0d2333}
 body.theme-fire{
-  --bg:#190906;--card:#2a1009;--text:#fff0e5;
-  --muted:#d0a99b;--border:#74331d;
-  --gold:#ff792e;--gold2:#ffc16a;
+  --bg:#190906;--text:#fff0e5;--muted:#d0a99b;
+  --border:#74331d;--gold:#ff792e;--gold2:#ffc16a;
   background:radial-gradient(ellipse at top,#54200d,#190906 65%);
 }
 body.theme-fire .card{background:#2a1009}
@@ -169,27 +126,30 @@ body.theme-fire .card{background:#2a1009}
     <h1>Your Link Is <span>Ready!</span></h1>
 
     <p class="subtitle">
-      Great job! You have reached the final step.
-      Your destination link will appear here after secure verification.
+      Congratulations! Your unlock process is complete.
+      Your original destination link will appear below.
     </p>
 
     <div class="completed">
       <strong>✓ Unlock Steps Completed</strong>
-      <p>You have reached the final link page.</p>
+      <p>Your destination link is ready to access.</p>
     </div>
 
     <div class="link-area">
       <div class="link-label">YOUR DESTINATION LINK</div>
-      <div id="linkStatus">Waiting for secure link verification...</div>
+      <div id="linkStatus">Verifying your unlock session...</div>
     </div>
 
-    <button class="btn" id="openBtn" disabled>
-      YOUR LINK WILL APPEAR HERE
+    <button class="btn copy-btn" id="copyBtn" disabled>
+      COPY LINK
     </button>
 
-    <p class="note">
-      For your security, destination links are provided only
-      after server-side verification.
+    <button class="btn" id="openBtn" disabled>
+      OPEN YOUR LINK ↗
+    </button>
+
+    <p class="note" id="message">
+      Your link will appear after secure server verification.
     </p>
   </div>
 </main>
@@ -201,6 +161,8 @@ body.theme-fire .card{background:#2a1009}
 <script>
 const API = "https://nuviflick-api.e28989172.workers.dev";
 
+let destinationUrl = "";
+
 async function loadTheme(){
   try{
     const response = await fetch(API + "/api/public-settings");
@@ -210,16 +172,55 @@ async function loadTheme(){
     if(["gold","snow","rain","fire"].includes(theme)){
       document.body.classList.add("theme-" + theme);
     }
+  }catch(error){}
+}
+
+function setDestination(url){
+  try{
+    const parsed = new URL(url);
+
+    if(!["http:","https:"].includes(parsed.protocol)){
+      throw new Error("Invalid URL");
+    }
+
+    destinationUrl = parsed.href;
+
+    document.getElementById("linkStatus").textContent =
+      destinationUrl;
+
+    document.getElementById("copyBtn").disabled = false;
+    document.getElementById("openBtn").disabled = false;
+
+    document.getElementById("message").textContent =
+      "Your original destination link is ready!";
   }catch(error){
-    console.log("Using default theme");
+    document.getElementById("linkStatus").textContent =
+      "Unable to verify your destination link.";
   }
 }
 
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  if(!destinationUrl)return;
+
+  try{
+    await navigator.clipboard.writeText(destinationUrl);
+    document.getElementById("copyBtn").textContent = "✓ COPIED!";
+  }catch(error){
+    document.getElementById("message").textContent =
+      "Copy unavailable. Please try opening your link.";
+  }
+});
+
+document.getElementById("openBtn").addEventListener("click",()=>{
+  if(!destinationUrl)return;
+  window.location.assign(destinationUrl);
+});
+
 loadTheme();
 
-// Secure destination-link integration will be connected
-// after the backend unlock verification API is ready.
-// Do not read destination URLs directly from query parameters.
+// Destination URL will be supplied here by the
+// secure backend unlock-verification API.
+// Do not accept an unverified URL from the page query string.
 </script>
 </body>
 </html>
