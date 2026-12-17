@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,13 +71,13 @@ header{
   padding:8px 12px;
 }
 
-/* AD SLOTS */
+/* RESPONSIVE AD SLOTS */
 .ad-slot{
   width:min(728px,94%);
-  min-height:90px;
   margin:18px auto;
   padding:8px;
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
@@ -87,19 +86,16 @@ header{
   border-radius:12px;
   background:var(--panel);
 }
-.ad-slot ins,
-.ad-slot iframe{
-  max-width:100%;
-}
+.ad-slot iframe{max-width:100%}
 .ad-label{
   color:var(--muted);
   font-size:9px;
   letter-spacing:1px;
-  margin-bottom:5px;
+  margin-bottom:7px;
 }
-.ad-content{
-  width:100%;
-}
+.ad-banner-small{min-height:80px}
+.ad-native{min-height:120px}
+.ad-banner-large{min-height:285px}
 
 main{
   width:min(620px,92%);
@@ -266,10 +262,12 @@ footer{
   .ring,.ring svg{width:175px;height:175px}
   .timer-number{font-size:61px}
   .ad-slot{
-    min-height:100px;
     width:96%;
     margin:14px auto;
   }
+  .ad-banner-small{min-height:75px}
+  .ad-native{min-height:120px}
+  .ad-banner-large{min-height:270px}
 }
 </style>
 </head>
@@ -281,12 +279,23 @@ footer{
   <div class="header-step">FINAL STEP · 3 OF 3</div>
 </header>
 
-<!-- AD SLOT 1: HEADER BANNER -->
-<div class="ad-slot">
-  <div class="ad-content">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <!-- PASTE YOUR AD NETWORK CODE HERE -->
-  </div>
+<!-- AD SLOT 1: 320x50 BANNER -->
+<div class="ad-slot ad-banner-small">
+  <div class="ad-label">ADVERTISEMENT</div>
+
+  <script>
+    atOptions = {
+      'key' : 'a186aa3faae73c82a6d4c6ee16f0ce31',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script
+    data-cfasync="false"
+    src="https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31">
+  </script>
 </div>
 
 <main>
@@ -343,20 +352,37 @@ footer{
   </section>
 </main>
 
-<!-- AD SLOT 2: BELOW COUNTDOWN -->
-<div class="ad-slot">
-  <div class="ad-content">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <!-- PASTE YOUR AD NETWORK CODE HERE -->
-  </div>
+<!-- AD SLOT 2: NATIVE BANNER -->
+<div class="ad-slot ad-native">
+  <div class="ad-label">ADVERTISEMENT</div>
+
+  <div id="container-613f563b2e6cddbd4e1415e4634fdc99"></div>
+
+  <script
+    async
+    fetchpriority="high"
+    data-cfasync="false"
+    src="https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99">
+  </script>
 </div>
 
-<!-- AD SLOT 3: ABOVE FOOTER -->
-<div class="ad-slot">
-  <div class="ad-content">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <!-- PASTE YOUR AD NETWORK CODE HERE -->
-  </div>
+<!-- AD SLOT 3: 300x250 BANNER -->
+<div class="ad-slot ad-banner-large">
+  <div class="ad-label">ADVERTISEMENT</div>
+
+  <script>
+    atOptions = {
+      'key' : '89527907344a0c3bbfb2d5a79b5bb5f2',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+    };
+  </script>
+  <script
+    data-cfasync="false"
+    src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2">
+  </script>
 </div>
 
 <footer>
