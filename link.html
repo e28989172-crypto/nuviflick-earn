@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -88,7 +87,7 @@ h1 span{color:var(--gold)}
 }
 footer{text-align:center;padding:20px;color:#777;font-size:12px}
 
-/* Advertisement slots */
+/* Advertisement styling */
 .ad-slot{
   width:min(728px,94%);
   min-height:90px;
@@ -108,10 +107,42 @@ footer{text-align:center;padding:20px;color:#777;font-size:12px}
   color:var(--muted);
   font-size:9px;
   letter-spacing:1px;
-  margin-bottom:5px;
+  margin-bottom:7px;
 }
-.ad-slot ins,
 .ad-slot iframe{max-width:100%}
+.banner-container{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:60px;
+  overflow:hidden;
+}
+#bannerAd{
+  min-height:60px;
+}
+#nativeAd{
+  width:100%;
+  min-height:100px;
+}
+#container-613f563b2e6cddbd4e1415e4634fdc99{
+  width:100%;
+  max-width:100%;
+  overflow:hidden;
+}
+.smartlink-btn{
+  display:block;
+  margin:18px auto 0;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--gold2);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+  background:#ffffff05;
+}
+.smartlink-btn:hover{background:#ffffff12}
 
 body.theme-snow{
   --bg:#edf2f8;--text:#182333;--muted:#627083;
@@ -131,12 +162,13 @@ body.theme-fire{
   background:radial-gradient(ellipse at top,#54200d,#190906 65%);
 }
 body.theme-fire .card{background:#2a1009}
+
 @media(max-width:480px){
   header{padding:17px 5%}
   h1{font-size:26px}
   .card{padding:29px 17px}
   .ad-slot{
-    min-height:100px;
+    min-height:70px;
     width:96%;
     margin:14px auto;
   }
@@ -150,11 +182,11 @@ body.theme-fire .card{background:#2a1009}
   <div class="status">● Secure Link System</div>
 </header>
 
-<!-- AD SLOT 1: BELOW HEADER -->
+<!-- NATIVE BANNER AD -->
 <div class="ad-slot">
   <div class="ad-content">
     <div class="ad-label">ADVERTISEMENT</div>
-    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+    <div id="container-613f563b2e6cddbd4e1415e4634fdc99"></div>
   </div>
 </div>
 
@@ -190,22 +222,22 @@ body.theme-fire .card{background:#2a1009}
     <p class="note" id="message">
       Your link will appear after secure server verification.
     </p>
+
+    <!-- OPTIONAL SMARTLINK OFFER -->
+    <a class="smartlink-btn"
+       href="https://araplhn.org/4/b672eb96bd85c4bcd083d5478d0ac57a"
+       target="_blank"
+       rel="nofollow sponsored noopener">
+      VIEW SPONSORED OFFER ↗
+    </a>
   </div>
 </main>
 
-<!-- AD SLOT 2: BELOW MAIN CARD -->
+<!-- RESPONSIVE BANNER AD -->
 <div class="ad-slot">
   <div class="ad-content">
     <div class="ad-label">ADVERTISEMENT</div>
-    <!-- PASTE YOUR AD NETWORK CODE HERE -->
-  </div>
-</div>
-
-<!-- AD SLOT 3: ABOVE FOOTER -->
-<div class="ad-slot">
-  <div class="ad-content">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+    <div class="banner-container" id="bannerAd"></div>
   </div>
 </div>
 
@@ -270,6 +302,68 @@ document.getElementById("openBtn").addEventListener("click",()=>{
   if(!destinationUrl)return;
   window.location.assign(destinationUrl);
 });
+
+/* Load responsive Adsterra banner */
+(function loadResponsiveBanner(){
+  const container = document.getElementById("bannerAd");
+  const mobile = window.matchMedia("(max-width: 480px)").matches;
+
+  const ad = mobile
+    ? {
+        key:"a186aa3faae73c82a6d4c6ee16f0ce31",
+        width:320,
+        height:50,
+        src:"https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31"
+      }
+    : {
+        key:"89527907344a0c3bbfb2d5a79b5bb5f2",
+        width:300,
+        height:250,
+        src:"https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"
+      };
+
+  window.atOptions = {
+    key:ad.key,
+    format:"iframe",
+    height:ad.height,
+    width:ad.width,
+    params:{}
+  };
+
+  const script = document.createElement("script");
+  script.src = ad.src;
+  script.dataset.cfasync = "false";
+  script.async = false;
+
+  container.style.minHeight = ad.height + "px";
+  container.appendChild(script);
+})();
+
+/* Native Banner */
+(function loadNativeBanner(){
+  const script = document.createElement("script");
+  script.async = true;
+  script.fetchPriority = "high";
+  script.dataset.cfasync = "false";
+  script.src = "https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99";
+  document.body.appendChild(script);
+})();
+
+/* Adsterra SocialBar */
+(function loadSocialBar(){
+  const script = document.createElement("script");
+  script.dataset.cfasync = "false";
+  script.src = "https://bauval.org/14/12d2a2506072449ee581e9632b35a153";
+  document.body.appendChild(script);
+})();
+
+/* Adsterra Popunder */
+(function loadPopunder(){
+  const script = document.createElement("script");
+  script.dataset.cfasync = "false";
+  script.src = "https://abscloud.org/1/8cf42ae14de5089bf4dea5deb2211f12";
+  document.body.appendChild(script);
+})();
 
 loadTheme();
 
