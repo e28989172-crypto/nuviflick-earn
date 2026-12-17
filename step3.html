@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,6 +70,35 @@ header{
   border:1px solid var(--border);
   border-radius:30px;
   padding:8px 12px;
+}
+
+/* AD SLOTS */
+.ad-slot{
+  width:min(728px,94%);
+  min-height:90px;
+  margin:18px auto;
+  padding:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+}
+.ad-slot ins,
+.ad-slot iframe{
+  max-width:100%;
+}
+.ad-label{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  margin-bottom:5px;
+}
+.ad-content{
+  width:100%;
 }
 
 main{
@@ -235,6 +265,11 @@ footer{
   .step-card{padding:25px 16px}
   .ring,.ring svg{width:175px;height:175px}
   .timer-number{font-size:61px}
+  .ad-slot{
+    min-height:100px;
+    width:96%;
+    margin:14px auto;
+  }
 }
 </style>
 </head>
@@ -245,6 +280,14 @@ footer{
   <div class="logo">NUVIFLICK <span>EARN</span></div>
   <div class="header-step">FINAL STEP · 3 OF 3</div>
 </header>
+
+<!-- AD SLOT 1: HEADER BANNER -->
+<div class="ad-slot">
+  <div class="ad-content">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+  </div>
+</div>
 
 <main>
   <div class="top-label">FINAL VERIFICATION</div>
@@ -299,6 +342,22 @@ footer{
     </div>
   </section>
 </main>
+
+<!-- AD SLOT 2: BELOW COUNTDOWN -->
+<div class="ad-slot">
+  <div class="ad-content">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+  </div>
+</div>
+
+<!-- AD SLOT 3: ABOVE FOOTER -->
+<div class="ad-slot">
+  <div class="ad-content">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+  </div>
+</div>
 
 <footer>
   © 2026 NUVIFLICK EARN · All Rights Reserved
