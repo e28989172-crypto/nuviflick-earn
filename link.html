@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,6 +88,31 @@ h1 span{color:var(--gold)}
 }
 footer{text-align:center;padding:20px;color:#777;font-size:12px}
 
+/* Advertisement slots */
+.ad-slot{
+  width:min(728px,94%);
+  min-height:90px;
+  margin:18px auto;
+  padding:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg);
+}
+.ad-content{width:100%}
+.ad-label{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  margin-bottom:5px;
+}
+.ad-slot ins,
+.ad-slot iframe{max-width:100%}
+
 body.theme-snow{
   --bg:#edf2f8;--text:#182333;--muted:#627083;
   --border:#cbd7e6;background:linear-gradient(135deg,#edf2f8,#dce8f5);
@@ -109,6 +135,11 @@ body.theme-fire .card{background:#2a1009}
   header{padding:17px 5%}
   h1{font-size:26px}
   .card{padding:29px 17px}
+  .ad-slot{
+    min-height:100px;
+    width:96%;
+    margin:14px auto;
+  }
 }
 </style>
 </head>
@@ -118,6 +149,14 @@ body.theme-fire .card{background:#2a1009}
   <div class="logo">NUVI<span>FLICK</span> EARN</div>
   <div class="status">● Secure Link System</div>
 </header>
+
+<!-- AD SLOT 1: BELOW HEADER -->
+<div class="ad-slot">
+  <div class="ad-content">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+  </div>
+</div>
 
 <main>
   <div class="card">
@@ -153,6 +192,22 @@ body.theme-fire .card{background:#2a1009}
     </p>
   </div>
 </main>
+
+<!-- AD SLOT 2: BELOW MAIN CARD -->
+<div class="ad-slot">
+  <div class="ad-content">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+  </div>
+</div>
+
+<!-- AD SLOT 3: ABOVE FOOTER -->
+<div class="ad-slot">
+  <div class="ad-content">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <!-- PASTE YOUR AD NETWORK CODE HERE -->
+  </div>
+</div>
 
 <footer>
   © 2026 NUVIFLICK EARN · Smart Links. Better Sharing.
