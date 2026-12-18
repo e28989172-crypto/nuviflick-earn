@@ -414,58 +414,139 @@ async function loadAdminTheme(){
 }
 loadAdminTheme();
 
-/* Nine-second final countdown */
-const TOTAL=9;
-let remaining=TOTAL;
-let finished=false;
 
-const timer=document.getElementById("timer");
-const status=document.getElementById("status");
-const button=document.getElementById("continueBtn");
-const progress=document.getElementById("ringProgress");
-const nextInfo=document.getElementById("nextInfo");
-const caption=document.getElementById("caption");
+/* Server-verified Final Step */
+const token = new URLSearchParams(window.location.search).get("token");
 
-const circumference=2*Math.PI*82;
-progress.style.strokeDasharray=circumference;
-progress.style.strokeDashoffset=circumference;
+let TOTAL = 9;
+let remaining = TOTAL;
+let finished = false;
+let submitting = false;
+let countdown = null;
 
-function updateTimer(){
-  timer.textContent=remaining;
+const timer = document.getElementById("timer");
+const status = document.getElementById("status");
+const button = document.getElementById("continueBtn");
+const progress = document.getElementById("ringProgress");
+const nextInfo = document.getElementById("nextInfo");
+const caption = document.getElementById("caption");
 
-  const completed=(TOTAL-remaining)/TOTAL;
-  progress.style.strokeDashoffset=
-    circumference-(completed*circumference);
+const circumference = 2 * Math.PI * 82;
+progress.style.strokeDasharray = circumference;
+progress.style.strokeDashoffset = circumference;
+
+function updateTimer() {
+  timer.textContent = remaining;
+
+  const completed = TOTAL > 0 ? (TOTAL - remaining) / TOTAL : 1;
+  progress.style.strokeDashoffset =
+    circumference - (completed * circumference);
 }
 
-const countdown=setInterval(()=>{
-  remaining--;
-  updateTimer();
+function finishStep() {
+  finished = true;
+  timer.textContent = "✓";
+  caption.textContent = "COMPLETED";
+  progress.style.strokeDashoffset = 0;
 
-  if(remaining<=0){
-    clearInterval(countdown);
-    finishStep();
-  }
-},1000);
-
-function finishStep(){
-  finished=true;
-  timer.textContent="✓";
-  caption.textContent="COMPLETED";
-  progress.style.strokeDashoffset=0;
-
-  status.textContent="All three steps are complete!";
-
-  button.disabled=false;
-  button.textContent="GET YOUR LINK  ➜";
-
+  status.textContent = "Timer completed. Verify to unlock your link.";
+  button.disabled = false;
+  button.textContent = "GET YOUR LINK ➜";
   nextInfo.classList.remove("hidden");
 }
 
-button.addEventListener("click",()=>{
-  if(!finished)return;
-  window.location.href="link.html";
+async function startStep3() {
+  if (!token) {
+    status.textContent = "Unlock session missing. Open your short link again.";
+    button.disabled = true;
+    return;
+  }
+
+  try {
+    const response = await fetch(API + "/api/unlock/start", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: token })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.step !== 3) {
+      throw new Error(data.message || data.error || "Unable to start final step.");
+    }
+
+    TOTAL = Number(data.requiredSeconds);
+    const startedAt = Number(data.startedAt);
+
+    if (!Number.isFinite(TOTAL) || !Number.isFinite(startedAt) || TOTAL < 0) {
+      throw new Error("Invalid timer response.");
+    }
+
+    function tick() {
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      remaining = Math.max(0, TOTAL - elapsed);
+      updateTimer();
+
+      if (remaining <= 0) {
+        clearInterval(countdown);
+        finishStep();
+      }
+    }
+
+    tick();
+
+    if (!finished) {
+      countdown = setInterval(tick, 500);
+    }
+
+  } catch (error) {
+    status.textContent = error.message;
+    button.disabled = true;
+  }
+}
+
+button.addEventListener("click", async () => {
+  if (!finished || submitting) return;
+
+  submitting = true;
+  button.disabled = true;
+  button.textContent = "VERIFYING...";
+
+  try {
+    const response = await fetch(API + "/api/unlock/complete", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: token })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.completed !== true || !data.destination) {
+      throw new Error(data.message || data.error || "Final verification failed.");
+    }
+
+    const destination = new URL(data.destination);
+
+    if (!["http:", "https:"].includes(destination.protocol)) {
+      throw new Error("Invalid destination URL.");
+    }
+
+    sessionStorage.setItem("nuviflick_verified_destination", destination.href);
+
+    window.location.href = "link.html";
+
+  } catch (error) {
+    submitting = false;
+    button.disabled = false;
+    button.textContent = "TRY AGAIN";
+    status.textContent = error.message;
+  }
 });
+
+startStep3();
+
 </script>
 
 </body>
