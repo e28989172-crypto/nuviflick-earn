@@ -500,8 +500,34 @@ function finishStep(){
 button.addEventListener("click",()=>{
   if(!finished)return;
 
-  window.location.href="step2.html";
-});
+  const token = new URLSearchParams(window.location.search).get("token");
+
+(async () => {
+  if (!token) {
+    alert("Unlock session missing. Please open your short link again.");
+    return;
+  }
+
+  try {
+    const response = await fetch(API + "/api/unlock/complete", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: token })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.nextStep !== 2) {
+      throw new Error(data.message || data.error || "Step 1 verification failed.");
+    }
+
+    window.location.href = "step2.html?token=" + encodeURIComponent(token);
+  } catch (error) {
+    alert(error.message);
+  }
+})();
+  
 </script>
 
 </body>
