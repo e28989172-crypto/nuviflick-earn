@@ -453,6 +453,15 @@ src="https://bauval.org/14/12d2a2506072449ee581e9632b35a153"></script>
 
 <script>
 const API = "https://nuviflick-api.e28989172.workers.dev";
+  const params = new URLSearchParams(window.location.search);
+const token = params.get("token");
+
+if (!token) {
+  alert("Invalid unlock session. Please open your short link again.");
+} else {
+  document.getElementById("startStep1").href =
+    "step1.html?token=" + encodeURIComponent(token);
+}
 
 async function loadAdminTheme(){
   try{
