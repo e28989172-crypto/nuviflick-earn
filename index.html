@@ -264,25 +264,209 @@ footer h4{font-size:12px;margin:0 0 13px}
 </div>
 
 <script>
-const menuBtn=document.getElementById('menuBtn');
-const mobileMenu=document.getElementById('mobileMenu');
-menuBtn.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰'});
-function closeMenu(){mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}
-document.getElementById('creatorForm').addEventListener('submit',e=>{
- e.preventDefault();
- const url=document.getElementById('destination').value.trim();
- const notice=document.getElementById('formNotice');
- if(!url){notice.textContent='Please enter a destination URL first.';notice.style.display='block';return}
- try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();notice.textContent='Your settings are selected. Actual link generation will be enabled after the secure backend and database are connected.'}
- catch(err){notice.textContent='Please enter a valid http:// or https:// URL.'}
- notice.style.display='block';
+
+const API_URL = "https://nuviflick-api.e28989172.workers.dev";
+
+// Mobile menu
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener("click", () => {
+    const open = mobileMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "×" : "☰";
+  });
+}
+
+function closeMenu() {
+  if (!mobileMenu || !menuBtn) return;
+  mobileMenu.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.textContent = "☰";
+}
+
+// URL Shortener
+const creatorForm = document.getElementById("creatorForm");
+
+if (creatorForm) {
+  creatorForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const destination = document.getElementById("destination").value.trim();
+    const alias = document.getElementById("alias").value.trim();
+    const expiry = document.getElementById("expiry").value;
+    const notice = document.getElementById("formNotice");
+    const submitButton = creatorForm.querySelector('button[type="submit"]');
+
+    notice.replaceChildren();
+    notice.style.display = "block";
+
+    if (!destination) {
+      notice.textContent = "Please enter a destination URL.";
+      return;
+    }
+
+    try {
+      const parsed = new URL(destination);
+      if (!["http:", "https:"].includes(parsed.protocol)) {
+        throw new Error();
+      }
+    } catch {
+      notice.textContent = "Please enter a valid public HTTP or HTTPS URL.";
+      return;
+    }
+
+    if (alias && !/^[A-Za-z0-9_-]{4,32}$/.test(alias)) {
+      notice.textContent =
+        "Custom alias must be 4–32 characters (letters, numbers, _ or -).";
+      return;
+    }
+
+    const requestBody = {
+      destination: destination
+    };
+
+    if (alias) {
+      requestBody.customSlug = alias;
+    }
+
+    if (expiry !== "never") {
+      const days = Number(expiry);
+
+      if (Number.isInteger(days) && days > 0) {
+        requestBody.expiresAt =
+          Math.floor(Date.now() / 1000) + days * 86400;
+      }
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating your link...";
+    notice.textContent = "Please wait. Creating your short link...";
+
+    try {
+      const response = await fetch(`${API_URL}/api/links`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(requestBody)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.ok !== true) {
+        const message =
+          result.error?.message ||
+          result.message ||
+          result.error ||
+          "Unable to create your short link.";
+
+        throw new Error(
+          typeof message === "string" ? message : "Request failed."
+        );
+      }
+
+      const shortUrl = result.shortUrl;
+
+      if (!shortUrl) {
+        throw new Error("Short link was not returned by the server.");
+      }
+
+      const heading = document.createElement("strong");
+      heading.textContent = "Your short link is ready!";
+
+      const link = document.createElement("a");
+      link.href = shortUrl;
+      link.textContent = shortUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.display = "block";
+      link.style.margin = "10px 0";
+      link.style.color = "#c5aaff";
+      link.style.overflowWrap = "anywhere";
+
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "btn btn-gold";
+      copyButton.textContent = "Copy Short Link";
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(shortUrl);
+          copyButton.textContent = "Copied!";
+        } catch {
+          copyButton.textContent = "Copy failed";
+        }
+      });
+
+      notice.replaceChildren(heading, link, copyButton);
+
+    } catch (error) {
+      notice.textContent =
+        error.message || "Something went wrong. Please try again.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Continue to create link →";
+    }
+  });
+}
+
+// Login and Signup modals
+function openModal(id) {
+  closeModals();
+
+  const modal = document.getElementById(id);
+
+  if (modal) {
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+}
+
+function closeModals() {
+  document.querySelectorAll(".modal").forEach((modal) => {
+    modal.classList.remove("open");
+  });
+
+  document.body.style.overflow = "";
+}
+
+function showAuthNotice() {
+  const modal = document.querySelector(".modal.open");
+  if (!modal) return;
+
+  const notice = modal.querySelector(".notice");
+
+  if (notice) {
+    notice.style.display = "block";
+  }
+}
+
+// Close modal on outside click
+document.querySelectorAll(".modal").forEach((modal) => {
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeModals();
+    }
+  });
 });
-function openModal(id){closeModals();document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
-function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''}
-function showAuthNotice(){const modal=document.querySelector('.modal.open');if(!modal)return;const notice=modal.querySelector('.notice');notice.style.display='block'}
-document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',e=>{if(e.target===modal)closeModals()}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
-document.getElementById('year').textContent=new Date().getFullYear();
+
+// Close modal with Escape
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeModals();
+  }
+});
+
+// Footer year
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
 </script>
 </body>
 </html>
