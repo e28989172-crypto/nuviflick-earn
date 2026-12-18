@@ -367,9 +367,20 @@ document.getElementById("openBtn").addEventListener("click",()=>{
 
 loadTheme();
 
-// Destination URL will be supplied here by the
-// secure backend unlock-verification API.
-// Do not accept an unverified URL from the page query string.
+/* Load server-verified destination from Step 3 */
+const verifiedDestination =
+  sessionStorage.getItem("nuviflick_verified_destination");
+
+if (verifiedDestination) {
+  sessionStorage.removeItem("nuviflick_verified_destination");
+  setDestination(verifiedDestination);
+} else {
+  document.getElementById("linkStatus").textContent =
+    "Verified destination link not found.";
+
+  document.getElementById("message").textContent =
+    "Please open your original short link and complete the unlock steps again.";
+}
 </script>
 </body>
 </html>
