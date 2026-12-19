@@ -484,7 +484,10 @@ function showAuthNotice() {
     notice.style.display = "block";
   }
 }
-
+// Google Login
+function startGoogleLogin() {
+  window.location.href = `${API_URL}/api/auth/google`;
+}
 // Close modal on outside click
 document.querySelectorAll(".modal").forEach((modal) => {
   modal.addEventListener("click", (e) => {
