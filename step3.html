@@ -455,6 +455,7 @@ function finishStep() {
   nextInfo.classList.remove("hidden");
 }
 
+
 async function startStep3() {
   if (!token) {
     status.textContent = "Unlock session missing. Open your short link again.";
@@ -463,6 +464,9 @@ async function startStep3() {
   }
 
   try {
+    button.disabled = true;
+    button.textContent = "PLEASE WAIT...";
+
     const response = await fetch(API + "/api/unlock/start", {
       method: "POST",
       credentials: "include",
@@ -473,19 +477,27 @@ async function startStep3() {
     const data = await response.json();
 
     if (!response.ok || data.step !== 3) {
-      throw new Error(data.message || data.error || "Unable to start final step.");
+      throw new Error(
+        data.message || data.error || "Unable to start final step."
+      );
     }
 
     TOTAL = Number(data.requiredSeconds);
-    const startedAt = Number(data.startedAt);
 
-    if (!Number.isFinite(TOTAL) || !Number.isFinite(startedAt) || TOTAL < 0) {
-      throw new Error("Invalid timer response.");
+    if (!Number.isFinite(TOTAL) || TOTAL < 1) {
+      throw new Error("Invalid timer duration.");
     }
 
+    // Start countdown when Step 3 opens
+    const startTime = Date.now();
+    const endTime = startTime + (TOTAL * 1000);
+
     function tick() {
-      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-      remaining = Math.max(0, TOTAL - elapsed);
+      remaining = Math.max(
+        0,
+        Math.ceil((endTime - Date.now()) / 1000)
+      );
+
       updateTimer();
 
       if (remaining <= 0) {
@@ -497,12 +509,13 @@ async function startStep3() {
     tick();
 
     if (!finished) {
-      countdown = setInterval(tick, 500);
+      countdown = setInterval(tick, 250);
     }
 
   } catch (error) {
     status.textContent = error.message;
     button.disabled = true;
+    button.textContent = "PLEASE WAIT...";
   }
 }
 
@@ -524,7 +537,9 @@ button.addEventListener("click", async () => {
     const data = await response.json();
 
     if (!response.ok || data.completed !== true || !data.destination) {
-      throw new Error(data.message || data.error || "Final verification failed.");
+      throw new Error(
+        data.message || data.error || "Final verification failed."
+      );
     }
 
     const destination = new URL(data.destination);
@@ -533,7 +548,10 @@ button.addEventListener("click", async () => {
       throw new Error("Invalid destination URL.");
     }
 
-    sessionStorage.setItem("nuviflick_verified_destination", destination.href);
+    sessionStorage.setItem(
+      "nuviflick_verified_destination",
+      destination.href
+    );
 
     window.location.href = "link.html";
 
