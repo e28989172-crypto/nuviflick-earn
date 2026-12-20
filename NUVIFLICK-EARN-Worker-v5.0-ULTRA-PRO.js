@@ -3280,8 +3280,8 @@ if (status === "rejected" && !["pending", "approved"].includes(row.status)) {
             .prepare(
               `INSERT OR IGNORE INTO coin_transactions(user_id,amount,type,reason,reference_id,created_at)
                SELECT ?,?,'withdrawal_refund','Rejected withdrawal refund',?,?
-               WHERE EXISTS(SELECT 1 FROM withdrawals WHERE id=? AND status NOT IN ('rejected','paid'))
-                 AND NOT EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=?)`
+               WHERE EXISTS(SELECT 1 FROM withdrawals WHERE id=? AND status=?)
+  AND NOT EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=?)
             )
             .bind(row.user_id, row.coins, refundRef, ts, id, refundRef),
           db.prepare("UPDATE users SET coins=coins+? WHERE id=? AND changes()>0").bind(row.coins, row.user_id),
