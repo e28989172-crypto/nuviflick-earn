@@ -3022,36 +3022,130 @@ if (amount > 0) {
     if (existing?.status === "paid") return ok({ credited: false, duplicate: true });
     if (existing?.status === "pending") return fail("EVENT_PROCESSING", "This ad event is already being processed.", 409);
 
-    // Enforce per-slot daily limit if configured (> 0)
-    const dailyLimit = Number(slot.daily_limit || 0);
-    if (dailyLimit > 0) {
-      const usedToday = await db
-        .prepare("SELECT COUNT(*) n FROM ad_reward_events WHERE user_id=? AND slot_key=? AND status='paid' AND created_at>=?")
-        .bind(userId, slotKey, istStart(istDay(now(), tzName(env))))
-        .first();
-      if (Number(usedToday?.n || 0) >= dailyLimit) {
-        return fail("AD_DAILY_LIMIT", "Daily reward limit for this ad slot reached.", 429);
-      }
-    }
+        // Atomically reserve the ad reward against the per-slot daily limit.
+    // Pending + paid events both consume a slot's daily allowance.
+    const dailyLimit = Math.max(0, Math.floor(Number(slot.daily_limit) || 0));
+    const reserveTime = now();
+    const dayStart = istStart(istDay(reserveTime, tzName(env)));
 
     let reserve;
+
     if (existing?.status === "failed") {
       reserve = await db
         .prepare(
-          "UPDATE ad_reward_events SET status='pending',user_id=?,slot_key=?,reward_coins=?,created_at=? WHERE event_id=? AND status='failed'"
+          `UPDATE ad_reward_events
+           SET status='pending',
+               user_id=?,
+               slot_key=?,
+               reward_coins=?,
+               created_at=?
+           WHERE event_id=?
+             AND status='failed'
+             AND (
+               ? <= 0
+               OR (
+                 SELECT COUNT(*)
+                 FROM ad_reward_events
+                 WHERE user_id=?
+                   AND slot_key=?
+                   AND status IN ('pending','paid')
+                   AND created_at>=?
+                   AND event_id<>?
+               ) < ?
+             )`
         )
-        .bind(userId, slotKey, Number(slot.reward_coins), now(), eventId)
+        .bind(
+          userId,
+          slotKey,
+          Number(slot.reward_coins),
+          reserveTime,
+          eventId,
+          dailyLimit,
+          userId,
+          slotKey,
+          dayStart,
+          eventId,
+          dailyLimit
+        )
         .run();
     } else {
       reserve = await db
         .prepare(
-          "INSERT OR IGNORE INTO ad_reward_events(event_id,user_id,slot_key,reward_coins,status,created_at) VALUES(?,?,?,?,'pending',?)"
+          `INSERT OR IGNORE INTO ad_reward_events
+             (event_id,user_id,slot_key,reward_coins,status,created_at)
+           SELECT ?,?,?,?,'pending',?
+           WHERE
+             ? <= 0
+             OR (
+               SELECT COUNT(*)
+               FROM ad_reward_events
+               WHERE user_id=?
+                 AND slot_key=?
+                 AND status IN ('pending','paid')
+                 AND created_at>=?
+             ) < ?`
         )
-        .bind(eventId, userId, slotKey, Number(slot.reward_coins), now())
+        .bind(
+          eventId,
+          userId,
+          slotKey,
+          Number(slot.reward_coins),
+          reserveTime,
+          dailyLimit,
+          userId,
+          slotKey,
+          dayStart,
+          dailyLimit
+        )
         .run();
     }
-    if (reserve.meta.changes !== 1) return fail("EVENT_DUPLICATE", "This ad event was already received.", 409);
 
+    if (reserve.meta.changes !== 1) {
+  const latest = await db
+    .prepare("SELECT status FROM ad_reward_events WHERE event_id=?")
+    .bind(eventId)
+    .first();
+
+  if (latest?.status === "paid") {
+    return ok({ credited: false, duplicate: true });
+  }
+
+  if (latest?.status === "pending") {
+    return fail(
+      "EVENT_PROCESSING",
+      "This ad event is already being processed.",
+      409
+    );
+  }
+
+  if (dailyLimit > 0) {
+    const usedToday = await db
+      .prepare(
+        `SELECT COUNT(*) n
+         FROM ad_reward_events
+         WHERE user_id=?
+           AND slot_key=?
+           AND status IN ('pending','paid')
+           AND created_at>=?`
+      )
+      .bind(userId, slotKey, dayStart)
+      .first();
+
+    if (Number(usedToday?.n || 0) >= dailyLimit) {
+      return fail(
+        "AD_DAILY_LIMIT",
+        "Daily reward limit for this ad slot reached.",
+        429
+      );
+    }
+  }
+
+  return fail(
+    "EVENT_DUPLICATE",
+    "This ad event could not be reserved.",
+    409
+  );
+}
     try {
       const cr = await credit(db, userId, Number(slot.reward_coins), "ad_reward", `Verified rewarded ad: ${slotKey}`, `ad:${eventId}`, true, tzName(env));
       await db.prepare("UPDATE ad_reward_events SET status='paid' WHERE event_id=? AND status='pending'").bind(eventId).run();
