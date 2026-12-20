@@ -2736,13 +2736,7 @@ async function route(req, env) {
 
   if (p === "/api/withdrawals" && m === "POST") {
     const a = await auth(req, env, true);
-    if (a.error) return a.error;
-
-    const idemCheck = await checkIdempotency(db, a.user.uid, "POST:/api/withdrawals", req.headers.get("Idempotency-Key"));
-    if (idemCheck?.invalid) return fail("INVALID_IDEMPOTENCY_KEY", "Idempotency-Key must be 8–128 safe characters.");
-    if (idemCheck?.hit) {
-      return new Response(idemCheck.body, { status: idemCheck.status, headers: JSON_HEADERS });
-    }
+    if (a.error) return a.error
 
     const b = await body(req);
     const coins = Number(b.coins);
