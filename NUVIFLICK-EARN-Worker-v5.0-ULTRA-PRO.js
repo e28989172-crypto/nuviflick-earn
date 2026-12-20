@@ -3283,7 +3283,7 @@ if (status === "rejected" && !["pending", "approved"].includes(row.status)) {
                WHERE EXISTS(SELECT 1 FROM withdrawals WHERE id=? AND status=?)
   AND NOT EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=?)
             )
-            .bind(row.user_id, row.coins, refundRef, ts, id, refundRef),
+            .bind(row.user_id, row.coins, refundRef, ts, id, row.status, refundRef)
           db.prepare("UPDATE users SET coins=coins+? WHERE id=? AND changes()>0").bind(row.coins, row.user_id),
           db
             .prepare(
