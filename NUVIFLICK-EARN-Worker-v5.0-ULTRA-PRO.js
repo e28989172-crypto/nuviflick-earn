@@ -3289,7 +3289,7 @@ if (status === "rejected" && !["pending", "approved"].includes(row.status)) {
             .prepare(
               "UPDATE withdrawals SET status='rejected',admin_note=?,updated_at=?,processed_at=? WHERE id=? AND status=? AND changes()>0 AND EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=? AND user_id=? AND amount=?)"
             )
-            .bind(note, ts, ts, id, refundRef, row.user_id, row.coins),
+            .bind(note, ts, ts, id, row.status, refundRef, row.user_id, row.coins),
         ]);
         if (rr.some((x) => x?.meta?.changes !== 1)) {
           return fail("REFUND_FAILED", "Withdrawal was already finalized or refund could not be completed.", 409);
