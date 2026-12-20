@@ -2821,6 +2821,28 @@ if (amount > 0) {
 
     const ts = now();
     const dayStart = istStart(istDay(ts, tzName(env)));
+    
+    // Idempotency check — must run before duplicate withdrawal check
+    const idemCheck = await checkIdempotency(
+      db,
+      a.user.uid,
+      "POST:/api/withdrawals",
+      req.headers.get("Idempotency-Key")
+    );
+
+    if (idemCheck?.invalid) {
+      return fail(
+        "INVALID_IDEMPOTENCY_KEY",
+        "Idempotency-Key must be 8–128 safe characters."
+      );
+    }
+
+    if (idemCheck?.hit) {
+      return new Response(idemCheck.body, {
+        status: idemCheck.status,
+        headers: JSON_HEADERS
+      });
+    } 
 
     // Prevent duplicate identical pending withdrawal within 5 minutes
     const recentDupe = await db
