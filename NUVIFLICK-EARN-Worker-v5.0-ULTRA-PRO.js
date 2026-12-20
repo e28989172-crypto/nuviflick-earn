@@ -3258,8 +3258,20 @@ async function route(req, env) {
         return fail("INVALID_STATUS", "Status must be approved, rejected or paid.");
       }
       if (row.status === "rejected" || row.status === "paid") {
-        return fail("FINAL_STATUS", "This withdrawal is already finalized.", 409);
-      }
+  return fail("FINAL_STATUS", "This withdrawal is already finalized.", 409);
+}
+
+if (status === "approved" && row.status !== "pending") {
+  return fail("INVALID_TRANSITION", "Only pending withdrawals can be approved.", 409);
+}
+
+if (status === "paid" && row.status !== "approved") {
+  return fail("INVALID_TRANSITION", "Only approved withdrawals can be marked as paid.", 409);
+}
+
+if (status === "rejected" && !["pending", "approved"].includes(row.status)) {
+  return fail("INVALID_TRANSITION", "Only pending or approved withdrawals can be rejected.", 409);
+}
       const ts = now();
       if (status === "rejected") {
         const refundRef = `withdrawal-refund:${id}`;
