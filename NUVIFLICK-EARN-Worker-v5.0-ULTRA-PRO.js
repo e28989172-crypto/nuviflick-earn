@@ -2155,17 +2155,19 @@ async function route(req, env) {
       );
     }
 
-    // Strict check: if verifying an optional channel, user must still belong to all required channels to earn rewards
-    if (!ch.is_required) {
-      const reqCheck = await recheckRequiredChannelsForUser(db, env, a.user.uid);
-      if (!reqCheck.eligible) {
-        return fail(
-          "TELEGRAM_NOT_VERIFIED",
-          `Join all required Telegram channels first: ${reqCheck.missing.join(", ")}`,
-          403
-        );
-      }
-    }
+    
+// Strict check: user must belong to EVERY active required Telegram channel
+const reqCheck = await recheckRequiredChannelsForUser(db, env, a.user.uid);
+
+if (!reqCheck.linked || !reqCheck.eligible) {
+  return fail(
+    "TELEGRAM_NOT_VERIFIED",
+    reqCheck.linked
+      ? `Join all required Telegram channels first: ${reqCheck.missing.join(", ")}`
+      : "Link your Telegram account first.",
+    403
+  );
+}
 
     // Never issue duplicate join rewards (check both user_id and telegram_user_id lock)
     const priorTgReward = await db
