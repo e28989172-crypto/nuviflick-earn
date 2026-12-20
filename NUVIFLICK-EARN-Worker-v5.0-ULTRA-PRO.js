@@ -4199,14 +4199,59 @@ async function loadWithdrawals(){
   const ws = d.withdrawals||[];
   $('wdList').innerHTML = ws.length ? '<table><tr><th>Date</th><th>Coins</th><th>INR</th><th>Method</th><th>Details</th><th>Status</th></tr>'+ws.map(w=>'<tr><td>'+esc(fmtDate(w.created_at))+'</td><td>'+esc(w.coins)+'</td><td>₹'+esc(w.amount_inr)+'</td><td>'+esc(w.payment_method)+'</td><td>'+esc(w.payment_details)+'</td><td><span class="badge '+(w.status==='paid'||w.status==='approved'?'b-ok':w.status==='rejected'?'b-err':'b-warn')+'">'+esc(w.status)+'</span></td></tr>').join('')+'</table>' : '<p class="stat-sub">No withdrawals yet.</p>';
 }
-$('wdSubmitBtn').onclick = async()=>{
-  try{
-    const idem = 'wd-' + Date.now() + '-' + Math.random().toString(36).slice(2,10);
-    await api('/api/withdrawals',{method:'POST',headers:{'Idempotency-Key':idem},body:JSON.stringify({coins:Number($('wdCoins').value),paymentMethod:$('wdMethod').value,paymentDetails:$('wdDetails').value.trim()})});
+
+let pendingWithdrawalKey = null;
+let withdrawalSubmitting = false;
+
+$('wdSubmitBtn').onclick = async () => {
+  if (withdrawalSubmitting) return;
+
+  const coins = Number($('wdCoins').value);
+  const paymentMethod = $('wdMethod').value;
+  const paymentDetails = $('wdDetails').value.trim();
+
+  if (!Number.isSafeInteger(coins) || coins <= 0 || !paymentDetails) {
+    toast('Enter valid withdrawal details.', 'err');
+    return;
+  }
+
+  if (!pendingWithdrawalKey) {
+    pendingWithdrawalKey =
+      'wd-' + crypto.randomUUID();
+  }
+
+  withdrawalSubmitting = true;
+  $('wdSubmitBtn').disabled = true;
+
+  try {
+    await api('/api/withdrawals', {
+      method: 'POST',
+      headers: {
+        'Idempotency-Key': pendingWithdrawalKey
+      },
+      body: JSON.stringify({
+        coins,
+        paymentMethod,
+        paymentDetails
+      })
+    });
+
+    pendingWithdrawalKey = null;
+
     toast('Withdrawal requested! Pending admin review.');
-    $('wdDetails').value='';loadWithdrawals();loadWallet();
-  }catch(e){toast(e.message,'err');}
+
+    $('wdDetails').value = '';
+    await loadWithdrawals();
+    await loadWallet();
+
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    withdrawalSubmitting = false;
+    $('wdSubmitBtn').disabled = false;
+  }
 };
+
 async function loadLinks(){
   const d = await api('/api/user/links');
   const ls = d.links||[];
