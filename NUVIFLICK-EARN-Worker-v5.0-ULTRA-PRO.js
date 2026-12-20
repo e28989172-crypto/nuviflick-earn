@@ -3296,8 +3296,8 @@ if (status === "rejected" && !["pending", "approved"].includes(row.status)) {
         }
       } else {
         const rr = await db
-          .prepare("UPDATE withdrawals SET status=?,admin_note=?,updated_at=?,processed_at=? WHERE id=? AND status NOT IN ('rejected','paid')")
-          .bind(status, note, ts, status === "paid" ? ts : null, id)
+       .prepare("UPDATE withdrawals SET status=?,admin_note=?,updated_at=?,processed_at=? WHERE id=? AND status=?")
+.bind(status, note, ts, status === "paid" ? ts : null, id, row.status)
           .run();
         if (rr.meta.changes !== 1) return fail("FINAL_STATUS", "Withdrawal already finalized.", 409);
       }
