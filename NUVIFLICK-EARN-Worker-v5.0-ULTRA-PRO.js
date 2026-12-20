@@ -2561,6 +2561,7 @@ async function route(req, env) {
         return fail("SPIN_LIMIT", "Daily spin limit reached.", 429);
       }
       if (amount > 0 && result[1]?.meta?.changes !== 1) return fail("SPIN_FAILED", "Spin reward could not be recorded.", 500);
+      if (amount > 0 && result[2]?.meta?.changes !== 1) return fail("SPIN_FAILED", "User balance could not be updated.", 500);
       return ok({
         prize: { id: prize.id, title: prize.title, rewardCoins: amount },
         balance: Number(a.user.coins) + amount,
