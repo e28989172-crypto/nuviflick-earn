@@ -3054,7 +3054,7 @@ if (amount > 0) {
                ) < ?
              )`
         )
-        .bind(
+                .bind(
           userId,
           slotKey,
           Number(slot.reward_coins),
@@ -3065,7 +3065,9 @@ if (amount > 0) {
           slotKey,
           dayStart,
           eventId,
-          dailyLimit
+          dailyLimit,
+          userId,
+          slotKey
         )
         .run();
     } else {
