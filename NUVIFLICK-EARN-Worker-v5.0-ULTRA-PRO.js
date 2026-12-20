@@ -2885,28 +2885,6 @@ if (amount > 0) {
       );
     }
 
-    // Idempotency check
-    const idemCheck = await checkIdempotency(
-      db,
-      a.user.uid,
-      "POST:/api/withdrawals",
-      req.headers.get("Idempotency-Key")
-    );
-
-    if (idemCheck?.invalid) {
-      return fail(
-        "INVALID_IDEMPOTENCY_KEY",
-        "Idempotency-Key must be 8–128 safe characters."
-      );
-    }
-
-    if (idemCheck?.hit) {
-      return new Response(idemCheck.body, {
-        status: idemCheck.status,
-        headers: JSON_HEADERS
-      });
-    }
-
     const amount = Number((coins / rate).toFixed(2));
     const ref = `withdrawal:${a.user.uid}:${randomHex(12)}`;
 
