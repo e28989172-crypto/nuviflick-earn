@@ -966,6 +966,16 @@ async function credit(db, userId, amount, type, reason, ref, cap = true, timeZon
   if (!Number.isSafeInteger(amount) || amount <= 0 || !ref) {
     throw new Error("Invalid coin credit.");
   }
+  const isCappedType = CAPPED_REWARD_TYPES.includes(type);
+const isAllowedUncappedType =
+  type === "signup_bonus" || type === "admin_adjustment";
+
+if (
+  (cap && !isCappedType) ||
+  (!cap && !isAllowedUncappedType)
+) {
+  throw new Error("Invalid coin reward type or cap policy.");
+}
   const ts = now();
   const dayStart = istStart(istDay(ts, timeZone));
   const dailyCap = normalizeCap(await readSetting(db, "daily_earning_cap"), HARD_DAILY_CAP);
