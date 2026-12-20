@@ -1173,29 +1173,103 @@ async function recheckRequiredChannelsForUser(db, env, userId) {
 // ---------------------------------------------------------------------------
 // Idempotency Helper
 // ---------------------------------------------------------------------------
+
 async function checkIdempotency(db, userId, endpoint, rawKey) {
   const key = clean(rawKey, 128);
   if (!key) return null;
-  if (!/^[A-Za-z0-9._:-]{8,128}$/.test(key)) return { invalid: true };
+  if (!/^[A-Za-z0-9._:-]{8,128}$/.test(key)) {
+    return { invalid: true };
+  }
+
   await ensureIdempotencyTable(db);
+
   const fullKey = `${userId}:${endpoint}:${key}`;
+  const ts = now();
+
+  // Atomically remove expired keys and reserve this key.
+  const reservation = await db.batch([
+    db
+      .prepare("DELETE FROM idempotency_keys WHERE idem_key=? AND expires_at<=?")
+      .bind(fullKey, ts),
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO idempotency_keys
+         (idem_key,user_id,endpoint,response_status,response_body,created_at,expires_at)
+         VALUES(?,?,?,?,?,?,?)`
+      )
+      .bind(
+        fullKey,
+        userId,
+        endpoint,
+        102,
+        JSON.stringify({
+          ok: false,
+          error: "REQUEST_IN_PROGRESS",
+          message: "This request is already being processed. Please retry shortly."
+        }),
+        ts,
+        ts + 300
+      )
+  ]);
+
+  // Exactly one concurrent request can reserve this key.
+  if (reservation[1]?.meta?.changes === 1) {
+    return { key: fullKey, hit: false, reserved: true };
+  }
+
   const row = await db
-    .prepare("SELECT response_status, response_body FROM idempotency_keys WHERE idem_key=? AND expires_at>?")
+    .prepare(
+      "SELECT response_status,response_body FROM idempotency_keys WHERE idem_key=? AND expires_at>?"
+    )
     .bind(fullKey, now())
     .first();
-  if (!row) return { key: fullKey, hit: false };
-  return { key: fullKey, hit: true, status: row.response_status, body: row.response_body };
+
+  if (!row) {
+    return { key: fullKey, hit: false, reserved: false };
+  }
+
+  if (row.response_status === 102) {
+    return {
+      key: fullKey,
+      hit: true,
+      processing: true,
+      status: 409,
+      body: JSON.stringify({
+        ok: false,
+        error: "REQUEST_IN_PROGRESS",
+        message: "This request is already being processed. Please retry shortly."
+      })
+    };
+  }
+
+  return {
+    key: fullKey,
+    hit: true,
+    status: row.response_status,
+    body: row.response_body
+  };
 }
 
 async function saveIdempotency(db, fullKey, userId, endpoint, status, payload) {
   if (!fullKey) return;
+
   await ensureIdempotencyTable(db);
+
   await db
     .prepare(
-      `INSERT OR REPLACE INTO idempotency_keys(idem_key,user_id,endpoint,response_status,response_body,created_at,expires_at)
-       VALUES(?,?,?,?,?,?,?)`
+      `UPDATE idempotency_keys
+       SET response_status=?, response_body=?, created_at=?, expires_at=?
+       WHERE idem_key=? AND user_id=? AND endpoint=? AND response_status=102`
     )
-    .bind(fullKey, userId, endpoint, status, JSON.stringify(payload), now(), now() + DAY)
+    .bind(
+      status,
+      JSON.stringify(payload),
+      now(),
+      now() + DAY,
+      fullKey,
+      userId,
+      endpoint
+    )
     .run();
 }
 
