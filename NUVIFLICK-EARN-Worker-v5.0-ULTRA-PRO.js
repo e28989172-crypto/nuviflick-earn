@@ -3273,27 +3273,53 @@ if (status === "rejected" && !["pending", "approved"].includes(row.status)) {
   return fail("INVALID_TRANSITION", "Only pending or approved withdrawals can be rejected.", 409);
 }
       const ts = now();
-      if (status === "rejected") {
-        const refundRef = `withdrawal-refund:${id}`;
-        const rr = await db.batch([
-          db
-            .prepare(
-              `INSERT OR IGNORE INTO coin_transactions(user_id,amount,type,reason,reference_id,created_at)
-               SELECT ?,?,'withdrawal_refund','Rejected withdrawal refund',?,?
-               WHERE EXISTS(SELECT 1 FROM withdrawals WHERE id=? AND status=?)
-  AND NOT EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=?)
-            )
-            .bind(row.user_id, row.coins, refundRef, ts, id, row.status, refundRef)
-          db.prepare("UPDATE users SET coins=coins+? WHERE id=? AND changes()>0").bind(row.coins, row.user_id),
-          db
-            .prepare(
-              "UPDATE withdrawals SET status='rejected',admin_note=?,updated_at=?,processed_at=? WHERE id=? AND status=? AND changes()>0 AND EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=? AND user_id=? AND amount=?)"
-            )
-            .bind(note, ts, ts, id, row.status, refundRef, row.user_id, row.coins),
-        ]);
-        if (rr.some((x) => x?.meta?.changes !== 1)) {
-          return fail("REFUND_FAILED", "Withdrawal was already finalized or refund could not be completed.", 409);
-        }
+      
+if (status === "rejected") {
+  const refundRef = `withdrawal-refund:${id}`;
+
+  const rr = await db.batch([
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO coin_transactions(user_id,amount,type,reason,reference_id,created_at)
+         SELECT ?,?,'withdrawal_refund','Rejected withdrawal refund',?,?
+         WHERE EXISTS(
+           SELECT 1 FROM withdrawals WHERE id=? AND status=?
+         )
+         AND NOT EXISTS(
+           SELECT 1 FROM coin_transactions WHERE reference_id=?
+         )`
+      )
+      .bind(row.user_id, row.coins, refundRef, ts, id, row.status, refundRef),
+
+    db
+      .prepare(
+        `UPDATE users
+         SET coins=coins+?
+         WHERE id=?
+           AND changes()>0`
+      )
+      .bind(row.coins, row.user_id),
+
+    db
+      .prepare(
+        `UPDATE withdrawals
+         SET status='rejected',admin_note=?,updated_at=?,processed_at=?
+         WHERE id=?
+           AND status=?
+           AND changes()>0
+           AND EXISTS(
+             SELECT 1 FROM coin_transactions
+             WHERE reference_id=? AND user_id=? AND amount=?
+           )`
+      )
+      .bind(note, ts, ts, id, row.status, refundRef, row.user_id, row.coins),
+  ]);
+
+  if (rr.some((x) => x?.meta?.changes !== 1)) {
+    return fail("REFUND_FAILED", "Withdrawal was already finalized or refund could not be completed.", 409);
+  }
+}
+
       } else {
         const rr = await db
        .prepare("UPDATE withdrawals SET status=?,admin_note=?,updated_at=?,processed_at=? WHERE id=? AND status=?")
