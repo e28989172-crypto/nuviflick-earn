@@ -2527,39 +2527,88 @@ async function route(req, env) {
     const cap = normalizeCap(await readSetting(db, "daily_earning_cap"), HARD_DAILY_CAP);
 
     try {
-      const result = await db.batch([
-        db
-          .prepare(
-            `INSERT INTO spin_history(user_id,prize_id,reward_coins,created_at)
-             SELECT ?,?,?,?
-             WHERE (SELECT COUNT(*) FROM spin_history WHERE user_id=? AND created_at>=?)<?
-               AND (SELECT COALESCE(SUM(amount),0) FROM coin_transactions
-                    WHERE user_id=? AND amount>0
-                      AND type IN (${CAPPED_TYPES_SQL})
-                      AND created_at>=?)+?<=?`
-          )
-          .bind(a.user.uid, prize.id, amount, ts, a.user.uid, start, limit, a.user.uid, start, amount, cap),
-        ...(amount > 0
-          ? [
-              db
-                .prepare(
-                  "INSERT OR IGNORE INTO coin_transactions(user_id,amount,type,reason,reference_id,created_at) SELECT ?,?,'spin_reward',?,?,? WHERE changes()>0"
-                )
-                .bind(a.user.uid, amount, `Spin: ${prize.title}`, ref, ts),
-              db.prepare("UPDATE users SET coins=coins+? WHERE id=? AND changes()>0").bind(amount, a.user.uid),
-            ]
-          : []),
-      ]);
-      if (result[0]?.meta?.changes !== 1) {
-        const totalEarned = await db
-          .prepare(
-            `SELECT COALESCE(SUM(amount),0) n FROM coin_transactions WHERE user_id=? AND amount>0 AND type IN (${CAPPED_TYPES_SQL}) AND created_at>=?`
-          )
-          .bind(a.user.uid, start)
-          .first();
-        if (Number(totalEarned?.n || 0) + amount > cap) return fail("DAILY_EARNING_CAP", "Daily earning cap reached.", 429);
-        return fail("SPIN_LIMIT", "Daily spin limit reached.", 429);
-      }
+      
+let result;
+
+if (amount > 0) {
+  result = await db.batch([
+    db.prepare(
+      `UPDATE users SET coins=coins+?
+       WHERE id=? AND COALESCE(status,'active')='active'
+         AND (SELECT COUNT(*) FROM spin_history
+              WHERE user_id=? AND created_at>=?)<?
+         AND (SELECT COALESCE(SUM(amount),0) FROM coin_transactions
+              WHERE user_id=? AND amount>0
+                AND type IN (${CAPPED_TYPES_SQL})
+                AND created_at>=?)+?<=?
+         AND NOT EXISTS(
+           SELECT 1 FROM coin_transactions WHERE reference_id=?
+         )`
+    ).bind(
+      amount, a.user.uid,
+      a.user.uid, start, limit,
+      a.user.uid, start, amount, cap,
+      ref
+    ),
+    db.prepare(
+      `INSERT INTO coin_transactions
+       (user_id,amount,type,reason,reference_id,created_at)
+       SELECT ?,?,'spin_reward',?,?,? WHERE changes()>0`
+    ).bind(
+      a.user.uid, amount, `Spin: ${prize.title}`, ref, ts
+    ),
+    db.prepare(
+      `INSERT INTO spin_history(user_id,prize_id,reward_coins,created_at)
+       SELECT ?,?,?,? WHERE changes()>0`
+    ).bind(a.user.uid, prize.id, amount, ts),
+  ]);
+} else {
+  result = await db.batch([
+    db.prepare(
+      `INSERT INTO spin_history(user_id,prize_id,reward_coins,created_at)
+       SELECT ?,?,?,?
+       WHERE (SELECT COUNT(*) FROM spin_history
+              WHERE user_id=? AND created_at>=?)<?
+         AND (SELECT COALESCE(SUM(amount),0) FROM coin_transactions
+              WHERE user_id=? AND amount>0
+                AND type IN (${CAPPED_TYPES_SQL})
+                AND created_at>=?)<=?`
+    ).bind(
+      a.user.uid, prize.id, amount, ts,
+      a.user.uid, start, limit,
+      a.user.uid, start, cap
+    ),
+  ]);
+}
+
+if (amount > 0) {
+  if (result[0]?.meta?.changes !== 1) {
+    const totalEarned = await db
+      .prepare(
+        `SELECT COALESCE(SUM(amount),0) n
+         FROM coin_transactions
+         WHERE user_id=? AND amount>0
+           AND type IN (${CAPPED_TYPES_SQL})
+           AND created_at>=?`
+      )
+      .bind(a.user.uid, start)
+      .first();
+
+    if (Number(totalEarned?.n || 0) + amount > cap) {
+      return fail("DAILY_EARNING_CAP", "Daily earning cap reached.", 429);
+    }
+    return fail("SPIN_LIMIT", "Daily spin limit reached.", 429);
+  }
+
+  if (
+    result[1]?.meta?.changes !== 1 ||
+    result[2]?.meta?.changes !== 1
+  ) {
+    return fail("SPIN_FAILED", "Spin reward could not be recorded.", 500);
+  }
+} else if (result[0]?.meta?.changes !== 1) {
+  return fail("SPIN_LIMIT", "Daily spin limit reached.", 429);
+}
       if (amount > 0 && result[1]?.meta?.changes !== 1) return fail("SPIN_FAILED", "Spin reward could not be recorded.", 500);
       if (amount > 0 && result[2]?.meta?.changes !== 1) return fail("SPIN_FAILED", "User balance could not be updated.", 500);
       return ok({
