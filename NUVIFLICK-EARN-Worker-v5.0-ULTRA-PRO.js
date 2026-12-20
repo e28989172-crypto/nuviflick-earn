@@ -2802,7 +2802,7 @@ async function route(req, env) {
     } catch {
       return fail("ENCRYPTION_FAILED", "Could not securely encrypt payment details.", 500);
     }
-    
+    const amount = Number((coins / rate).toFixed(2));
 const idemCheck = await checkIdempotency(
   db,
   a.user.uid,
