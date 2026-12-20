@@ -3287,7 +3287,7 @@ if (status === "rejected" && !["pending", "approved"].includes(row.status)) {
           db.prepare("UPDATE users SET coins=coins+? WHERE id=? AND changes()>0").bind(row.coins, row.user_id),
           db
             .prepare(
-              "UPDATE withdrawals SET status='rejected',admin_note=?,updated_at=?,processed_at=? WHERE id=? AND status NOT IN ('rejected','paid') AND changes()>0 AND EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=? AND user_id=? AND amount=?)"
+              "UPDATE withdrawals SET status='rejected',admin_note=?,updated_at=?,processed_at=? WHERE id=? AND status=? AND changes()>0 AND EXISTS(SELECT 1 FROM coin_transactions WHERE reference_id=? AND user_id=? AND amount=?)"
             )
             .bind(note, ts, ts, id, refundRef, row.user_id, row.coins),
         ]);
