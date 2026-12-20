@@ -3318,7 +3318,6 @@ if (status === "rejected") {
   if (rr.some((x) => x?.meta?.changes !== 1)) {
     return fail("REFUND_FAILED", "Withdrawal was already finalized or refund could not be completed.", 409);
   }
-}
 
       } else {
         const rr = await db
