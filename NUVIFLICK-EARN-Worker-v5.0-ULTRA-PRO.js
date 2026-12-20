@@ -3061,20 +3061,44 @@ if (amount > 0) {
       return fail("AD_REWARD_FAILED", "Reward could not be credited; check daily cap and user account.", 409);
     }
   }
-
+  
   // Normal & rewarded ad analytics — NEVER credits coins
   if (p === "/api/ads/event" && m === "POST") {
     const b = await body(req);
     const slotKey = clean(b.slotKey || b.slot_key, 80);
-    const eventType = b.eventType === "click" ? "click" : b.eventType === "impression" ? "impression" : "";
+    const eventType =
+      b.eventType === "click"
+        ? "click"
+        : b.eventType === "impression"
+          ? "impression"
+          : "";
+
     if (!slotKey || !eventType) {
-      return fail("INVALID_AD_EVENT", "slotKey and eventType ('impression' or 'click') are required.");
+      return fail(
+        "INVALID_AD_EVENT",
+        "slotKey and eventType ('impression' or 'click') are required."
+      );
     }
+
+    // Only allow events for active ad slots
+    const slot = await db
+      .prepare("SELECT slot_key FROM ad_slots WHERE slot_key=? AND status='active'")
+      .bind(slotKey)
+      .first();
+
+    if (!slot) {
+      return fail("AD_SLOT_UNAVAILABLE", "This ad slot is not active.", 404);
+    }
+
     const uSession = await sessionUser(req, env);
+
     await db
-      .prepare("INSERT INTO ad_events(slot_key,event_type,user_id,created_at) VALUES(?,?,?,?)")
+      .prepare(
+        "INSERT INTO ad_events(slot_key,event_type,user_id,created_at) VALUES(?,?,?,?)"
+      )
       .bind(slotKey, eventType, uSession?.uid ?? null, now())
       .run();
+
     return ok({ recorded: true, credited: false });
   }
 
