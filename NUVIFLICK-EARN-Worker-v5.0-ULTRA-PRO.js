@@ -2787,47 +2787,65 @@ async function route(req, env) {
       return fail("DUPLICATE_WITHDRAWAL", "An identical pending withdrawal was submitted recently. Wait 5 minutes.", 409);
     }
 
+    
     // Enforce daily redemption cap
     const redeemedTodayRow = await db
-      .prepare("SELECT COALESCE(SUM(coins),0) n FROM withdrawals WHERE user_id=? AND status IN ('pending','approved','paid') AND created_at>=?")
+      .prepare(
+        "SELECT COALESCE(SUM(coins),0) n FROM withdrawals WHERE user_id=? AND status IN ('pending','approved','paid') AND created_at>=?"
+      )
       .bind(a.user.uid, dayStart)
       .first();
+
     if (Number(redeemedTodayRow?.n || 0) + coins > redeemCap) {
-      return fail("DAILY_REDEMPTION_CAP", `Daily redemption cap of ${redeemCap} coins exceeded.`, 429);
+      return fail(
+        "DAILY_REDEMPTION_CAP",
+        `Daily redemption cap of ${redeemCap} coins exceeded.`,
+        429
+      );
     }
 
+    // Encrypt payment details
     let encryptedDetails;
     try {
-      encryptedDetails = await encryptPaymentDetails(details, env.PAYMENT_ENCRYPTION_KEY);
+      encryptedDetails = await encryptPaymentDetails(
+        details,
+        env.PAYMENT_ENCRYPTION_KEY
+      );
     } catch {
-      return fail("ENCRYPTION_FAILED", "Could not securely encrypt payment details.", 500);
+      return fail(
+        "ENCRYPTION_FAILED",
+        "Could not securely encrypt payment details.",
+        500
+      );
     }
-    const amount = Number((coins / rate).toFixed(2));
-const idemCheck = await checkIdempotency(
-  db,
-  a.user.uid,
-  "POST:/api/withdrawals",
-  req.headers.get("Idempotency-Key")
-);
 
-if (idemCheck?.invalid) {
-  return fail(
-    "INVALID_IDEMPOTENCY_KEY",
-    "Idempotency-Key must be 8–128 safe characters."
-  );
-}
+    // Idempotency check
+    const idemCheck = await checkIdempotency(
+      db,
+      a.user.uid,
+      "POST:/api/withdrawals",
+      req.headers.get("Idempotency-Key")
+    );
 
-if (idemCheck?.hit) {
-  return new Response(idemCheck.body, {
-    status: idemCheck.status,
-    headers: JSON_HEADERS
-  });
-}  
+    if (idemCheck?.invalid) {
+      return fail(
+        "INVALID_IDEMPOTENCY_KEY",
+        "Idempotency-Key must be 8–128 safe characters."
+      );
+    }
+
+    if (idemCheck?.hit) {
+      return new Response(idemCheck.body, {
+        status: idemCheck.status,
+        headers: JSON_HEADERS
+      });
+    }
 
     const amount = Number((coins / rate).toFixed(2));
     const ref = `withdrawal:${a.user.uid}:${randomHex(12)}`;
 
     try {
+
       // Atomic daily redemption cap + coin reservation + ledger + withdrawal insert in a single D1 batch.
       // Pending, approved, and paid withdrawals count toward the cap; rejected withdrawals release the allowance.
       const tx = await db.batch([
