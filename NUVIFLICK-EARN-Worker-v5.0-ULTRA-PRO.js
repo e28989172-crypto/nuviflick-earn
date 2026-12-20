@@ -3054,22 +3054,20 @@ if (amount > 0) {
                ) < ?
              )`
         )
-                .bind(
-          userId,
-          slotKey,
-          Number(slot.reward_coins),
-          reserveTime,
-          eventId,
-          dailyLimit,
-          userId,
-          slotKey,
-          dayStart,
-          eventId,
-          dailyLimit,
-          userId,
-          slotKey
-        )
-        .run();
+      .bind(
+  userId,
+  slotKey,
+  Number(slot.reward_coins),
+  reserveTime,
+  eventId,
+  dailyLimit,
+  userId,
+  slotKey,
+  dayStart,
+  eventId,
+  dailyLimit
+)
+.run();
     } else {
       reserve = await db
         .prepare(
