@@ -334,6 +334,64 @@ $('tgGenCodeBtn').onclick=async()=>{
   }catch(e){toast(e.message);}finally{b.disabled=false;}
 };
 
+async function loadAds(){
+  const device = window.innerWidth <= 768 ? 'mobile' : 'desktop';
+  const d = await api('/api/ads?device=' + device);
+
+  function renderAds(ads, rewarded){
+    if(!ads.length){
+      return '<div class="empty">No ads available right now.</div>';
+    }
+
+    return ads.map(a=>{
+      let src = '';
+
+      try {
+        const u = new URL(a.ad_code);
+        if(u.protocol !== 'https:') throw new Error();
+        src = u.href;
+      } catch {
+        return '<div class="item">Ad creative unavailable.</div>';
+      }
+
+      const title = esc(a.title || a.slot_key);
+
+      return `
+        <div class="item">
+          <h3>${title}</h3>
+          <p>${rewarded
+            ? 'Reward: ' + num(a.reward_coins) + ' coins'
+            : 'Advertisement'}</p>
+          <iframe
+            src="${esc(src)}"
+            title="${title}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            style="width:100%;height:250px;border:0;border-radius:12px;background:#fff">
+          </iframe>
+        </div>`;
+    }).join('');
+  }
+
+  $('normalAdsList').innerHTML =
+    renderAds(d.normalAds || [], false);
+
+  $('rewardedAdsList').innerHTML =
+    d.rewardedEnabled
+      ? renderAds(d.rewardedAds || [], true)
+      : '<div class="empty">Rewarded ads are currently disabled.</div>';
+
+  for(const a of (d.ads || [])){
+    api('/api/ads/event',{
+      method:'POST',
+      body:JSON.stringify({
+        slotKey:a.slot_key,
+        eventType:'impression'
+      })
+    }).catch(()=>{});
+  }
+}
+  
 async function loadLinks(){
   const d=await api('/api/user/links');
   $('linksTable').innerHTML=table(['Short link','Destination','Clicks','Status'],(d.links||[]).map(x=>{
