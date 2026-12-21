@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Unlock Your Link | NUVIFLICK EARN</title>
+
+<style>
+:root {
+  --bg:#080808;
+  --panel:#111111;
+  --panel2:#171717;
+  --gold:#d9ad45;
+  --gold2:#ffdc82;
+  --text:#ffffff;
+  --muted:#aaa;
+  --border:rgba(217,173,69,.22);
+  --glow:rgba(217,173,69,.13);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+  transition:.4s;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 0%,var(--glow),transparent 45%);
+  z-index:-1;
+}
+
+body.theme-snow{
+  --bg:#071321;--panel:#102338;--panel2:#17314a;
+  --gold:#9edfff;--gold2:#e1f7ff;
+  --border:rgba(158,223,255,.25);--glow:rgba(100,190,255,.16);
+}
+
+body.theme-rain{
+  --bg:#071014;--panel:#101d23;--panel2:#172a32;
+  --gold:#54c8d9;--gold2:#b0f3ff;
+  --border:rgba(84,200,217,.25);--glow:rgba(30,170,200,.16);
+}
+
+body.theme-fire{
+  --bg:#130805;--panel:#21110d;--panel2:#301711;
+  --gold:#ff8a35;--gold2:#ffd08c;
+  --border:rgba(255,138,53,.25);--glow:rgba(255,80,20,.17);
+}
+
+.ambient{
+  position:fixed;inset:0;pointer-events:none;
+  overflow:hidden;z-index:-1;
+}
+
+.particle{
+  position:absolute;width:4px;height:4px;
+  border-radius:50%;background:var(--gold);
+  opacity:.45;animation:float 8s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);opacity:.15}
+  50%{transform:translateY(-35px);opacity:.7}
+}
+
+header{
+  width:100%;padding:18px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+  backdrop-filter:blur(14px);
+}
+
+.logo{
+  display:flex;align-items:center;gap:11px;
+  font-weight:900;letter-spacing:1px;font-size:18px;
+}
+
+.logo-icon{
+  width:39px;height:39px;display:grid;place-items:center;
+  border:1px solid var(--gold);border-radius:12px;
+  color:var(--gold);font-size:23px;
+  box-shadow:0 0 20px var(--glow);
+}
+
+.header-label{
+  font-size:11px;color:var(--gold);
+  border:1px solid var(--border);
+  padding:8px 12px;border-radius:30px;
+}
+
+main{width:min(850px,92%);margin:30px auto 55px}
+
+.top-label{
+  text-align:center;color:var(--gold);
+  font-size:11px;letter-spacing:3px;
+  font-weight:bold;margin-bottom:17px;
+}
+
+h1{
+  text-align:center;font-size:clamp(30px,6vw,49px);
+  line-height:1.12;margin-bottom:14px;
+}
+
+h1 span{color:var(--gold)}
+
+.subtitle{
+  text-align:center;color:var(--muted);
+  line-height:1.7;font-size:14px;
+  max-width:550px;margin:0 auto;
+}
+
+.progress-card{
+  margin:35px 0 25px;padding:23px 20px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:19px;box-shadow:0 15px 45px rgba(0,0,0,.2);
+}
+
+.progress-heading{
+  display:flex;justify-content:space-between;
+  gap:10px;margin-bottom:19px;font-size:13px;
+}
+
+.progress-heading span:last-child{color:var(--gold)}
+
+.progress-track{
+  height:7px;background:var(--panel2);
+  border-radius:20px;overflow:hidden;
+}
+
+.progress-fill{
+  width:0%;height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:20px;animation:progress 2s ease forwards;
+}
+
+@keyframes progress{to{width:12%}}
+
+.steps{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin:25px 0;
+}
+
+.step{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:23px 15px;
+  text-align:center;position:relative;overflow:hidden;
+  transition:.3s;
+}
+
+.step:hover{
+  transform:translateY(-5px);border-color:var(--gold);
+  box-shadow:0 10px 30px var(--glow);
+}
+
+.step-number{
+  width:43px;height:43px;display:grid;place-items:center;
+  margin:0 auto 15px;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold);
+  font-size:18px;font-weight:bold;
+  box-shadow:0 0 17px var(--glow);
+}
+
+.step h3{font-size:15px;margin-bottom:9px}
+
+.step p{
+  font-size:12px;line-height:1.6;color:var(--muted);
+}
+
+.step-time{
+  display:inline-block;margin-top:14px;
+  font-size:11px;color:var(--gold);
+  background:var(--glow);border:1px solid var(--border);
+  padding:6px 11px;border-radius:30px;
+}
+
+.info{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:19px;margin:25px 0;
+}
+
+.info-title{
+  color:var(--gold);font-weight:bold;
+  margin-bottom:9px;font-size:14px;
+}
+
+.info p{font-size:12px;color:var(--muted);line-height:1.8}
+
+.action{text-align:center;margin-top:30px}
+
+.continue-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:12px;width:min(100%,390px);min-height:57px;
+  border:0;border-radius:13px;color:#171006;
+  background:linear-gradient(110deg,var(--gold),var(--gold2));
+  font-size:15px;font-weight:900;text-decoration:none;
+  cursor:pointer;box-shadow:0 8px 28px var(--glow);
+  transition:.25s;
+}
+
+.continue-btn:hover{transform:translateY(-3px)}
+
+.action-note{font-size:11px;color:var(--muted);margin-top:13px}
+
+.ad-wrap{
+  width:100%;display:flex;justify-content:center;
+  align-items:center;margin:24px auto;overflow:hidden;
+}
+
+.ad-label{
+  color:var(--muted);font-size:10px;
+  text-align:center;letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.ad-box{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:12px;
+  text-align:center;width:100%;
+}
+
+.ad-300{max-width:324px;min-height:274px}
+.ad-320{max-width:340px;min-height:74px}
+
+.native-ad{
+  background:var(--panel);border:1px solid var(--border);
+  padding:12px;border-radius:12px;
+}
+
+.smartlink-box{
+  text-align:center;background:var(--panel);
+  border:1px solid var(--border);padding:16px;
+  border-radius:12px;
+}
+
+.smartlink-box a{
+  color:var(--gold);text-decoration:underline;
+  font-weight:bold;
+}
+
+#finalTimerAd{
+  display:block;margin:25px auto;
+  padding:18px;background:var(--panel);
+  border:1px solid var(--border);border-radius:15px;
+  text-align:center;
+}
+
+#finalTimerAd h3{color:var(--gold);margin-bottom:12px}
+
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;padding:23px 10px;
+  color:var(--muted);font-size:11px;
+}
+
+@media(max-width:600px){
+  header{padding:14px 4%}
+  .logo{font-size:15px}
+  .header-label{font-size:9px;padding:7px 9px}
+  main{margin-top:25px}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{
+    display:grid;grid-template-columns:52px 1fr;
+    text-align:left;align-items:center;gap:12px;padding:17px;
+  }
+  .step-number{margin:0}
+  .step-content h3{margin-bottom:5px}
+  .step-time{margin-top:7px}
+  .progress-card{padding:19px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    <div>NUVIFLICK <span style="color:var(--gold)">EARN</span></div>
+  </div>
+  <div class="header-label">LINK UNLOCK SYSTEM</div>
+</header>
+
+<!-- 320x50 Banner -->
+<div class="ad-wrap">
+  <div class="ad-box ad-320">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <script>
+      atOptions = {
+        'key' : 'a186aa3faae73c82a6d4c6ee16f0ce31',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false"
+    src="https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31"></script>
+  </div>
+</div>
+
+<main>
+
+  <div class="top-label">WELCOME TO NUVIFLICK</div>
+
+  <h1>Your Link Is <span>Almost Ready!</span></h1>
+
+  <p class="subtitle">
+    Complete 3 simple steps to unlock your destination link.
+    Follow the instructions below and continue.
+  </p>
+
+  <section class="progress-card">
+    <div class="progress-heading">
+      <strong>Unlock Process</strong>
+      <span>3 Steps · Easy Process</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+  </section>
+
+  <!-- 300x250 Banner -->
+  <div class="ad-wrap">
+    <div class="ad-box ad-300">
+      <div class="ad-label">ADVERTISEMENT</div>
+      <script>
+        atOptions = {
+          'key' : '89527907344a0c3bbfb2d5a79b5bb5f2',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false"
+      src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"></script>
+    </div>
+  </div>
+
+  <section class="steps">
+
+    <div class="step">
+      <div class="step-number">01</div>
+      <div class="step-content">
+        <h3>Step One</h3>
+        <p>Continue to the next page and complete the first waiting step.</p>
+        <span class="step-time">3 Seconds</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02</div>
+      <div class="step-content">
+        <h3>Step Two</h3>
+        <p>Follow the next page and wait until the countdown is complete.</p>
+        <span class="step-time">6 Seconds</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03</div>
+      <div class="step-content">
+        <h3>Final Step</h3>
+        <p>Complete the last countdown to reveal your destination link.</p>
+        <span class="step-time">9 Seconds</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Native Banner -->
+  <div class="ad-wrap">
+    <div class="native-ad">
+      <div class="ad-label">SPONSORED CONTENT</div>
+      <div id="container-613f563b2e6cddbd4e1415e4634fdc99"></div>
+      <script async fetchpriority="high" data-cfasync="false"
+      src="https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99"></script>
+    </div>
+  </div>
+
+  <section class="info">
+    <div class="info-title">✦ Before You Continue</div>
+    <p>
+      Keep this page open while completing the steps.
+      Each countdown must finish before the next Continue option becomes available.
+      Once all steps are completed, your destination link will be available.
+    </p>
+  </section>
+
+  <div class="action">
+    <a id="startStep1" href="step1.html" class="continue-btn">
+      START STEP 1 <span>➜</span>
+    </a>
+    <p class="action-note">Secure link process · Please follow each step</p>
+  </div>
+
+  <!-- Smartlink -->
+  <div class="smartlink-box" style="margin-top:25px">
+    <div class="ad-label">SPONSORED OFFER</div>
+    <a href="https://araplhn.org/4/b672eb96bd85c4bcd083d5478d0ac57a"
+       target="_blank" rel="nofollow sponsored noopener">
+       View Sponsored Offer
+    </a>
+  </div>
+
+  <!-- Final 300x250 Banner -->
+  <section id="finalTimerAd">
+    <h3>Sponsored Advertisement</h3>
+    <div class="ad-wrap">
+      <div class="ad-box ad-300">
+        <div class="ad-label">ADVERTISEMENT</div>
+        <script>
+          atOptions = {
+            'key' : '89527907344a0c3bbfb2d5a79b5bb5f2',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"></script>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 NUVIFLICK EARN. All Rights Reserved.
+</footer>
+
+<!-- Popunder -->
+<script data-cfasync="false"
+src="https://abscloud.org/1/8cf42ae14de5089bf4dea5deb2211f12"></script>
+
+<!-- SocialBar -->
+<script data-cfasync="false"
+src="https://bauval.org/14/12d2a2506072449ee581e9632b35a153"></script>
+
+<script>
+const API = "https://nuviflick-api.e28989172.workers.dev";
+  const params = new URLSearchParams(window.location.search);
+const token = params.get("token");
+
+if (!token) {
+  alert("Invalid unlock session. Please open your short link again.");
+} else {
+  document.getElementById("startStep1").href =
+    "step1.html?token=" + encodeURIComponent(token);
+}
+
+async function loadAdminTheme(){
+  try{
+    const response = await fetch(API + "/api/public-settings");
+    if(!response.ok) return;
+
+    const data = await response.json();
+    const theme = data?.settings?.theme;
+
+    document.body.classList.remove(
+      "theme-snow","theme-rain","theme-fire"
+    );
+
+    if(["snow","rain","fire"].includes(theme)){
+      document.body.classList.add("theme-" + theme);
+    }
+  }catch(error){
+    console.log("Using default theme until settings are available.");
+  }
+}
+
+loadAdminTheme();
+
+/* Subtle background particles */
+const ambient = document.getElementById("ambient");
+
+for(let i=0;i<24;i++){
+  const particle = document.createElement("span");
+  particle.className = "particle";
+  particle.style.left = Math.random()*100+"%";
+  particle.style.top = Math.random()*100+"%";
+  particle.style.animationDelay = Math.random()*7+"s";
+  particle.style.animationDuration = (6+Math.random()*6)+"s";
+  ambient.appendChild(particle);
+}
+</script>
+
+</body>
+</html>
