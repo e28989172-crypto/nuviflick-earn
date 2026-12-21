@@ -324,7 +324,7 @@ async function loadWithdrawals(){
   withdrawalConfig=c;
   $('wdMinimum').textContent=num(c.minimumWithdrawal)+' coins';
   $('wdMaximum').textContent=num(c.maximumWithdrawal)+' coins';
-  $('wdCap').textContent=num(c.dailyRedemptionCap)+' coins';
+ if($('wdCap')) $('wdCap').textContent=num(c.dailyRedemptionCap)+' coins';
   const methods=c.paymentMethods||[];
   $('wdMethod').innerHTML='<option value="">Select payment method</option>'+methods.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
   $('withdrawTable').innerHTML=table(['Date','Coins','Amount','Method','Payment details','Status'],(d.withdrawals||[]).map(x=>'<tr><td>'+esc(dateFmt(x.created_at))+'</td><td>'+num(x.coins)+'</td><td>'+money(x.amount_inr)+'</td><td>'+esc(x.payment_method)+'</td><td>'+esc(x.payment_details)+'</td><td>'+badge(x.status)+'</td></tr>'));
