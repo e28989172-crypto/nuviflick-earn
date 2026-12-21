@@ -136,6 +136,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 
       </div>
       <div class="card" style="margin-top:14px"><h3 class="paneltitle">Required Channels & Membership</h3><div id="tgChannels">Loading channels…</div></div>
     </section>
+    
+<section class="section" id="page-ads">
+  <div class="sectionhead">
+    <h2>Watch Ads & Earn</h2>
+    <button class="btn secondary" type="button" data-refresh="ads">Refresh</button>
+  </div>
+
+  <div class="notice">
+    Normal ads do not give coins. Rewarded ad coins are credited only after the trusted ad provider verifies the server callback.
+  </div>
+
+  <div class="card">
+    <h3 class="paneltitle">Available Ads</h3>
+    <div id="normalAdsList">Loading ads...</div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 class="paneltitle">Rewarded Ads</h3>
+    <div id="rewardedAdsList">Loading rewarded ads...</div>
+  </div>
+</section>
+    
 
     <section class="section" id="page-links">
       <div class="sectionhead"><h2>My Short Links</h2><button class="btn secondary" type="button" data-refresh="links">Refresh</button></div>
