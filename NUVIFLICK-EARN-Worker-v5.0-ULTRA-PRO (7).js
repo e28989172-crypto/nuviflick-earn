@@ -1296,6 +1296,11 @@ async function route(req, env) {
 
   // HTML Frontend Routes (served directly from Worker — no separate build required)
   
+// User Dashboard Route
+if (p === "/dashboard.html" && m === "GET") {
+  return htmlRes(renderUserDashboardHTML());
+}
+  
   if (p === "/admin" && m === "GET") {
     return htmlRes(renderAdminPanelHTML());
   }
