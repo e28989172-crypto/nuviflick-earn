@@ -1575,7 +1575,8 @@ async function route(req, env) {
       .run();
 
     const csrf = randomHex(24);
-    const h = new Headers({ Location: env.APP_URL || u.origin });
+    const dashboardUrl = `${(env.APP_URL || u.origin).replace(/\/$/, "")}/dashboard.html`;
+const h = new Headers({ Location: dashboardUrl });
     h.append("Set-Cookie", setCookie("nf_session", raw, 30 * DAY, true, env));
     h.append("Set-Cookie", setCookie("nf_csrf", csrf, 30 * DAY, false, env));
     return new Response(null, { status: 302, headers: h });
