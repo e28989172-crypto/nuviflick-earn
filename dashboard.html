@@ -245,7 +245,7 @@ async function api(path,options={}){
 function showPage(page){
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='page-'+page));
   document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  const loaders={wallet:loadWallet,missions:loadMissions,spin:loadSpin,telegram:loadTelegram,links:loadLinks,withdraw:loadWithdrawals,referrals:loadReferrals,profile:loadProfile};
+  const loaders={wallet:loadWallet,missions:loadMissions,spin:loadSpin,telegram:loadTelegram,ads:loadAds,links:loadLinks,withdraw:loadWithdrawals,referrals:loadReferrals,profile:loadProfile};
   if(loaders[page])loaders[page]().catch(e=>toast(e.message));
 }
 window.showPage=showPage;
