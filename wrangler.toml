@@ -1,0 +1,17 @@
+
+name = "nuviflick-api"
+main = "NUVIFLICK-EARN-Worker-v5.0-ULTRA-PRO.js"
+compatibility_date = "2026-12-15"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nuviflick_db"
+database_id = "5a1d3f03-1dee-46fe-981b-261ccebdca3a"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimitDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimitDO"]
