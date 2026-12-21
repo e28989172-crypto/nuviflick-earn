@@ -1295,12 +1295,7 @@ async function route(req, env) {
   if (m === "OPTIONS") return new Response(null, { status: 204 });
 
   // HTML Frontend Routes (served directly from Worker — no separate build required)
-  if (p === "/" && m === "GET" && (req.headers.get("Accept") || "").includes("text/html")) {
-    return htmlRes(renderUserDashboardHTML());
-  }
-  if ((p === "/dashboard" || p === "/app") && m === "GET") {
-    return htmlRes(renderUserDashboardHTML());
-  }
+  
   if (p === "/admin" && m === "GET") {
     return htmlRes(renderAdminPanelHTML());
   }
