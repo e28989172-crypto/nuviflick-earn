@@ -1600,12 +1600,19 @@ if (p === "/api/public-settings" && m === "GET") {
       .run();
 
     const csrf = randomHex(24);
-    const dashboardUrl = `${(env.APP_URL || u.origin).replace(/\/$/, "")}/dashboard.html`;
+
+const adminRoleInfo = await getAdminRole(db, user.email, env);
+
+const dashboardUrl = adminRoleInfo
+  ? `${u.origin}/admin`
+  : `${(env.APP_URL || u.origin).replace(/\/$/, "")}/dashboard.html`;
+
 const h = new Headers({ Location: dashboardUrl });
-    h.append("Set-Cookie", setCookie("nf_session", raw, 30 * DAY, true, env));
-    h.append("Set-Cookie", setCookie("nf_csrf", csrf, 30 * DAY, false, env));
-    return new Response(null, { status: 302, headers: h });
-  }
+
+h.append("Set-Cookie", setCookie("nf_session", raw, 30 * DAY, true, env));
+h.append("Set-Cookie", setCookie("nf_csrf", csrf, 30 * DAY, false, env));
+
+return new Response(null, { status: 302, headers: h });
 
   if (p === "/api/auth/csrf" && m === "GET") {
     const a = await auth(req, env);
