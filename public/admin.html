@@ -7,23 +7,31 @@
 <style>
 :root{
  --bg:#080a10;--panel:#11141e;--panel2:#171b28;
- --border:#252b3a;--text:#f4f5fa;--muted:#8991a5;
- --accent:#8b5cf6;--green:#22c55e;--red:#ef4444;
+ --border:#252b3a;--text:#f4f5fa;--text-soft:#d8dbea;--muted:#8991a5;
+ --accent:#8b5cf6;--accent2:#ec4899;--green:#22c55e;--red:#ef4444;
  --orange:#f59e0b;--blue:#38bdf8;
+ --sidebar-bg:#0d1018;--table-head:#151925;--input-bg:#0c1019;
+ --nav-text:#aab1c2;--nav-active-bg:#211b38;--nav-active-text:#c4a7ff;
+ --btn-grad:linear-gradient(120deg,#7c3aed,#a855f7);--btn-text:#ffffff;
+ --stat-icon-bg:#292044;--avatar-bg:#34245b;--avatar-text:#d9c5ff;
+ --notice-bg:#261f12;--notice-border:#55431e;--notice-text:#f5c76c;
+ --info-bg:#111e31;--info-border:#263c5c;--info-text:#9bc9ff;
+ --err-bg:#31141b;--err-border:#6e2432;--err-text:#fda4af;
+ --ok-bg:#102b1c;--ok-border:#1f5e3b;--ok-text:#86efac;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;transition:background .25s ease,color .25s ease}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:#0d1018;border-right:1px solid var(--border);padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20}
+.sidebar{width:250px;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;transition:background .25s ease,border-color .25s ease}
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 25px}
-.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;font-weight:900;font-size:19px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff}
 .brand h2{font-size:16px;letter-spacing:.5px}
 .brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.nav-label{color:#657087;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:16px 10px 9px}
-.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#aab1c2;padding:12px 13px;border-radius:10px;text-align:left;margin:3px 0;font-size:13px;transition:.2s}
-.nav-btn:hover,.nav-btn.active{background:#211b38;color:#c4a7ff}
+.nav-label{color:var(--muted);opacity:.78;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:16px 10px 9px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--nav-text);padding:12px 13px;border-radius:10px;text-align:left;margin:3px 0;font-size:13px;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:var(--nav-active-bg);color:var(--nav-active-text)}
 .nav-btn.active{border-left:3px solid var(--accent)}
 .nav-btn span:first-child{width:20px;text-align:center;font-size:16px}
 .side-bottom{border-top:1px solid var(--border);margin-top:25px;padding-top:16px}
@@ -34,17 +42,17 @@ button{cursor:pointer}
 .topbar p{color:var(--muted);font-size:12px;margin-top:5px}
 .top-actions{display:flex;align-items:center;gap:10px}
 .admin-chip{display:flex;align-items:center;gap:9px;padding:8px 12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;font-size:12px}
-.avatar{width:30px;height:30px;border-radius:50%;background:#34245b;display:grid;place-items:center;color:#d9c5ff;font-weight:bold}
-.menu-toggle{display:none;background:var(--panel);color:white;border:1px solid var(--border);padding:9px 12px;border-radius:9px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--avatar-bg);display:grid;place-items:center;color:var(--avatar-text);font-weight:bold}
+.menu-toggle{display:none;background:var(--panel);color:var(--text);border:1px solid var(--border);padding:9px 12px;border-radius:9px}
 .page{display:none}
 .page.active{display:block}
 .page-heading{margin-bottom:20px}
 .page-heading h2{font-size:19px}
 .page-heading p{color:var(--muted);font-size:12px;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px;transition:background .25s ease,border-color .25s ease}
 .stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
-.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#292044}
+.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:var(--stat-icon-bg);color:var(--accent)}
 .stat-value{font-size:25px;font-weight:800;margin:15px 0 5px}
 .stat-note{color:var(--muted);font-size:11px}
 .green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--orange)}.blue{color:var(--blue)}
@@ -61,37 +69,64 @@ button{cursor:pointer}
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{text-align:left;padding:14px 13px;border-bottom:1px solid var(--border);font-size:12px}
-th{color:var(--muted);font-weight:600;background:#151925}
-td{color:#d8dbea}
+th{color:var(--muted);font-weight:600;background:var(--table-head)}
+td{color:var(--text-soft)}
 tr:last-child td{border:0}
 .empty{text-align:center;color:var(--muted);padding:30px}
-.status{padding:5px 9px;border-radius:20px;font-size:10px;background:#20283a;color:#9db6ff}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;background:#20283a;color:#9db6ff;display:inline-flex;align-items:center;gap:5px}
 .status.pending{background:#392c16;color:#fbbf24}
 .status.approved{background:#143523;color:#4ade80}
 .status.blocked{background:#3b1d25;color:#fb7185}
-.action{border:1px solid var(--border);background:#202638;color:white;border-radius:7px;padding:7px 10px;font-size:11px}
+.action{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:7px;padding:7px 10px;font-size:11px}
 .action:hover{border-color:var(--accent)}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:12px;color:#b9c0d0}
-.field input,.field select,.field textarea{width:100%;background:#0c1019;border:1px solid var(--border);border-radius:9px;padding:12px;color:white;outline:none}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;padding:12px;color:var(--text);outline:none}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
 .field textarea{min-height:90px;resize:vertical}
 .full{grid-column:1/-1}
-.primary{border:0;background:linear-gradient(120deg,#7c3aed,#a855f7);color:white;border-radius:9px;padding:11px 17px;font-weight:700;font-size:12px}
-.secondary{border:1px solid var(--border);background:#202638;color:white;border-radius:9px;padding:10px 15px;font-size:12px}
-.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.theme-option{border:1px solid var(--border);border-radius:12px;padding:13px;background:#0b0e16;color:white;text-align:left}
-.theme-option.active{border:2px solid var(--accent)}
-.theme-swatch{height:45px;border-radius:8px;margin-bottom:10px}
-.theme-option strong{font-size:12px}
-.notice{padding:13px 15px;border:1px solid #55431e;background:#261f12;color:#f5c76c;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:17px}
-.info{padding:13px 15px;border:1px solid #263c5c;background:#111e31;color:#9bc9ff;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:17px}
+.primary{border:0;background:var(--btn-grad);color:var(--btn-text);border-radius:9px;padding:11px 17px;font-weight:700;font-size:12px;transition:opacity .2s}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+.secondary{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:9px;padding:10px 15px;font-size:12px}
+.secondary:hover{border-color:var(--accent)}
+.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+
+/* THEME SYSTEM */
+.theme-status-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.theme-status-card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:13px 15px}
+.theme-status-card .label{font-size:11px;color:var(--muted);margin-bottom:6px;display:block}
+.theme-status-card strong{font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theme-status-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+.theme-option{position:relative;border:1px solid var(--border);border-radius:12px;padding:13px;background:var(--panel2);color:var(--text);text-align:left;transition:border-color .2s,transform .15s}
+.theme-option:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-option.active{border:2px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.theme-swatch{height:52px;border-radius:9px;margin-bottom:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-end;justify-content:flex-end;padding:6px}
+.theme-swatch-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.75)}
+.theme-option-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.theme-option strong{font-size:13px;display:block}
+.theme-id{font-size:10px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;margin-top:3px;display:block}
+.theme-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;min-height:20px}
+.t-badge{font-size:9px;font-weight:800;letter-spacing:.4px;padding:3px 7px;border-radius:999px;text-transform:uppercase}
+.t-badge.live{background:#143523;color:#4ade80;border:1px solid #1f5e3b}
+.t-badge.preview{background:#2d214f;color:#d8b4fe;border:1px solid #6b46c1}
+.t-badge.default{background:#392c16;color:#fbbf24;border:1px solid #6b5320}
+.theme-feedback{padding:12px 15px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:15px;display:none}
+.theme-feedback.show{display:block}
+.theme-feedback.error{background:var(--err-bg);border:1px solid var(--err-border);color:var(--err-text)}
+.theme-feedback.success{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-text)}
+.theme-feedback.info-msg{background:var(--info-bg);border:1px solid var(--info-border);color:var(--info-text)}
+.theme-preview-box{margin-top:16px;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.theme-preview-sample{display:flex;align-items:center;gap:10px}
+.theme-preview-pill{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--panel2);border:1px solid var(--border);color:var(--accent)}
+
+.notice{padding:13px 15px;border:1px solid var(--notice-border);background:var(--notice-bg);color:var(--notice-text);border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:17px}
+.info{padding:13px 15px;border:1px solid var(--info-border);background:var(--info-bg);color:var(--info-text);border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:17px}
 .section-gap{margin-top:18px}
 .mobile-overlay{display:none}
-.toast{position:fixed;right:20px;bottom:20px;background:#20283a;border:1px solid var(--border);padding:13px 17px;border-radius:10px;font-size:12px;display:none;z-index:99}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:13px 17px;border-radius:10px;font-size:12px;display:none;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.theme-status-bar{grid-template-columns:1fr}}
 @media(max-width:700px){
  .sidebar{transform:translateX(-100%);transition:.25s}
  .sidebar.open{transform:translateX(0)}
@@ -176,7 +211,7 @@ tr:last-child td{border:0}
    </div>
    <div class="card">
     <h3>System Status</h3>
-    <div class="activity"><span class="dot"></span><div>Admin interface loaded<small>Frontend preview only</small></div></div>
+    <div class="activity"><span class="dot"></span><div>Admin interface loaded<small id="overviewThemeStatus">Loading published theme...</small></div></div>
     <div class="activity"><span class="dot" style="background:var(--orange)"></span><div>Backend integration pending<small>API connection required</small></div></div>
     <div class="activity"><span class="dot" style="background:var(--orange)"></span><div>Admin authentication pending<small>Secure access must be configured</small></div></div>
    </div>
@@ -303,17 +338,45 @@ tr:last-child td{border:0}
 
  <!-- THEME -->
  <section class="page" id="appearance">
-  <div class="page-heading"><h2>Global Theme Control</h2><p>Choose the website-wide appearance for all users.</p></div>
-  <div class="info">Theme selection below is a local preview only. Once the public settings API is connected, the saved Admin theme will apply across the website.</div>
-  <div class="card">
-   <h3>Select Website Theme</h3>
-   <div class="theme-grid">
-    <button class="theme-option active" onclick="previewTheme('black',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#080a10,#34394c)"></div><strong>Premium Black</strong></button>
-    <button class="theme-option" onclick="previewTheme('snow',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#dce5f2,#fff)"></div><strong>Snow White</strong></button>
-    <button class="theme-option" onclick="previewTheme('rain',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#063b56,#19a8c7)"></div><strong>Ocean Blue</strong></button>
-    <button class="theme-option" onclick="previewTheme('fire',this)"><div class="theme-swatch" style="background:linear-gradient(120deg,#501b12,#f97316)"></div><strong>Fire Orange</strong></button>
+  <div class="page-heading"><h2>Global Theme Control</h2><p>Preview all 7 website themes and publish one globally for every visitor.</p></div>
+  <div class="info">Selecting a theme below updates your live preview only. Click <strong>Save Global Theme</strong> to publish it via the verified Admin API (<code>nuviflick-api</code>) to the D1 database. Visitors cannot override the global theme.</div>
+
+  <div class="theme-status-bar">
+   <div class="theme-status-card">
+    <span class="label">Selected (Preview)</span>
+    <strong id="selectedThemeLabel">Gold</strong>
+    <small id="selectedThemeNote">Not published yet</small>
    </div>
-   <div class="form-actions"><button class="primary" onclick="showToast('Global theme saving will be enabled after secure Admin API setup.')">Save Global Theme</button></div>
+   <div class="theme-status-card">
+    <span class="label">Published (Live on Website)</span>
+    <strong id="publishedThemeLabel">Loading...</strong>
+    <small id="publishedThemeMeta">Checking /api/public-settings</small>
+   </div>
+   <div class="theme-status-card">
+    <span class="label">Sync Status</span>
+    <strong id="syncStatusLabel"><span class="status pending">Checking API</span></strong>
+    <small id="syncStatusNote">Fallback theme: Gold</small>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Select Website Theme (7 Themes)</h3>
+   <div class="theme-grid" id="themeGrid"></div>
+
+   <div class="theme-preview-box">
+    <div class="theme-preview-sample">
+     <div class="theme-preview-pill" id="previewAccentPill">Accent Preview</div>
+     <span style="font-size:12px;color:var(--muted)" id="previewSummary">Previewing Gold theme colors across cards, sidebar, inputs, and buttons.</span>
+    </div>
+    <button class="secondary" type="button" onclick="resetPreviewToPublished()">Reset Preview to Published</button>
+   </div>
+
+   <div class="form-actions">
+    <button class="primary" id="saveThemeBtn" type="button" onclick="saveGlobalTheme()">Save Global Theme</button>
+    <button class="secondary" type="button" onclick="loadPublishedTheme({applyPreview:true})">Reload Published Theme</button>
+   </div>
+
+   <div class="theme-feedback" id="themeFeedback" role="status" aria-live="polite"></div>
   </div>
  </section>
 
@@ -333,7 +396,8 @@ tr:last-child td{border:0}
    <div class="form-actions"><button class="primary" onclick="showToast('Website settings require backend integration.')">Save Website Settings</button></div>
   </div>
  </section>
-  <!-- SECURITY -->
+
+ <!-- SECURITY -->
  <section class="page" id="security">
   <div class="page-heading"><h2>Security Center</h2><p>Protect users, admin access and earning systems.</p></div>
   <div class="notice">Admin access must be verified by the backend. Hiding this page or adding a frontend password is not sufficient security.</div>
@@ -387,6 +451,140 @@ tr:last-child td{border:0}
 <div class="toast" id="toast"></div>
 
 <script>
+// === NUVIFLICK API CONFIG ===
+// Leave empty ('') when Admin Panel and Worker share the same domain.
+// Otherwise set to your Worker URL, e.g. 'https://nuviflick-api.your-subdomain.workers.dev'
+const API_BASE = window.NUVIFLICK_API_BASE || '';
+const PUBLIC_SETTINGS_URL = `${API_BASE}/api/public-settings`;
+const ADMIN_THEME_URL = `${API_BASE}/api/admin/theme`;
+const FALLBACK_THEME = 'gold';
+
+const THEMES = {
+ 'gold': {
+  name: 'Gold',
+  swatch: 'linear-gradient(135deg,#120f08,#b8860b,#facc15)',
+  vars: {
+   bg:'#0e0b06',panel:'#18130a',panel2:'#221b0e',border:'#3d3118',
+   text:'#fff9e8',textSoft:'#e9dec0',muted:'#b5a373',
+   accent:'#eab308',accent2:'#f59e0b',
+   sidebarBg:'#0b0905',tableHead:'#1d170c',inputBg:'#110d07',
+   navText:'#c9b88b',navActiveBg:'#2e2410',navActiveText:'#fde047',
+   btnGrad:'linear-gradient(120deg,#ca8a04,#facc15)',btnText:'#141007',
+   statIconBg:'#2f2511',avatarBg:'#3a2d11',avatarText:'#fde047',
+   noticeBg:'#261f12',noticeBorder:'#55431e',noticeText:'#f5c76c',
+   infoBg:'#1f190e',infoBorder:'#4a3b1a',infoText:'#fde68a'
+  }
+ },
+ 'royal-purple': {
+  name: 'Royal Purple',
+  swatch: 'linear-gradient(135deg,#0d0818,#6d28d9,#ec4899)',
+  vars: {
+   bg:'#080a10',panel:'#11141e',panel2:'#171b28',border:'#252b3a',
+   text:'#f4f5fa',textSoft:'#d8dbea',muted:'#8991a5',
+   accent:'#8b5cf6',accent2:'#ec4899',
+   sidebarBg:'#0d1018',tableHead:'#151925',inputBg:'#0c1019',
+   navText:'#aab1c2',navActiveBg:'#211b38',navActiveText:'#c4a7ff',
+   btnGrad:'linear-gradient(120deg,#7c3aed,#a855f7)',btnText:'#ffffff',
+   statIconBg:'#292044',avatarBg:'#34245b',avatarText:'#d9c5ff',
+   noticeBg:'#261f12',noticeBorder:'#55431e',noticeText:'#f5c76c',
+   infoBg:'#111e31',infoBorder:'#263c5c',infoText:'#9bc9ff'
+  }
+ },
+ 'rain': {
+  name: 'Rain',
+  swatch: 'linear-gradient(135deg,#041f2d,#0e7490,#38bdf8)',
+  vars: {
+   bg:'#071722',panel:'#0c2432',panel2:'#123447',border:'#21495e',
+   text:'#effaff',textSoft:'#cfeaf5',muted:'#94b8c8',
+   accent:'#16b9d4',accent2:'#38bdf8',
+   sidebarBg:'#05131c',tableHead:'#102d3d',inputBg:'#081b26',
+   navText:'#a7cad9',navActiveBg:'#133a4f',navActiveText:'#7dd3fc',
+   btnGrad:'linear-gradient(120deg,#0284c7,#06b6d4)',btnText:'#ffffff',
+   statIconBg:'#113447',avatarBg:'#16445c',avatarText:'#a5f3fc',
+   noticeBg:'#262112',noticeBorder:'#55471e',noticeText:'#fcd34d',
+   infoBg:'#0d293a',infoBorder:'#1e5470',infoText:'#bae6fd'
+  }
+ },
+ 'snow': {
+  name: 'Snow',
+  swatch: 'linear-gradient(135deg,#cbd5e1,#eef2f8,#ffffff)',
+  vars: {
+   bg:'#eef2f8',panel:'#ffffff',panel2:'#f3f5fa',border:'#d6dceb',
+   text:'#182033',textSoft:'#334155',muted:'#64748b',
+   accent:'#6d4aff',accent2:'#2563eb',
+   sidebarBg:'#f8fafc',tableHead:'#f1f5f9',inputBg:'#ffffff',
+   navText:'#475569',navActiveBg:'#ede9fe',navActiveText:'#5b21b6',
+   btnGrad:'linear-gradient(120deg,#5b21b6,#6d4aff)',btnText:'#ffffff',
+   statIconBg:'#ede9fe',avatarBg:'#e2e8f0',avatarText:'#334155',
+   noticeBg:'#fef9c3',noticeBorder:'#eab308',noticeText:'#713f12',
+   infoBg:'#e0f2fe',infoBorder:'#38bdf8',infoText:'#0c4a6e'
+  }
+ },
+ 'fire': {
+  name: 'Fire',
+  swatch: 'linear-gradient(135deg,#3b0f0a,#ea580c,#fbbf24)',
+  vars: {
+   bg:'#1b0c08',panel:'#2b1510',panel2:'#3b1e15',border:'#593023',
+   text:'#fff4eb',textSoft:'#f3dcc9',muted:'#c6a394',
+   accent:'#f97316',accent2:'#ef4444',
+   sidebarBg:'#140906',tableHead:'#331912',inputBg:'#180b07',
+   navText:'#d8b5a6',navActiveBg:'#472116',navActiveText:'#fdba74',
+   btnGrad:'linear-gradient(120deg,#ea580c,#f97316)',btnText:'#ffffff',
+   statIconBg:'#451f14',avatarBg:'#572617',avatarText:'#fed7aa',
+   noticeBg:'#321d0c',noticeBorder:'#78350f',noticeText:'#fcd34d',
+   infoBg:'#2d1610',infoBorder:'#6e3222',infoText:'#fed7aa'
+  }
+ },
+ 'pure-black': {
+  name: 'Pure Black',
+  swatch: 'linear-gradient(135deg,#000000,#171717,#404040)',
+  vars: {
+   bg:'#000000',panel:'#0a0a0a',panel2:'#141414',border:'#262626',
+   text:'#fafafa',textSoft:'#d4d4d8',muted:'#9ca3af',
+   accent:'#e5e7eb',accent2:'#a1a1aa',
+   sidebarBg:'#050505',tableHead:'#111111',inputBg:'#080808',
+   navText:'#a1a1aa',navActiveBg:'#1c1c1c',navActiveText:'#ffffff',
+   btnGrad:'linear-gradient(120deg,#f4f4f5,#d4d4d8)',btnText:'#09090b',
+   statIconBg:'#1c1c1c',avatarBg:'#27272a',avatarText:'#f4f4f5',
+   noticeBg:'#1c1708',noticeBorder:'#524014',noticeText:'#fde68a',
+   infoBg:'#12141a',infoBorder:'#2e3440',infoText:'#e2e8f0'
+  }
+ },
+ 'cyber-neon': {
+  name: 'Cyber Neon',
+  swatch: 'linear-gradient(135deg,#050816,#00f5d4,#ff2bd6)',
+  vars: {
+   bg:'#050711',panel:'#0b1024',panel2:'#111936',border:'#1f2d5e',
+   text:'#eef9ff',textSoft:'#c7e8f9',muted:'#7ea0c9',
+   accent:'#00f5d4',accent2:'#ff2bd6',
+   sidebarBg:'#04060d',tableHead:'#0f1630',inputBg:'#070b18',
+   navText:'#8fb4dc',navActiveBg:'#102a3d',navActiveText:'#00f5d4',
+   btnGrad:'linear-gradient(120deg,#00d9c0,#ff2bd6)',btnText:'#04060d',
+   statIconBg:'#102642',avatarBg:'#2c123c',avatarText:'#7df9ff',
+   noticeBg:'#241b0c',noticeBorder:'#6e4e18',noticeText:'#fde047',
+   infoBg:'#091f36',infoBorder:'#165c7a',infoText:'#67e8f9'
+  }
+ }
+};
+
+const CSS_VAR_MAP = {
+ bg:'--bg',panel:'--panel',panel2:'--panel2',border:'--border',
+ text:'--text',textSoft:'--text-soft',muted:'--muted',
+ accent:'--accent',accent2:'--accent2',
+ sidebarBg:'--sidebar-bg',tableHead:'--table-head',inputBg:'--input-bg',
+ navText:'--nav-text',navActiveBg:'--nav-active-bg',navActiveText:'--nav-active-text',
+ btnGrad:'--btn-grad',btnText:'--btn-text',
+ statIconBg:'--stat-icon-bg',avatarBg:'--avatar-bg',avatarText:'--avatar-text',
+ noticeBg:'--notice-bg',noticeBorder:'--notice-border',noticeText:'--notice-text',
+ infoBg:'--info-bg',infoBorder:'--info-border',infoText:'--info-text'
+};
+
+let selectedTheme = FALLBACK_THEME;
+let publishedTheme = FALLBACK_THEME;
+let publishedUpdatedAt = null;
+let publishedStatus = 'fallback';
+let isSavingTheme = false;
+
 const navButtons=document.querySelectorAll('.nav-btn[data-page]');
 const pages=document.querySelectorAll('.page');
 const titles={
@@ -421,23 +619,274 @@ function showToast(message){
  toast.textContent=message;
  toast.style.display='block';
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toast.style.display='none',3000);
+ toastTimer=setTimeout(()=>toast.style.display='none',3200);
 }
-function previewTheme(theme,button){
- document.querySelectorAll('.theme-option').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- const root=document.documentElement;
- const themes={
-  black:{bg:'#080a10',panel:'#11141e',panel2:'#171b28',text:'#f4f5fa',border:'#252b3a',muted:'#8991a5',accent:'#8b5cf6'},
-  snow:{bg:'#eef2f8',panel:'#ffffff',panel2:'#f3f5fa',text:'#182033',border:'#dce2ed',muted:'#657087',accent:'#6d4aff'},
-  rain:{bg:'#071722',panel:'#0c2432',panel2:'#123447',text:'#effaff',border:'#21495e',muted:'#94b8c8',accent:'#16b9d4'},
-  fire:{bg:'#1b0c08',panel:'#2b1510',panel2:'#3b1e15',text:'#fff4eb',border:'#593023',muted:'#c6a394',accent:'#f97316'}
- };
- Object.entries(themes[theme]).forEach(([key,value])=>{
-  root.style.setProperty('--'+key,value);
+
+function getAuthToken(){
+ return (
+  sessionStorage.getItem('nuviflick_admin_token') ||
+  localStorage.getItem('nuviflick_admin_token') ||
+  sessionStorage.getItem('auth_token') ||
+  localStorage.getItem('auth_token') ||
+  ''
+ );
+}
+
+function normalizeThemeId(themeId){
+ return typeof themeId === 'string' && Object.prototype.hasOwnProperty.call(THEMES, themeId)
+  ? themeId
+  : FALLBACK_THEME;
+}
+
+function formatTime(iso){
+ if(!iso) return 'Not yet saved';
+ const d = new Date(iso);
+ if(Number.isNaN(d.getTime())) return iso;
+ return d.toLocaleString();
+}
+
+function setThemeFeedback(message, type='info-msg'){
+ const box = document.getElementById('themeFeedback');
+ if(!box) return;
+ if(!message){
+  box.className = 'theme-feedback';
+  box.textContent = '';
+  return;
+ }
+ box.className = `theme-feedback show ${type}`;
+ box.textContent = message;
+}
+
+function renderThemeGrid(){
+ const grid = document.getElementById('themeGrid');
+ if(!grid) return;
+ grid.innerHTML = '';
+
+ Object.entries(THEMES).forEach(([id, theme]) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-option' + (id === selectedTheme ? ' active' : '');
+  btn.dataset.themeId = id;
+  btn.setAttribute('aria-pressed', id === selectedTheme ? 'true' : 'false');
+
+  const badges = [];
+  if(id === publishedTheme && publishedStatus === 'published'){
+   badges.push('<span class="t-badge live">Published</span>');
+  } else if(id === publishedTheme && publishedStatus === 'fallback'){
+   badges.push('<span class="t-badge default">Fallback</span>');
+  }
+  if(id === selectedTheme && id !== publishedTheme){
+   badges.push('<span class="t-badge preview">Previewing</span>');
+  }
+
+  btn.innerHTML = `
+   <div class="theme-swatch" style="background:${theme.swatch}">
+    <span class="theme-swatch-dot" style="background:${theme.vars.accent}"></span>
+   </div>
+   <div class="theme-option-head">
+    <strong>${theme.name}</strong>
+   </div>
+   <span class="theme-id">${id}</span>
+   <div class="theme-badges">${badges.join('')}</div>
+  `;
+  btn.addEventListener('click', () => previewTheme(id, btn));
+  grid.appendChild(btn);
  });
- showToast('Theme preview changed. Not saved to website.');
+
+ updateThemeStatusUI();
 }
+
+function updateThemeStatusUI(){
+ const selectedCfg = THEMES[selectedTheme] || THEMES[FALLBACK_THEME];
+ const publishedCfg = THEMES[publishedTheme] || THEMES[FALLBACK_THEME];
+ const isSynced = selectedTheme === publishedTheme && publishedStatus === 'published';
+
+ const selLabel = document.getElementById('selectedThemeLabel');
+ const selNote = document.getElementById('selectedThemeNote');
+ const pubLabel = document.getElementById('publishedThemeLabel');
+ const pubMeta = document.getElementById('publishedThemeMeta');
+ const syncLabel = document.getElementById('syncStatusLabel');
+ const syncNote = document.getElementById('syncStatusNote');
+ const previewSummary = document.getElementById('previewSummary');
+ const overviewStatus = document.getElementById('overviewThemeStatus');
+
+ if(selLabel) selLabel.textContent = `${selectedCfg.name} (${selectedTheme})`;
+ if(selNote){
+  selNote.textContent = selectedTheme === publishedTheme
+   ? 'Matches current live theme'
+   : 'Unsaved preview — click Save Global Theme to publish';
+ }
+ if(pubLabel) pubLabel.textContent = `${publishedCfg.name} (${publishedTheme})`;
+ if(pubMeta){
+  pubMeta.textContent = publishedStatus === 'published'
+   ? `Updated: ${formatTime(publishedUpdatedAt)}`
+   : 'API unavailable — using Gold fallback';
+ }
+ if(syncLabel){
+  if(isSavingTheme){
+   syncLabel.innerHTML = '<span class="status pending">Saving...</span>';
+  } else if(isSynced){
+   syncLabel.innerHTML = '<span class="status approved">Published</span>';
+  } else if(publishedStatus === 'fallback'){
+   syncLabel.innerHTML = '<span class="status pending">Offline / Fallback</span>';
+  } else {
+   syncLabel.innerHTML = '<span class="status pending">Unpublished Changes</span>';
+  }
+ }
+ if(syncNote){
+  syncNote.textContent = publishedStatus === 'published'
+   ? 'Synced with D1 database via nuviflick-api'
+   : 'Connect nuviflick-api to load/save live theme';
+ }
+ if(previewSummary){
+  previewSummary.textContent = `Previewing ${selectedCfg.name} theme colors across cards, sidebar, inputs, and buttons.`;
+ }
+ if(overviewStatus){
+  overviewStatus.textContent = `Active theme: ${publishedCfg.name} (${publishedStatus === 'published' ? 'Published' : 'Fallback'})`;
+ }
+}
+
+function applyThemeVars(themeId){
+ const validId = normalizeThemeId(themeId);
+ const vars = THEMES[validId].vars;
+ const root = document.documentElement;
+ root.setAttribute('data-theme', validId);
+ Object.entries(CSS_VAR_MAP).forEach(([key, cssVar]) => {
+  if(vars[key]) root.style.setProperty(cssVar, vars[key]);
+ });
+ return validId;
+}
+
+function previewTheme(theme, button){
+ const validId = normalizeThemeId(theme);
+ selectedTheme = validId;
+ applyThemeVars(validId);
+ renderThemeGrid();
+ setThemeFeedback(
+  validId === publishedTheme
+   ? `Preview matches the published theme (${THEMES[validId].name}).`
+   : `Previewing ${THEMES[validId].name}. Click "Save Global Theme" to publish it to all visitors.`,
+  'info-msg'
+ );
+ showToast(`Previewing ${THEMES[validId].name}. Not saved yet.`);
+}
+
+function resetPreviewToPublished(){
+ selectedTheme = publishedTheme;
+ applyThemeVars(publishedTheme);
+ renderThemeGrid();
+ setThemeFeedback(`Preview reset to published theme: ${THEMES[publishedTheme].name}.`, 'info-msg');
+ showToast('Preview reset to published theme.');
+}
+
+async function loadPublishedTheme({applyPreview = true} = {}){
+ try{
+  const res = await fetch(PUBLIC_SETTINGS_URL, {
+   method: 'GET',
+   headers: {'Accept': 'application/json'},
+   cache: 'no-store'
+  });
+  if(!res.ok){
+   throw new Error(`HTTP ${res.status} while loading public settings`);
+  }
+  const data = await res.json();
+  const remoteTheme = data.theme || data.global_theme || data.settings?.theme;
+  if(!remoteTheme || !THEMES[remoteTheme]){
+   throw new Error('Server did not return a valid theme ID');
+  }
+  publishedTheme = remoteTheme;
+  publishedUpdatedAt = data.updated_at || data.theme_updated_at || null;
+  publishedStatus = 'published';
+  if(applyPreview){
+   selectedTheme = publishedTheme;
+   applyThemeVars(publishedTheme);
+  }
+  renderThemeGrid();
+  setThemeFeedback('', 'info-msg');
+ } catch(err){
+  publishedTheme = FALLBACK_THEME;
+  publishedUpdatedAt = null;
+  publishedStatus = 'fallback';
+  if(applyPreview){
+   selectedTheme = FALLBACK_THEME;
+   applyThemeVars(FALLBACK_THEME);
+  }
+  renderThemeGrid();
+  setThemeFeedback(
+   `Could not load published theme from ${PUBLIC_SETTINGS_URL} (${err.message}). Using Gold fallback.`,
+   'error'
+  );
+ }
+}
+
+async function saveGlobalTheme(){
+ if(isSavingTheme) return;
+ const themeToSave = normalizeThemeId(selectedTheme);
+ const saveBtn = document.getElementById('saveThemeBtn');
+ isSavingTheme = true;
+ if(saveBtn) saveBtn.disabled = true;
+ updateThemeStatusUI();
+ setThemeFeedback(`Saving ${THEMES[themeToSave].name} (${themeToSave})...`, 'info-msg');
+
+ try{
+  const token = getAuthToken();
+  const headers = {
+   'Content-Type': 'application/json',
+   'Accept': 'application/json'
+  };
+  if(token) headers['Authorization'] = `Bearer ${token}`;
+
+  const res = await fetch(ADMIN_THEME_URL, {
+   method: 'POST',
+   credentials: 'include',
+   headers,
+   body: JSON.stringify({theme: themeToSave})
+  });
+
+  let data = {};
+  try{ data = await res.json(); } catch(_){}
+
+  if(res.status === 401){
+   throw new Error(data.error || 'Admin authentication required. Please sign in as an Admin first.');
+  }
+  if(res.status === 403){
+   throw new Error(data.error || 'Access denied. Only verified Super Admins can change the global theme.');
+  }
+  if(!res.ok){
+   throw new Error(data.error || `Failed to save theme (HTTP ${res.status}).`);
+  }
+
+  publishedTheme = normalizeThemeId(data.theme || themeToSave);
+  selectedTheme = publishedTheme;
+  publishedUpdatedAt = data.updated_at || new Date().toISOString();
+  publishedStatus = 'published';
+  applyThemeVars(publishedTheme);
+  renderThemeGrid();
+
+  // Notify any open public tabs on the same origin for instant update without reload
+  try{
+   const bc = new BroadcastChannel('nuviflick_theme_channel');
+   bc.postMessage({type:'theme-updated', theme: publishedTheme, updated_at: publishedUpdatedAt});
+   bc.close();
+  } catch(_){}
+
+  const okMsg = `Published ${THEMES[publishedTheme].name} (${publishedTheme}) globally at ${formatTime(publishedUpdatedAt)}.`;
+  setThemeFeedback(okMsg, 'success');
+  showToast(`Global theme saved: ${THEMES[publishedTheme].name}`);
+ } catch(err){
+  setThemeFeedback(`Save failed: ${err.message}`, 'error');
+  showToast(`Error: ${err.message}`);
+ } finally{
+  isSavingTheme = false;
+  if(saveBtn) saveBtn.disabled = false;
+  updateThemeStatusUI();
+ }
+}
+
+// Initialize theme grid & load published theme from backend on startup
+applyThemeVars(FALLBACK_THEME);
+renderThemeGrid();
+loadPublishedTheme({applyPreview: true});
 </script>
 </body>
 </html>
