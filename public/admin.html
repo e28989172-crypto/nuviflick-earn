@@ -1150,38 +1150,25 @@ async function apiFetch(path, options={}){
   let data = {};
   try{ data = await res.json(); }catch(_){}
 
-  if(!res.ok){
-   if(res.status === 401){
-    ADMIN_CSRF_TOKEN = '';
-   }
-   
-if(res.status === 401){
- ADMIN_CSRF_TOKEN = '';
- state.admin = null;
+  
+if(!res.ok){
+ if(res.status === 401){
+  ADMIN_CSRF_TOKEN = '';
+  state.admin = null;
 
- if(typeof updateAuthUI === 'function'){
-  updateAuthUI();
- }
-
- showToast('Admin session expired. Please sign in again.', 'warn');
-}
-   const msg = data?.error?.message || data?.error || data?.message || `HTTP ${res.status}`;
-   logApiCall(method, shortPath, res.status, msg);
-
-   const err = new Error(msg);
-   err.status = res.status;
-   throw err;
+  if(typeof updateAuthUI === 'function'){
+   updateAuthUI();
   }
 
-  logApiCall(method, shortPath, res.status, 'OK');
-  return data;
-
- }catch(err){
-  if(!err.status){
-   logApiCall(method, shortPath, 0, err.message || 'Network/CORS error');
-  }
-  throw err;
+  showToast('Admin session expired. Please sign in again.', 'warn');
  }
+
+ const msg = data?.error?.message || data?.error || data?.message || `HTTP ${res.status}`;
+ logApiCall(method, shortPath, res.status, msg);
+
+ const err = new Error(msg);
+ err.status = res.status;
+ throw err;
 }
 
 // === UNSAVED CHANGES GUARD ===
