@@ -24,6 +24,15 @@ const DAY = 86400;
 const MAX_BODY = 50000;
 const MAX_CALLBACK_BODY = 10000;
 const HARD_DAILY_CAP = 10000;
+const THEME_VALUES = [
+  "gold",
+  "royal-purple",
+  "rain",
+  "snow",
+  "fire",
+  "pure-black",
+  "cyber-neon",
+];
 
 const CAPPED_REWARD_TYPES = [
   "login_reward",
@@ -47,6 +56,7 @@ function telegramLinkCodeTtl(env) {
 }
 
 const DEFAULTS = {
+  theme: "gold",
   signup_bonus: 100,
   referral_enabled: true,
   referral_reward: 20,
@@ -1351,6 +1361,21 @@ if (p === "/dashboard.html" && m === "GET") {
     });
   }
   if (!db) return fail("D1_NOT_BOUND", "Bind the existing D1 database as DB.", 503);
+  // Public Settings — only published theme is exposed
+if (p === "/api/public-settings" && m === "GET") {
+  const savedTheme = await readSetting(db, "theme");
+
+  const theme = THEME_VALUES.includes(savedTheme)
+    ? savedTheme
+    : "gold";
+
+  return ok({
+    success: true,
+    settings: {
+      theme
+    }
+  });
+}
 
   // Opportunistic expired cleanup (1% of requests)
   if (Math.random() < 0.01) {
@@ -3661,6 +3686,13 @@ if (status === "rejected") {
       const validated = {};
       for (const [k, v] of Object.entries(b)) {
         if (!(k in DEFAULTS)) return fail("INVALID_SETTING", `Unknown setting: ${k}`);
+        if (k === "theme") {
+  if (typeof v !== "string" || !THEME_VALUES.includes(v)) {
+    return fail("INVALID_SETTING", "Invalid theme selected.");
+  }
+
+  validated[k] = v;
+} else if (booleanSet.has(k)) {
         if (booleanSet.has(k)) {
           if (typeof v !== "boolean") return fail("INVALID_SETTING", `${k} must be true or false.`);
           validated[k] = v;
