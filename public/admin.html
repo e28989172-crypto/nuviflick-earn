@@ -916,7 +916,7 @@ When are withdrawals processed? | After admin verification and payment reference
 
 <script>
 // === NUVIFLICK EARN API CONFIG ===
-const API_BASE = window.NUVIFLICK_API_BASE || 'https://nuviflick-api.e28989172.workers.dev';
+const API_BASE = window.location.origin;
 const PUBLIC_SETTINGS_URL = `${API_BASE}/api/public-settings`;
 const ADMIN_THEME_URL = `${API_BASE}/api/admin/theme`;
 const FALLBACK_THEME = 'gold';
@@ -1009,11 +1009,26 @@ const PAGE_META = {
 function safeGetStorage(store, key){ try{ return store.getItem(key) || ''; } catch(_){ return ''; } }
 function safeSetStorage(store, key, val){ try{ store.setItem(key, val); } catch(_){} }
 function safeRemoveStorage(store, key){ try{ store.removeItem(key); } catch(_){} }
-function getAuthToken(){
- return safeGetStorage(sessionStorage,'nuviflick_admin_token') ||
-  safeGetStorage(localStorage,'nuviflick_admin_token') ||
-  safeGetStorage(sessionStorage,'auth_token') ||
-  safeGetStorage(localStorage,'auth_token') || '';
+let ADMIN_CSRF_TOKEN = '';
+
+async function getAdminCsrfToken(){
+ if(ADMIN_CSRF_TOKEN) return ADMIN_CSRF_TOKEN;
+
+ const response = await fetch(`${API_BASE}/api/auth/csrf`, {
+  method: 'GET',
+  credentials: 'include',
+  cache: 'no-store',
+  headers: { 'Accept': 'application/json' }
+ });
+
+ const data = await response.json().catch(() => ({}));
+
+ if(!response.ok || !data.csrfToken){
+  throw new Error(data?.error?.message || data?.message || 'Admin session missing. Please sign in with Google.');
+ }
+
+ ADMIN_CSRF_TOKEN = data.csrfToken;
+ return ADMIN_CSRF_TOKEN;
 }
 function escapeHtml(s){
  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
