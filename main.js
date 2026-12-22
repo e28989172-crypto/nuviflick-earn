@@ -1599,7 +1599,8 @@ if (p === "/api/public-settings" && m === "GET") {
       .bind(user.id, hash, expires, ts)
       .run();
 
-    const csrf = randomHex(24);
+    
+const csrf = randomHex(24);
 
 const adminRoleInfo = await getAdminRole(db, user.email, env);
 
