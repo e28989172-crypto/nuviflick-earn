@@ -3413,6 +3413,18 @@ if (amount > 0) {
     const a = await adminAuth(req, env, isWrite, perm);
     if (a.error) return a.error;
     const aid = a.user.uid;
+        // Verified admin identity for the standalone Admin Panel
+    if (p === "/api/admin/me" && m === "GET") {
+      return ok({
+        admin: {
+          id: a.user.uid,
+          name: a.user.name,
+          email: a.user.email,
+          role: a.adminRole,
+          permissions: a.adminPermissions
+        }
+      });
+    }
 
  if ((p === "/api/admin/dashboard" || p === "/api/admin/overview") && m === "GET") {
       await ensureTelegramTables(db);
