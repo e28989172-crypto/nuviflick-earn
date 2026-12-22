@@ -1122,31 +1122,51 @@ async function apiFetch(path, options={}){
  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
  const shortPath = url.replace(API_BASE, '');
  const method = (options.method || 'GET').toUpperCase();
- const token = getAuthToken();
- const headers = Object.assign({'Accept':'application/json'}, options.headers || {});
- if(options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
- if(token) headers['Authorization'] = `Bearer ${token}`;
+
+ const headers = Object.assign(
+  {'Accept':'application/json'},
+  options.headers || {}
+ );
+
+ if(options.body && !headers['Content-Type']){
+  headers['Content-Type'] = 'application/json';
+ }
+
+ if(method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS'){
+  headers['X-CSRF-Token'] = await getAdminCsrfToken();
+ }
 
  try{
   const res = await fetch(url, {
    method,
-   credentials: options.credentials ?? 'include',
+   credentials: 'include',
    headers,
-   body: options.body ? (typeof options.body === 'string' ? options.body : JSON.stringify(options.body)) : undefined,
+   body: options.body
+    ? (typeof options.body === 'string' ? options.body : JSON.stringify(options.body))
+    : undefined,
    cache: 'no-store'
   });
+
   let data = {};
-  try{ data = await res.json(); } catch(_){}
+  try{ data = await res.json(); }catch(_){}
+
   if(!res.ok){
-   const msg = data.error || data.message || `HTTP ${res.status}`;
+   if(res.status === 401){
+    ADMIN_CSRF_TOKEN = '';
+   }
+
+   const msg = data?.error?.message || data?.error || data?.message || `HTTP ${res.status}`;
    logApiCall(method, shortPath, res.status, msg);
+
    const err = new Error(msg);
    err.status = res.status;
    throw err;
   }
+
   logApiCall(method, shortPath, res.status, 'OK');
   return data;
- } catch(err){
+
+ }catch(err){
   if(!err.status){
    logApiCall(method, shortPath, 0, err.message || 'Network/CORS error');
   }
