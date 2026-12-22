@@ -1249,7 +1249,8 @@ wireSubtabs('missionTabs');
 wireSubtabs('adsTabs');
 wireSubtabs('supportTabs');
 
-// === ADMIN AUTH & SESSION ===
+// === ADMIN AUTH & SESSION — WORKER COOKIE SESSION ===
+
 function updateAuthUI(){
  const pill = document.getElementById('authStatusBtn');
  const nameEl = document.getElementById('adminName');
@@ -1260,86 +1261,70 @@ function updateAuthUI(){
 
  if(state.admin){
   pill.className = 'auth-pill ok';
-  pill.textContent = `✓ Verified: ${state.admin.email || state.admin.name || 'Admin'}`;
+  pill.textContent = `✓ Verified: ${state.admin.email || 'Admin'}`;
   nameEl.textContent = state.admin.name || state.admin.email || 'Admin';
-  roleEl.textContent = state.admin.role || 'Super Admin';
+  roleEl.textContent = state.admin.role || 'Admin';
   avEl.textContent = (nameEl.textContent[0] || 'A').toUpperCase();
+
   if(dot) dot.style.background = 'var(--green)';
   if(txt) txt.textContent = `Authenticated (${state.admin.role || 'Admin'})`;
- } else {
+ }else{
   pill.className = 'auth-pill warn';
   pill.textContent = '🔒 Admin Sign-In Required';
   nameEl.textContent = 'Not Verified';
   roleEl.textContent = 'Guest';
   avEl.textContent = '?';
+
   if(dot) dot.style.background = 'var(--orange)';
   if(txt) txt.textContent = 'Sign in required for protected APIs';
  }
 }
+
 function openAuthModal(){
- const existing = getAuthToken();
- openModal({
-  title: 'Verified Admin Login',
-  html: `
-   <p style="margin-bottom:12px;color:var(--muted)">Only verified Admins (via Google ID Token / Worker Admin Bearer Token) can mutate data in <code>nuviflick-api</code>.</p>
-   <div class="field"><label>API Base URL</label><input value="${escapeHtml(API_BASE)}" readonly></div>
-   <div class="field section-gap"><label>Admin Session / Google Verified Token</label><input id="modalAdminToken" type="password" value="${escapeHtml(existing)}" placeholder="Paste verified Bearer token from Google login"></div>
-   <div class="field section-gap"><label>Storage</label><select id="modalTokenStore"><option value="session">Session Only (Safer)</option><option value="local">Remember in Browser</option></select></div>
-  `,
-  buttons: [
-   {text:'Clear Token', className:'danger-btn', onClick:(close)=>{
-    safeRemoveStorage(sessionStorage,'nuviflick_admin_token');
-    safeRemoveStorage(localStorage,'nuviflick_admin_token');
-    state.admin = null;
-    updateAuthUI();
-    close();
-    showToast('Admin session cleared locally.');
-   }},
-   {text:'Verify & Save', className:'primary', onClick:async(close)=>{
-    const tok = document.getElementById('modalAdminToken').value.trim();
-    const store = document.getElementById('modalTokenStore').value === 'local' ? localStorage : sessionStorage;
-    if(!tok){ showToast('Enter a valid token first.', 'warn'); return; }
-    safeSetStorage(store, 'nuviflick_admin_token', tok);
-    try{
-     const me = await apiFetch('/api/admin/me');
-     state.admin = me.admin || me.user || {email:'verified-admin', role: me.role || 'Super Admin'};
-     updateAuthUI();
-     close();
-     showToast('Admin session verified!', 'ok');
-     loadOverview();
-    } catch(err){
-     state.admin = null;
-     updateAuthUI();
-     showToast(`Verification failed: ${err.message}`, 'err');
-    }
-   }}
-  ]
- });
+ window.location.href = `${API_BASE}/api/auth/google`;
 }
+
 document.getElementById('authStatusBtn').addEventListener('click', openAuthModal);
 document.getElementById('openAuthModalBtn2').addEventListener('click', openAuthModal);
+
 document.getElementById('btnLogoutSide').addEventListener('click', async () => {
- const ok = await confirmDialog('Admin Logout', 'Clear your active admin session token and sign out?', 'Logout', true);
+ const ok = await confirmDialog(
+  'Admin Logout',
+  'Are you sure you want to sign out?',
+  'Logout',
+  true
+ );
+
  if(!ok) return;
- try{ await apiFetch('/api/admin/logout', {method:'POST'}); } catch(_){}
- safeRemoveStorage(sessionStorage,'nuviflick_admin_token');
- safeRemoveStorage(localStorage,'nuviflick_admin_token');
+
+ try{
+  await apiFetch('/api/auth/logout', {method:'POST'});
+ }catch(err){
+  showToast(`Logout request: ${err.message}`, 'warn');
+ }
+
+ ADMIN_CSRF_TOKEN = '';
  state.admin = null;
  updateAuthUI();
- showToast('Signed out of Admin Panel.', 'ok');
+
+ window.location.href = `${API_BASE}/admin`;
 });
 
 async function checkAdminSession(){
- if(!getAuthToken()){ updateAuthUI(); return; }
  try{
   const me = await apiFetch('/api/admin/me');
-  state.admin = me.admin || me.user || {email:'verified-admin', role: me.role || 'Super Admin'};
- } catch(_){
+
+  if(!me.admin){
+   throw new Error('Verified admin session not found.');
+  }
+
+  state.admin = me.admin;
+ }catch(err){
   state.admin = null;
  }
+
  updateAuthUI();
 }
-
 // === 1. OVERVIEW ===
 async function loadOverview(){
  try{
