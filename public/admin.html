@@ -1310,6 +1310,7 @@ document.getElementById('btnLogoutSide').addEventListener('click', async () => {
  window.location.href = `${API_BASE}/admin`;
 });
 
+
 async function checkAdminSession(){
  try{
   const me = await apiFetch('/api/admin/me');
@@ -1319,12 +1320,17 @@ async function checkAdminSession(){
   }
 
   state.admin = me.admin;
+  updateAuthUI();
+  return true;
+
  }catch(err){
   state.admin = null;
+  ADMIN_CSRF_TOKEN = '';
+  updateAuthUI();
+  return false;
  }
-
- updateAuthUI();
 }
+
 // === 1. OVERVIEW ===
 async function loadOverview(){
  try{
