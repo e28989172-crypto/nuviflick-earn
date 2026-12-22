@@ -1154,7 +1154,17 @@ async function apiFetch(path, options={}){
    if(res.status === 401){
     ADMIN_CSRF_TOKEN = '';
    }
+   
+if(res.status === 401){
+ ADMIN_CSRF_TOKEN = '';
+ state.admin = null;
 
+ if(typeof updateAuthUI === 'function'){
+  updateAuthUI();
+ }
+
+ showToast('Admin session expired. Please sign in again.', 'warn');
+}
    const msg = data?.error?.message || data?.error || data?.message || `HTTP ${res.status}`;
    logApiCall(method, shortPath, res.status, msg);
 
