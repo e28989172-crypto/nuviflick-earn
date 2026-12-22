@@ -2202,12 +2202,26 @@ document.getElementById('clearApiLogBtn').addEventListener('click', () => {
 });
 
 // === BOOT ===
-applyThemeVars(FALLBACK_THEME);
-renderThemeGrid();
-renderSpinPrizes();
-renderHomepagePreview();
-checkAdminSession();
-loadPublishedTheme({applyPreview: true});
+
+async function bootAdminPanel(){
+ applyThemeVars(FALLBACK_THEME);
+ renderThemeGrid();
+ renderSpinPrizes();
+ renderHomepagePreview();
+
+ const authenticated = await checkAdminSession();
+
+ await loadPublishedTheme({applyPreview: true});
+
+ if(authenticated){
+  await loadOverview();
+ }else{
+  showToast('Please sign in with your verified Google Admin account.', 'warn');
+ }
+}
+
+bootAdminPanel();
+
 </script>
 </body>
 </html>
