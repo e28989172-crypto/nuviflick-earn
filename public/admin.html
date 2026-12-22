@@ -835,7 +835,7 @@ tbody tr:hover{background:rgba(255,255,255,.02)}
    <h3>Coin Economy &amp; Fixed Business Rules</h3>
    <div class="form-grid-3">
     <div class="field"><label>Coin Conversion Rate</label><input id="setConversion" value="1,000 coins = ₹20" readonly><small>Fixed business rule</small></div>
-    <div class="field"><label>Signup Bonus (Coins)</label><input id="setSignupBonus" type="number" min="0" value="100" data-dirty="Website Settings"></div>
+    <div class="field"><label>Signup Bonus (Coins)</label><input id="setSignupBonus" type="number" value="100" readonly></div>
     <div class="field"><label>Daily Earning Cap (Coins)</label><input id="setDailyEarnCap" type="number" min="0" value="10000" data-dirty="Website Settings"></div>
     <div class="field"><label>Daily Redemption Cap (Coins)</label><input id="setDailyRedeemCap" type="number" min="0" value="10000" data-dirty="Website Settings"></div>
     <div class="field"><label>Min Withdrawal (Coins)</label><input id="setMinWd" type="number" min="100" value="1000" data-dirty="Website Settings"></div>
@@ -1514,7 +1514,7 @@ document.getElementById('btnLogoutSide').addEventListener('click', async () => {
  if(!ok) return;
  try{ await apiFetch('/api/auth/logout', {method:'POST'}); }catch(err){ showToast(`Logout: ${err.message}`, 'warn'); }
  ADMIN_CSRF_TOKEN = ''; state.admin = null; updateAuthUI();
- window.location.href = `${API_BASE}/admin`;
+ window.location.href = window.location.origin;
 });
 async function checkAdminSession(){
  try{
@@ -2543,9 +2543,9 @@ function getSiteSettingsPayload(){
   support_url: document.getElementById('setSupportUrl').value.trim(),
   maintenance_mode: document.getElementById('setMaintenance').checked,
   conversion_rate: '1000:20',
-  signup_bonus: Number(document.getElementById('setSignupBonus').value),
-  daily_earn_cap: Number(document.getElementById('setDailyEarnCap').value),
-  daily_redeem_cap: Number(document.getElementById('setDailyRedeemCap').value),
+  signup_bonus: 100,
+daily_earn_cap: 10000,
+daily_redeem_cap: 10000,
   min_withdrawal: Number(document.getElementById('setMinWd').value),
   max_withdrawal: Number(document.getElementById('setMaxWd').value),
   login_reward: Number(document.getElementById('setLoginReward').value),
