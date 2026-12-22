@@ -3407,14 +3407,14 @@ if (amount > 0) {
     else if (p.startsWith("/api/admin/referrals")) perm = "referrals";
     else if (p.startsWith("/api/admin/settings")) perm = isWrite ? "settings:write" : "settings:read";
     else if (p.startsWith("/api/admin/roles")) perm = "roles";
-    else if (p === "/api/admin/dashboard") perm = "dashboard";
+    else if (p === "/api/admin/dashboard" || p === "/api/admin/overview") perm = "dashboard";
     else if (p === "/api/admin/logs") perm = "logs";
 
     const a = await adminAuth(req, env, isWrite, perm);
     if (a.error) return a.error;
     const aid = a.user.uid;
 
-    if (p === "/api/admin/dashboard" && m === "GET") {
+ if ((p === "/api/admin/dashboard" || p === "/api/admin/overview") && m === "GET") {
       await ensureTelegramTables(db);
       await ensureAdTables(db);
       const timeZone = tzName(env);
