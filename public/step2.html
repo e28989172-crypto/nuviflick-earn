@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,102 +9,343 @@
 
 <style>
 :root{
-  --bg:#080808;--panel:#121212;--panel2:#202020;
-  --gold:#d9ad45;--gold2:#ffe29a;--text:#fff;
-  --muted:#aaa;--border:rgba(217,173,69,.25);
+  --bg:#080808;
+  --panel:#121212;
+  --panel2:#202020;
+  --gold:#d9ad45;
+  --gold2:#ffe29a;
+  --text:#fff;
+  --muted:#aaa;
+  --border:rgba(217,173,69,.25);
   --glow:rgba(217,173,69,.15);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
-  min-height:100vh;display:flex;flex-direction:column;
-  background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;transition:.4s;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:.4s;
 }
+
 body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;
-  z-index:-1;background:radial-gradient(circle at 50% 25%,var(--glow),transparent 48%);
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:radial-gradient(circle at 50% 25%,var(--glow),transparent 48%);
 }
-body.theme-purple{--bg:#090611;--panel:#171126;--panel2:#251a3b;--gold:#bd83ff;--gold2:#edcfff;--border:rgba(189,131,255,.28);--glow:rgba(160,90,255,.18)}
-body.theme-rain{--bg:#071014;--panel:#101d23;--panel2:#1a3039;--gold:#54c8d9;--gold2:#b0f3ff;--border:rgba(84,200,217,.25);--glow:rgba(30,170,200,.16)}
-body.theme-snow{--bg:#071321;--panel:#102338;--panel2:#1a354e;--gold:#9edfff;--gold2:#e1f7ff;--border:rgba(158,223,255,.25);--glow:rgba(100,190,255,.16)}
-body.theme-fire{--bg:#130805;--panel:#21110d;--panel2:#361b13;--gold:#ff8a35;--gold2:#ffd08c;--border:rgba(255,138,53,.25);--glow:rgba(255,80,20,.17)}
-body.theme-black{--bg:#000;--panel:#080808;--panel2:#151515;--gold:#fff;--gold2:#cfcfcf;--border:rgba(255,255,255,.18);--glow:rgba(255,255,255,.08)}
-body.theme-cyber{--bg:#030611;--panel:#0a1021;--panel2:#121d36;--gold:#00f5ff;--gold2:#d400ff;--border:rgba(0,245,255,.30);--glow:rgba(0,245,255,.16)}
+
+/* ROYAL PURPLE */
+body.theme-purple{
+  --bg:#090611;
+  --panel:#171126;
+  --panel2:#251a3b;
+  --gold:#bd83ff;
+  --gold2:#edcfff;
+  --border:rgba(189,131,255,.28);
+  --glow:rgba(160,90,255,.18);
+}
+
+/* RAIN */
+body.theme-rain{
+  --bg:#071014;
+  --panel:#101d23;
+  --panel2:#1a3039;
+  --gold:#54c8d9;
+  --gold2:#b0f3ff;
+  --border:rgba(84,200,217,.25);
+  --glow:rgba(30,170,200,.16);
+}
+
+/* SNOW */
+body.theme-snow{
+  --bg:#071321;
+  --panel:#102338;
+  --panel2:#1a354e;
+  --gold:#9edfff;
+  --gold2:#e1f7ff;
+  --border:rgba(158,223,255,.25);
+  --glow:rgba(100,190,255,.16);
+}
+
+/* FIRE */
+body.theme-fire{
+  --bg:#130805;
+  --panel:#21110d;
+  --panel2:#361b13;
+  --gold:#ff8a35;
+  --gold2:#ffd08c;
+  --border:rgba(255,138,53,.25);
+  --glow:rgba(255,80,20,.17);
+}
+
+/* PURE BLACK */
+body.theme-black{
+  --bg:#000;
+  --panel:#080808;
+  --panel2:#151515;
+  --gold:#fff;
+  --gold2:#cfcfcf;
+  --border:rgba(255,255,255,.18);
+  --glow:rgba(255,255,255,.08);
+}
+
+/* CYBER NEON */
+body.theme-cyber{
+  --bg:#030611;
+  --panel:#0a1021;
+  --panel2:#121d36;
+  --gold:#00f5ff;
+  --gold2:#d400ff;
+  --border:rgba(0,245,255,.30);
+  --glow:rgba(0,245,255,.16);
+}
 
 header{
-  padding:17px 6%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--border);
-  background:rgba(0,0,0,.2);backdrop-filter:blur(12px);
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+  backdrop-filter:blur(12px);
 }
+
 .logo{font-size:17px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--gold)}
-.header-step{font-size:11px;color:var(--gold);border:1px solid var(--border);border-radius:30px;padding:8px 12px}
 
-.ad-slot{
-  width:min(728px,94%);margin:18px auto;padding:8px;
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;overflow:hidden;
-  border:1px solid var(--border);border-radius:12px;background:var(--panel);
+.header-step{
+  font-size:11px;
+  color:var(--gold);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:8px 12px;
 }
-.ad-label{color:var(--muted);font-size:9px;letter-spacing:1px;margin-bottom:7px}
+
+/* RESPONSIVE AD SLOTS */
+.ad-slot{
+  width:min(728px,94%);
+  margin:18px auto;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+}
+
+.ad-label{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  margin-bottom:7px;
+}
+
 .ad-banner-small{min-height:80px}
 .ad-native{min-height:120px}
 .ad-banner-large{min-height:285px}
 .ad-slot iframe{max-width:100%}
 
-main{width:min(620px,92%);margin:auto;padding:42px 0;text-align:center}
-.top-label{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold;margin-bottom:16px}
+main{
+  width:min(620px,92%);
+  margin:auto;
+  padding:42px 0;
+  text-align:center;
+}
+
+.top-label{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:16px;
+}
+
 h1{font-size:clamp(29px,6vw,43px);margin-bottom:12px}
 h1 span{color:var(--gold)}
-.subtitle{color:var(--muted);font-size:14px;line-height:1.7;max-width:450px;margin:auto}
 
-.progress-box{margin-top:27px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:left}
-.progress-title{display:flex;justify-content:space-between;font-size:12px;margin-bottom:12px}
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  max-width:450px;
+  margin:auto;
+}
+
+.progress-box{
+  margin-top:27px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  text-align:left;
+}
+
+.progress-title{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
 .progress-title span{color:var(--gold)}
-.progress-track{height:6px;background:var(--panel2);border-radius:20px;overflow:hidden}
-.progress-fill{width:66%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:20px}
 
-.step-card{margin-top:20px;background:var(--panel);border:1px solid var(--border);border-radius:23px;padding:30px 20px;box-shadow:0 20px 55px rgba(0,0,0,.28)}
-.step-label{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:24px}
+.progress-track{
+  height:6px;
+  background:var(--panel2);
+  border-radius:20px;
+  overflow:hidden;
+}
 
-.ring{width:190px;height:190px;position:relative;display:grid;place-items:center;margin:0 auto 23px}
-.ring svg{width:190px;height:190px;position:absolute;transform:rotate(-90deg)}
+.progress-fill{
+  width:66%;
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:20px;
+}
+
+.step-card{
+  margin-top:20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:23px;
+  padding:30px 20px;
+  box-shadow:0 20px 55px rgba(0,0,0,.28);
+}
+
+.step-label{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:24px;
+}
+
+.ring{
+  width:190px;
+  height:190px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  margin:0 auto 23px;
+}
+
+.ring svg{
+  width:190px;
+  height:190px;
+  position:absolute;
+  transform:rotate(-90deg);
+}
+
 .ring circle{fill:none;stroke-width:8}
 .track{stroke:var(--panel2)}
+
 .progress{
-  stroke:var(--gold);stroke-linecap:round;
-  stroke-dasharray:515;stroke-dashoffset:515;
+  stroke:var(--gold);
+  stroke-linecap:round;
+  stroke-dasharray:515;
+  stroke-dashoffset:515;
   transition:stroke-dashoffset .9s linear;
   filter:drop-shadow(0 0 7px var(--gold));
 }
+
 .timer-content{position:relative;z-index:1}
+
 .timer-number{
-  font-size:clamp(30px,10vw,67px);font-weight:900;
-  line-height:1;color:var(--gold);
+  font-size:67px;
+  font-weight:900;
+  line-height:1;
+  color:var(--gold);
   font-variant-numeric:tabular-nums;
   text-shadow:0 0 22px var(--glow);
 }
-.timer-caption{margin-top:9px;font-size:10px;color:var(--muted);letter-spacing:2px}
-.status{color:var(--muted);font-size:13px;margin-bottom:24px;min-height:20px;line-height:1.5}
+
+.timer-caption{
+  margin-top:9px;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.status{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:24px;
+  min-height:20px;
+}
 
 .continue-btn{
-  width:100%;max-width:350px;min-height:55px;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  margin:auto;border:0;border-radius:13px;
+  width:100%;
+  max-width:350px;
+  min-height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:auto;
+  border:0;
+  border-radius:13px;
   background:linear-gradient(110deg,var(--gold),var(--gold2));
-  color:#170f04;font-weight:900;font-size:15px;
-  cursor:pointer;transition:.25s;
+  color:#170f04;
+  font-weight:900;
+  font-size:15px;
+  cursor:pointer;
+  transition:.25s;
 }
-.continue-btn:hover{transform:translateY(-3px)}
-.continue-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
 
-.next-info{margin-top:22px;padding:17px;border:1px solid var(--border);background:var(--panel2);border-radius:14px;animation:appear .5s ease}
-.next-info h3{color:var(--gold);font-size:14px;margin-bottom:7px}
-.next-info p{color:var(--muted);font-size:12px;line-height:1.6}
+.continue-btn:hover{transform:translateY(-3px)}
+
+.continue-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.next-info{
+  margin-top:22px;
+  padding:17px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  border-radius:14px;
+  animation:appear .5s ease;
+}
+
+.next-info h3{
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.next-info p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
 .hidden{display:none!important}
 
-footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+footer{
+  text-align:center;
+  padding:22px 10px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
 
 @media(max-width:480px){
   header{padding:15px 4%}
@@ -111,7 +353,11 @@ footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);co
   main{padding:32px 0}
   .step-card{padding:25px 16px}
   .ring,.ring svg{width:175px;height:175px}
-  .ad-slot{width:96%;margin:14px auto}
+  .timer-number{font-size:61px}
+  .ad-slot{
+    width:96%;
+    margin:14px auto;
+  }
   .ad-banner-small{min-height:75px}
   .ad-native{min-height:120px}
   .ad-banner-large{min-height:270px}
@@ -126,14 +372,29 @@ footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);co
   <div class="header-step">STEP 2 OF 3</div>
 </header>
 
-<!-- AD SLOT 1 -->
+<!-- AD SLOT 1: 320x50 BANNER -->
 <div class="ad-slot ad-banner-small">
   <div class="ad-label">ADVERTISEMENT</div>
-  <div id="adSlot1"></div>
+
+  <script>
+    atOptions = {
+      'key' : 'a186aa3faae73c82a6d4c6ee16f0ce31',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+
+  <script
+    data-cfasync="false"
+    src="https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31">
+  </script>
 </div>
 
 <main>
   <div class="top-label">ALMOST THERE</div>
+
   <h1>Continue to <span>Step 2</span></h1>
 
   <p class="subtitle">
@@ -146,6 +407,7 @@ footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);co
       <strong>Unlock Progress</strong>
       <span>STEP 2 / 3</span>
     </div>
+
     <div class="progress-track">
       <div class="progress-fill"></div>
     </div>
@@ -157,7 +419,8 @@ footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);co
     <div class="ring">
       <svg viewBox="0 0 180 180">
         <circle class="track" cx="90" cy="90" r="82"/>
-        <circle class="progress" id="ringProgress" cx="90" cy="90" r="82"/>
+        <circle class="progress" id="ringProgress"
+          cx="90" cy="90" r="82"/>
       </svg>
 
       <div class="timer-content">
@@ -167,7 +430,7 @@ footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);co
     </div>
 
     <div class="status" id="status">
-      Connecting to server...
+      Please wait while your next step is preparing.
     </div>
 
     <button class="continue-btn" id="continueBtn" disabled>
@@ -184,16 +447,38 @@ footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);co
   </section>
 </main>
 
-<!-- AD SLOT 2 -->
+<!-- AD SLOT 2: NATIVE BANNER -->
 <div class="ad-slot ad-native">
   <div class="ad-label">ADVERTISEMENT</div>
+
   <div id="container-613f563b2e6cddbd4e1415e4634fdc99"></div>
+
+  <script
+    async
+    fetchpriority="high"
+    data-cfasync="false"
+    src="https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99">
+  </script>
 </div>
 
-<!-- AD SLOT 3 -->
+<!-- AD SLOT 3: 300x250 BANNER -->
 <div class="ad-slot ad-banner-large">
   <div class="ad-label">ADVERTISEMENT</div>
-  <div id="adSlot3"></div>
+
+  <script>
+    atOptions = {
+      'key' : '89527907344a0c3bbfb2d5a79b5bb5f2',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+    };
+  </script>
+
+  <script
+    data-cfasync="false"
+    src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2">
+  </script>
 </div>
 
 <footer>
@@ -201,41 +486,12 @@ footer{text-align:center;padding:22px 10px;border-top:1px solid var(--border);co
 </footer>
 
 <script>
-"use strict";
-
 const API="https://nuviflick-api.e28989172.workers.dev";
 
-/* ELEMENTS */
-const timer=document.getElementById("timer");
-const status=document.getElementById("status");
-const button=document.getElementById("continueBtn");
-const progress=document.getElementById("ringProgress");
-const nextInfo=document.getElementById("nextInfo");
-const caption=document.getElementById("caption");
-
-const circumference=2*Math.PI*82;
-progress.style.strokeDasharray=circumference;
-progress.style.strokeDashoffset=circumference;
-
-/* TOKEN */
-const token=new URLSearchParams(window.location.search).get("token");
-
-/* TIMER STATE */
-let TOTAL=0;
-let remaining=0;
-let finished=false;
-let submitting=false;
-let startFailed=false;
-let countdown=null;
-
-/* ADMIN THEME */
+/* Load Admin Panel Theme */
 async function loadAdminTheme(){
   try{
-    const response=await fetch(API+"/api/public-settings",{
-      method:"GET",
-      cache:"no-store"
-    });
-
+    const response=await fetch(API+"/api/public-settings");
     if(!response.ok)return;
 
     const data=await response.json();
@@ -266,81 +522,51 @@ async function loadAdminTheme(){
     };
 
     document.body.classList.remove(
-      "theme-purple","theme-rain","theme-snow",
-      "theme-fire","theme-black","theme-cyber"
+      "theme-purple",
+      "theme-rain",
+      "theme-snow",
+      "theme-fire",
+      "theme-black",
+      "theme-cyber"
     );
 
-    if(themeMap[theme]){
-      document.body.classList.add("theme-"+themeMap[theme]);
+    const selectedTheme=themeMap[theme];
+
+    if(selectedTheme){
+      document.body.classList.add("theme-"+selectedTheme);
     }
+
   }catch(error){
     console.log("Default theme active.");
   }
 }
 
-/* AD LOADER
-   Ads load after the timer API request has started.
-   Banner scripts are loaded one after another because
-   the provider uses the global atOptions variable.
-*/
-function loadExternalScript(src,options={}){
-  return new Promise(resolve=>{
-    const script=document.createElement("script");
-    script.src=src;
-    script.async=true;
-    script.dataset.cfasync="false";
+loadAdminTheme();
 
-    if(options.fetchPriority){
-      script.fetchPriority=options.fetchPriority;
-    }
+/* Unlock Step 2 */
+const token=new URLSearchParams(
+  window.location.search
+).get("token");
 
-    script.onload=()=>resolve(true);
-    script.onerror=()=>resolve(false);
+let TOTAL=0;
+let remaining=0;
+let finished=false;
+let submitting=false;
+let countdown=null;
 
-    document.head.appendChild(script);
-  });
-}
+const timer=document.getElementById("timer");
+const status=document.getElementById("status");
+const button=document.getElementById("continueBtn");
+const progress=document.getElementById("ringProgress");
+const nextInfo=document.getElementById("nextInfo");
+const caption=document.getElementById("caption");
 
-async function loadAds(){
-  try{
-    /* Banner 1 */
-    window.atOptions={
-      key:"a186aa3faae73c82a6d4c6ee16f0ce31",
-      format:"iframe",
-      height:50,
-      width:320,
-      params:{}
-    };
+const circumference=2*Math.PI*82;
 
-    await loadExternalScript(
-      "https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31"
-    );
+progress.style.strokeDasharray=circumference;
+progress.style.strokeDashoffset=circumference;
 
-    /* Native ad */
-    loadExternalScript(
-      "https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99",
-      {fetchPriority:"high"}
-    );
-
-    /* Banner 3 */
-    window.atOptions={
-      key:"89527907344a0c3bbfb2d5a79b5bb5f2",
-      format:"iframe",
-      height:250,
-      width:300,
-      params:{}
-    };
-
-    await loadExternalScript(
-      "https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"
-    );
-
-  }catch(error){
-    console.log("Ad loading issue:",error);
-  }
-}
-
-/* API ERROR */
+/* Read API error safely */
 function getApiError(data){
   return (
     data?.error?.message ||
@@ -350,24 +576,19 @@ function getApiError(data){
   );
 }
 
-/* TIMER DISPLAY */
 function updateTimer(){
   timer.textContent=remaining;
 
   const completed=TOTAL>0
     ? (TOTAL-remaining)/TOTAL
-    : 0;
+    : 1;
 
   progress.style.strokeDashoffset=
     circumference-(completed*circumference);
 }
 
-/* TIMER FINISHED */
 function finishStep(){
-  if(finished)return;
-
   finished=true;
-  startFailed=false;
   remaining=0;
 
   timer.textContent="✓";
@@ -382,39 +603,24 @@ function finishStep(){
   nextInfo.classList.remove("hidden");
 }
 
-/* START STEP 2 */
+/* Start server-controlled countdown */
 async function startStep2(){
 
-  if(countdown){
-    clearInterval(countdown);
-    countdown=null;
-  }
-
-  finished=false;
-  submitting=false;
-  startFailed=false;
-  TOTAL=0;
-  remaining=0;
-
-  timer.textContent="LOADING…";
-  caption.textContent="PREPARING TIMER";
-  progress.style.strokeDashoffset=circumference;
-  nextInfo.classList.add("hidden");
-
-  button.disabled=true;
-  button.textContent="PLEASE WAIT...";
-
   if(!token){
-    timer.textContent="!";
-    caption.textContent="ERROR";
     status.textContent="Unlock session missing. Open your short link again.";
-    button.textContent="UNAVAILABLE";
+    button.disabled=true;
     return;
   }
 
-  status.textContent="Connecting to server...";
-
   try{
+    button.disabled=true;
+    button.textContent="PLEASE WAIT...";
+    status.textContent="Verifying your unlock session...";
+
+    /* Loading display while waiting for API */
+    timer.textContent="LOADING…";
+    caption.textContent="PREPARING TIMER";
+
     const response=await fetch(API+"/api/unlock/start",{
       method:"POST",
       credentials:"include",
@@ -446,10 +652,16 @@ async function startStep2(){
       throw new Error("Invalid timer start time received from server.");
     }
 
-    /* Server-controlled timer */
+    /*
+      Worker now() returns Unix seconds.
+      Use server start time so refreshing the page
+      does not restart the full countdown.
+    */
     const endTime=(startedAt+TOTAL)*1000;
 
     status.textContent="Please wait while your next step is preparing.";
+
+    /* Remove loading as countdown begins */
     caption.textContent="SECONDS LEFT";
 
     function tick(){
@@ -463,10 +675,8 @@ async function startStep2(){
       updateTimer();
 
       if(remaining<=0){
-        if(countdown){
-          clearInterval(countdown);
-          countdown=null;
-        }
+        clearInterval(countdown);
+        countdown=null;
         finishStep();
       }
     }
@@ -478,29 +688,16 @@ async function startStep2(){
     }
 
   }catch(error){
-    startFailed=true;
-
-    timer.textContent="!";
-    caption.textContent="ERROR";
     status.textContent=error.message || "Unable to start Step 2.";
-
-    button.disabled=false;
-    button.textContent="RETRY";
+    button.disabled=true;
+    button.textContent="PLEASE WAIT...";
   }
 }
 
-/* CONTINUE / RETRY */
+/* Verify Step 2 and open Step 3 */
 button.addEventListener("click",async()=>{
 
-  /* Retry if timer could not start */
-  if(!finished){
-    if(startFailed && !submitting){
-      startStep2();
-    }
-    return;
-  }
-
-  if(submitting)return;
+  if(!finished || submitting)return;
 
   if(!token){
     status.textContent="Unlock session missing. Open your short link again.";
@@ -547,12 +744,8 @@ button.addEventListener("click",async()=>{
   }
 });
 
-/* INITIALIZE
-   Start API request first, then load ads separately.
-*/
-loadAdminTheme();
+/* Initialize page */
 startStep2();
-loadAds();
 
 </script>
 
