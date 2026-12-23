@@ -2480,8 +2480,15 @@ async function saveGlobalTheme(){
  const btn = document.getElementById('saveThemeBtn');
  state.isSavingTheme = true; btn.disabled = true; updateThemeStatusUI();
  try{
-  const data = await apiFetch(ADMIN_THEME_URL, {method:'POST', body:{theme:themeToSave, effect, intensity}});
-  state.publishedTheme = normalizeThemeId(data.theme || themeToSave);
+const data = await apiFetch(ADMIN_THEME_URL, {
+  method: 'PATCH',
+  body: {
+    theme: themeToSave,
+    theme_effect: effect,
+    theme_intensity: intensity
+  }
+});
+  state.publishedTheme = normalizeThemeId(data.theme || data.settings?.theme || themeToSave);
   state.publishedEffect = effect; state.publishedIntensity = intensity;
   state.selectedTheme = state.publishedTheme;
   state.publishedUpdatedAt = data.updated_at || new Date().toISOString();
