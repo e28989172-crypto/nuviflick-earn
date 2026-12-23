@@ -2469,7 +2469,7 @@ if (!reqCheck.linked || !reqCheck.eligible) {
     if (!r) return fail("UNLOCK_EXPIRED", "Unlock token invalid or expired.", 401);
     return ok({
       step: r.step,
-      requiredSeconds: r.step === 1 ? 0 : Number(await readSetting(db, "unlock_step_seconds")),
+      requiredSeconds: r.step === 1 ? 0 : Number(await readSetting(db, r.step === 2 ? "unlock_step_2_seconds" : "unlock_step_3_seconds")),
       stepStartedAt: r.step_started_at,
       totalSteps: 3,
     });
@@ -2480,7 +2480,7 @@ if (!reqCheck.linked || !reqCheck.eligible) {
     const r = await unlockRow(clean(b.token, 128));
     if (!r) return fail("UNLOCK_EXPIRED", "Unlock token invalid or expired.", 401);
     if (r.step === 1) return ok({ step: 1, startedAt: now(), requiredSeconds: 0 });
-    const reqSec = Number(await readSetting(db, "unlock_step_seconds"));
+    const reqSec = Number(await readSetting(db, r.step === 2 ? "unlock_step_2_seconds" : "unlock_step_3_seconds"));
     if (r.step_started_at) return ok({ step: r.step, startedAt: r.step_started_at, requiredSeconds: reqSec });
     const ts = now();
     await db
@@ -2494,7 +2494,7 @@ if (!reqCheck.linked || !reqCheck.eligible) {
     const b = await body(req);
     const r = await unlockRow(clean(b.token, 128));
     if (!r) return fail("UNLOCK_EXPIRED", "Unlock token invalid or expired.", 401);
-    const reqSec = Number(await readSetting(db, "unlock_step_seconds"));
+    const reqSec = Number(await readSetting(db, r.step === 2 ? "unlock_step_2_seconds" : "unlock_step_3_seconds"));
     if (r.step > 1 && (!r.step_started_at || now() - r.step_started_at < reqSec)) {
       return fail("WAIT_REQUIRED", "Please wait for the server timer.", 409);
     }
