@@ -8,181 +8,107 @@
 
 <style>
 :root{
-  --bg:#080808;
-  --gold:#e8b84b;
-  --gold2:#ffdf83;
-  --text:#fff;
-  --muted:#aaa;
-  --border:rgba(232,184,75,.25);
+  --bg:#080808;--gold:#e8b84b;--gold2:#ffdf83;--text:#fff;--muted:#aaa;
+  --border:rgba(232,184,75,.25);--card-bg:linear-gradient(145deg,#1b1811,#100f0d);
+  --panel-bg:#ffffff05;--link-bg:#0005;--glow:rgba(232,184,75,.20);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  color:var(--text);
+  min-height:100vh;font-family:Arial,sans-serif;color:var(--text);
   background:radial-gradient(ellipse at top,#29200e 0%,var(--bg) 60%);
-  display:flex;flex-direction:column;
+  display:flex;flex-direction:column;position:relative;isolation:isolate;
 }
-header{
-  padding:20px 7%;display:flex;
-  align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--border);
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0;
+  background-size:cover;transition:opacity .3s ease;
 }
+body[data-effect="rain"]::before{
+  opacity:var(--effect-opacity,.18);
+  background-image:repeating-linear-gradient(105deg,transparent 0 18px,rgba(120,205,255,.35) 19px,transparent 20px 38px);
+  animation:rainFall var(--effect-speed,1.2s) linear infinite;
+}
+body[data-effect="snow"]::before{
+  opacity:var(--effect-opacity,.3);
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 80px 110px,#fff 98%,transparent),radial-gradient(3px 3px at 150px 70px,#fff 98%,transparent);
+  background-size:190px 160px;animation:snowFall calc(var(--effect-speed,1.2s) * 5) linear infinite;
+}
+body[data-effect="fire"]::before{
+  opacity:var(--effect-opacity,.20);
+  background:radial-gradient(ellipse at 15% 100%,rgba(255,80,0,.55),transparent 45%),radial-gradient(ellipse at 85% 100%,rgba(255,170,0,.35),transparent 42%);
+  animation:firePulse 2.4s ease-in-out infinite alternate;
+}
+body[data-effect="cyber"]::before{
+  opacity:var(--effect-opacity,.18);
+  background:linear-gradient(90deg,transparent 49.7%,rgba(0,240,255,.5) 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,rgba(255,0,220,.35) 50%,transparent 50.3%);
+  background-size:48px 48px;animation:cyberMove 7s linear infinite;
+}
+body[data-effect="gold"]::before{
+  opacity:var(--effect-opacity,.18);
+  background:radial-gradient(circle at 20% 30%,rgba(255,215,100,.32),transparent 24%),radial-gradient(circle at 80% 70%,rgba(255,190,60,.22),transparent 25%);
+  animation:goldGlow 4s ease-in-out infinite alternate;
+}
+@keyframes rainFall{from{background-position:0 -100px}to{background-position:0 300px}}
+@keyframes snowFall{from{background-position:0 -160px,40px -80px,80px -200px}to{background-position:30px 600px,10px 520px,120px 700px}}
+@keyframes firePulse{from{filter:brightness(.8)}to{filter:brightness(1.25)}}
+@keyframes cyberMove{to{background-position:48px 48px}}
+@keyframes goldGlow{to{filter:brightness(1.5)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{padding:20px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--gold)}
 .status{font-size:12px;color:#9ce6ad}
-main{
-  width:100%;max-width:620px;
-  margin:auto;padding:35px 18px 55px;text-align:center;
-}
-.card{
-  background:linear-gradient(145deg,#1b1811,#100f0d);
-  border:1px solid var(--border);border-radius:24px;
-  padding:35px 23px;box-shadow:0 20px 70px #0009;
-}
-.success-icon{
-  width:82px;height:82px;margin:0 auto 22px;
-  border-radius:50%;display:grid;place-items:center;
-  font-size:38px;color:#101008;
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  box-shadow:0 0 35px #e8b84b44;
-}
+main{width:100%;max-width:620px;margin:auto;padding:35px 18px 55px;text-align:center}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:24px;padding:35px 23px;box-shadow:0 20px 70px #0009}
+.success-icon{width:82px;height:82px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-size:38px;color:#101008;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 35px var(--glow)}
 h1{font-size:30px;margin-bottom:12px}
 h1 span{color:var(--gold)}
-.subtitle{
-  color:var(--muted);font-size:14px;
-  line-height:1.7;margin-bottom:27px;
-}
-.completed{
-  border:1px solid var(--border);border-radius:14px;
-  padding:15px;margin-bottom:24px;background:#ffffff05;
-}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:27px}
+.completed{border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:24px;background:var(--panel-bg)}
 .completed strong{color:var(--gold)}
 .completed p{font-size:13px;color:var(--muted);margin-top:6px}
-.link-area{
-  border:1px dashed var(--border);border-radius:14px;
-  padding:18px;margin-bottom:15px;background:#0005;
-}
+.link-area{border:1px dashed var(--border);border-radius:14px;padding:18px;margin-bottom:15px;background:var(--link-bg)}
 .link-label{color:var(--muted);font-size:12px;margin-bottom:10px}
-#linkStatus{
-  font-size:14px;line-height:1.6;
-  color:var(--gold2);overflow-wrap:anywhere;
-}
-.btn{
-  display:block;width:100%;padding:16px;
-  border:0;border-radius:12px;
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#171006;font-size:15px;font-weight:900;
-  cursor:pointer;text-decoration:none;transition:.2s;
-}
+#linkStatus{font-size:14px;line-height:1.6;color:var(--gold2);overflow-wrap:anywhere}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171006;font-size:15px;font-weight:900;cursor:pointer;text-decoration:none;transition:.2s}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:not(:disabled):hover{transform:translateY(-2px)}
-.copy-btn{
-  margin-bottom:12px;background:transparent;
-  border:1px solid var(--border);color:var(--gold2);
-}
-.note{
-  font-size:12px;color:var(--muted);
-  line-height:1.6;margin-top:18px;
-}
-footer{text-align:center;padding:20px;color:#777;font-size:12px}
+.copy-btn{margin-bottom:12px;background:transparent;border:1px solid var(--border);color:var(--gold2)}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:18px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 /* Advertisement styling */
-.ad-slot{
-  width:min(728px,94%);
-  min-height:90px;
-  margin:18px auto;
-  padding:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  overflow:hidden;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--bg);
-}
+.ad-slot{width:min(728px,94%);min-height:90px;margin:18px auto;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
 .ad-content{width:100%}
-.ad-label{
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-  margin-bottom:7px;
-}
+.ad-label{color:var(--muted);font-size:9px;letter-spacing:1px;margin-bottom:7px}
 .ad-slot iframe{max-width:100%}
-.banner-container{
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:60px;
-  overflow:hidden;
-}
-#bannerAd{
-  min-height:60px;
-}
-#nativeAd{
-  width:100%;
-  min-height:100px;
-}
-#container-613f563b2e6cddbd4e1415e4634fdc99{
-  width:100%;
-  max-width:100%;
-  overflow:hidden;
-}
-.smartlink-btn{
-  display:block;
-  margin:18px auto 0;
-  padding:13px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  color:var(--gold2);
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-  background:#ffffff05;
-}
-.smartlink-btn:hover{background:#ffffff12}
+.banner-container{width:100%;display:flex;align-items:center;justify-content:center;min-height:60px;overflow:hidden}
+#bannerAd{min-height:60px}
+#nativeAd{width:100%;min-height:100px}
+#container-613f563b2e6cddbd4e1415e4634fdc99{width:100%;max-width:100%;overflow:hidden}
+.smartlink-btn{display:block;margin:18px auto 0;padding:13px;border:1px solid var(--border);border-radius:12px;color:var(--gold2);text-decoration:none;font-size:13px;font-weight:bold;background:var(--panel-bg)}
+.smartlink-btn:hover{filter:brightness(1.2)}
 
-body.theme-snow{
-  --bg:#edf2f8;--text:#182333;--muted:#627083;
-  --border:#cbd7e6;background:linear-gradient(135deg,#edf2f8,#dce8f5);
-}
-body.theme-snow .card{background:#fff}
-body.theme-snow .link-area,body.theme-snow .completed{background:#f3f6fa}
-body.theme-rain{
-  --bg:#071522;--text:#e7f5ff;--muted:#9bb7c9;
-  --border:#244b63;--gold:#50c9df;--gold2:#a4efff;
-  background:linear-gradient(140deg,#071522,#102c40);
-}
-body.theme-rain .card{background:#0d2333}
-body.theme-fire{
-  --bg:#190906;--text:#fff0e5;--muted:#d0a99b;
-  --border:#74331d;--gold:#ff792e;--gold2:#ffc16a;
-  background:radial-gradient(ellipse at top,#54200d,#190906 65%);
-}
-body.theme-fire .card{background:#2a1009}
-
-@media(max-width:480px){
-  header{padding:17px 5%}
-  h1{font-size:26px}
-  .card{padding:29px 17px}
-  .ad-slot{
-    min-height:70px;
-    width:96%;
-    margin:14px auto;
-  }
-}
+/* Admin-published theme palettes */
+body[data-theme="gold"]{--bg:#080808;--gold:#e8b84b;--gold2:#ffdf83;--text:#fff;--muted:#aaa;--border:rgba(232,184,75,.25);--card-bg:linear-gradient(145deg,#1b1811,#100f0d);--panel-bg:#ffffff05;--link-bg:#0005;--glow:rgba(232,184,75,.20);background:radial-gradient(ellipse at top,#29200e 0%,var(--bg) 60%)}
+body[data-theme="royal-purple"]{--bg:#10091d;--gold:#c69aff;--gold2:#ead5ff;--text:#fff;--muted:#c0b2d2;--border:rgba(198,154,255,.3);--card-bg:linear-gradient(145deg,#29183d,#160d24);--panel-bg:#ffffff09;--link-bg:#08031088;--glow:rgba(198,154,255,.25);background:radial-gradient(ellipse at top,#382052,#10091d 65%)}
+body[data-theme="pure-black"]{--bg:#000;--gold:#e5e5e5;--gold2:#fff;--text:#f7f7f7;--muted:#aaa;--border:#333;--card-bg:linear-gradient(145deg,#171717,#080808);--panel-bg:#ffffff08;--link-bg:#000;--glow:rgba(255,255,255,.12);background:#000}
+body[data-theme="cyber-neon"]{--bg:#080817;--gold:#00eaff;--gold2:#ff4de1;--text:#f7f7ff;--muted:#a9a9c8;--border:rgba(0,234,255,.35);--card-bg:linear-gradient(145deg,#15152d,#09091a);--panel-bg:#ffffff08;--link-bg:#030311;--glow:rgba(0,234,255,.22);background:radial-gradient(ellipse at top,#191944,#080817 65%)}
+body[data-theme="snow"]{--bg:#edf2f8;--text:#182333;--muted:#627083;--gold:#4779b8;--gold2:#24558f;--border:#cbd7e6;--card-bg:linear-gradient(145deg,#fff,#edf3fa);--panel-bg:#f3f6fa;--link-bg:#e8eef6;--glow:rgba(60,110,170,.18);background:linear-gradient(135deg,#edf2f8,#dce8f5)}
+body[data-theme="rain"]{--bg:#071522;--text:#e7f5ff;--muted:#9bb7c9;--gold:#50c9df;--gold2:#a4efff;--border:#244b63;--card-bg:linear-gradient(145deg,#0d2333,#091a28);--panel-bg:#ffffff08;--link-bg:#020d16;--glow:rgba(80,201,223,.2);background:linear-gradient(140deg,#071522,#102c40)}
+body[data-theme="fire"]{--bg:#190906;--text:#fff0e5;--muted:#d0a99b;--gold:#ff792e;--gold2:#ffc16a;--border:#74331d;--card-bg:linear-gradient(145deg,#35170d,#200d08);--panel-bg:#ffffff08;--link-bg:#100502;--glow:rgba(255,121,46,.22);background:radial-gradient(ellipse at top,#54200d,#190906 65%)}
+body[data-theme="snow"] .ad-slot{background:#fff}
+body[data-theme="pure-black"] .ad-slot{background:#050505}
+@media(max-width:480px){header{padding:17px 5%}h1{font-size:26px}.card{padding:29px 17px}.ad-slot{min-height:70px;width:96%;margin:14px auto}}
 </style>
 </head>
 
-<body>
+<body data-theme="gold" data-effect="gold" data-intensity="subtle">
 <header>
   <div class="logo">NUVI<span>FLICK</span> EARN</div>
   <div class="status">● Secure Link System</div>
 </header>
 
-<!-- NATIVE BANNER AD -->
 <div class="ad-slot">
   <div class="ad-content">
     <div class="ad-label">ADVERTISEMENT</div>
@@ -193,47 +119,20 @@ body.theme-fire .card{background:#2a1009}
 <main>
   <div class="card">
     <div class="success-icon">✓</div>
-
     <h1>Your Link Is <span>Ready!</span></h1>
-
-    <p class="subtitle">
-      Congratulations! Your unlock process is complete.
-      Your original destination link will appear below.
-    </p>
-
-    <div class="completed">
-      <strong>✓ Unlock Steps Completed</strong>
-      <p>Your destination link is ready to access.</p>
-    </div>
-
+    <p class="subtitle">Congratulations! Your unlock process is complete. Your original destination link will appear below.</p>
+    <div class="completed"><strong>✓ Unlock Steps Completed</strong><p>Your destination link is ready to access.</p></div>
     <div class="link-area">
       <div class="link-label">YOUR DESTINATION LINK</div>
       <div id="linkStatus">Verifying your unlock session...</div>
     </div>
-
-    <button class="btn copy-btn" id="copyBtn" disabled>
-      COPY LINK
-    </button>
-
-    <button class="btn" id="openBtn" disabled>
-      OPEN YOUR LINK ↗
-    </button>
-
-    <p class="note" id="message">
-      Your link will appear after secure server verification.
-    </p>
-
-    <!-- OPTIONAL SMARTLINK OFFER -->
-    <a class="smartlink-btn"
-       href="https://araplhn.org/4/b672eb96bd85c4bcd083d5478d0ac57a"
-       target="_blank"
-       rel="nofollow sponsored noopener">
-      VIEW SPONSORED OFFER ↗
-    </a>
+    <button class="btn copy-btn" id="copyBtn" disabled>COPY LINK</button>
+    <button class="btn" id="openBtn" disabled>OPEN YOUR LINK ↗</button>
+    <p class="note" id="message">Your link will appear after secure server verification.</p>
+    <a class="smartlink-btn" href="https://araplhn.org/4/b672eb96bd85c4bcd083d5478d0ac57a" target="_blank" rel="nofollow sponsored noopener">VIEW SPONSORED OFFER ↗</a>
   </div>
 </main>
 
-<!-- RESPONSIVE BANNER AD -->
 <div class="ad-slot">
   <div class="ad-content">
     <div class="ad-label">ADVERTISEMENT</div>
@@ -241,60 +140,83 @@ body.theme-fire .card{background:#2a1009}
   </div>
 </div>
 
-<footer>
-  © 2026 NUVIFLICK EARN · Smart Links. Better Sharing.
-</footer>
+<footer>© 2026 NUVIFLICK EARN · Smart Links. Better Sharing.</footer>
 
 <script>
 const API = "https://nuviflick-api.e28989172.workers.dev";
-
 let destinationUrl = "";
+
+const ALLOWED_THEMES = ["gold","royal-purple","rain","snow","fire","pure-black","cyber-neon"];
+const ALLOWED_EFFECTS = ["auto","none","rain","snow","fire","cyber","gold"];
+const ALLOWED_INTENSITIES = ["subtle","medium","high"];
+
+function normalizeThemeSettings(data){
+  const settings = data?.settings || data?.data?.settings || data?.data || data || {};
+  const theme = ALLOWED_THEMES.includes(settings.theme) ? settings.theme : "gold";
+  const effectSetting = ALLOWED_EFFECTS.includes(settings.theme_effect) ? settings.theme_effect : "auto";
+  const intensity = ALLOWED_INTENSITIES.includes(settings.theme_intensity) ? settings.theme_intensity : "subtle";
+  const automaticEffects = {
+    "gold":"gold","royal-purple":"gold","rain":"rain","snow":"snow",
+    "fire":"fire","pure-black":"none","cyber-neon":"cyber"
+  };
+  const effect = effectSetting === "auto" ? automaticEffects[theme] : effectSetting;
+  return {theme,effect,intensity};
+}
+
+function applyTheme(settings){
+  const body = document.body;
+  body.dataset.theme = settings.theme;
+  body.dataset.effect = settings.effect;
+  body.dataset.intensity = settings.intensity;
+
+  const intensityValues = {
+    subtle:{opacity:0.10,speed:"1.7s"},
+    medium:{opacity:0.20,speed:"1.2s"},
+    high:{opacity:0.32,speed:"0.8s"}
+  };
+  const selected = intensityValues[settings.intensity] || intensityValues.subtle;
+  body.style.setProperty("--effect-opacity", selected.opacity);
+  body.style.setProperty("--effect-speed", selected.speed);
+
+  const themeColors = {
+    gold:"#090909","royal-purple":"#10091d",rain:"#071522",
+    snow:"#edf2f8",fire:"#190906","pure-black":"#000000","cyber-neon":"#080817"
+  };
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",themeColors[settings.theme] || "#090909");
+}
 
 async function loadTheme(){
   try{
-    const response = await fetch(API + "/api/public-settings");
+    const response = await fetch(API + "/api/public-settings",{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
+    if(!response.ok) throw new Error("Theme settings unavailable");
     const data = await response.json();
-    const theme = data?.settings?.theme;
-
-    if(["gold","snow","rain","fire"].includes(theme)){
-      document.body.classList.add("theme-" + theme);
-    }
-  }catch(error){}
+    applyTheme(normalizeThemeSettings(data));
+  }catch(error){
+    applyTheme({theme:"gold",effect:"gold",intensity:"subtle"});
+  }
 }
 
 function setDestination(url){
   try{
     const parsed = new URL(url);
-
-    if(!["http:","https:"].includes(parsed.protocol)){
-      throw new Error("Invalid URL");
-    }
-
+    if(!["http:","https:"].includes(parsed.protocol)) throw new Error("Invalid URL");
     destinationUrl = parsed.href;
-
-    document.getElementById("linkStatus").textContent =
-      destinationUrl;
-
+    document.getElementById("linkStatus").textContent = destinationUrl;
     document.getElementById("copyBtn").disabled = false;
     document.getElementById("openBtn").disabled = false;
-
-    document.getElementById("message").textContent =
-      "Your original destination link is ready!";
+    document.getElementById("message").textContent = "Your original destination link is ready!";
   }catch(error){
-    document.getElementById("linkStatus").textContent =
-      "Unable to verify your destination link.";
+    document.getElementById("linkStatus").textContent = "Unable to verify your destination link.";
   }
 }
 
 document.getElementById("copyBtn").addEventListener("click",async()=>{
   if(!destinationUrl)return;
-
   try{
     await navigator.clipboard.writeText(destinationUrl);
     document.getElementById("copyBtn").textContent = "✓ COPIED!";
   }catch(error){
-    document.getElementById("message").textContent =
-      "Copy unavailable. Please try opening your link.";
+    document.getElementById("message").textContent = "Copy unavailable. Please try opening your link.";
   }
 });
 
@@ -307,44 +229,19 @@ document.getElementById("openBtn").addEventListener("click",()=>{
 (function loadResponsiveBanner(){
   const container = document.getElementById("bannerAd");
   const mobile = window.matchMedia("(max-width: 480px)").matches;
-
   const ad = mobile
-    ? {
-        key:"a186aa3faae73c82a6d4c6ee16f0ce31",
-        width:320,
-        height:50,
-        src:"https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31"
-      }
-    : {
-        key:"89527907344a0c3bbfb2d5a79b5bb5f2",
-        width:300,
-        height:250,
-        src:"https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"
-      };
-
-  window.atOptions = {
-    key:ad.key,
-    format:"iframe",
-    height:ad.height,
-    width:ad.width,
-    params:{}
-  };
-
+    ? {key:"a186aa3faae73c82a6d4c6ee16f0ce31",width:320,height:50,src:"https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31"}
+    : {key:"89527907344a0c3bbfb2d5a79b5bb5f2",width:300,height:250,src:"https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"};
+  window.atOptions = {key:ad.key,format:"iframe",height:ad.height,width:ad.width,params:{}};
   const script = document.createElement("script");
-  script.src = ad.src;
-  script.dataset.cfasync = "false";
-  script.async = false;
-
-  container.style.minHeight = ad.height + "px";
-  container.appendChild(script);
+  script.src = ad.src;script.dataset.cfasync = "false";script.async = false;
+  container.style.minHeight = ad.height + "px";container.appendChild(script);
 })();
 
 /* Native Banner */
 (function loadNativeBanner(){
   const script = document.createElement("script");
-  script.async = true;
-  script.fetchPriority = "high";
-  script.dataset.cfasync = "false";
+  script.async = true;script.fetchPriority = "high";script.dataset.cfasync = "false";
   script.src = "https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99";
   document.body.appendChild(script);
 })();
@@ -352,34 +249,27 @@ document.getElementById("openBtn").addEventListener("click",()=>{
 /* Adsterra SocialBar */
 (function loadSocialBar(){
   const script = document.createElement("script");
-  script.dataset.cfasync = "false";
-  script.src = "https://bauval.org/14/12d2a2506072449ee581e9632b35a153";
+  script.dataset.cfasync = "false";script.src = "https://bauval.org/14/12d2a2506072449ee581e9632b35a153";
   document.body.appendChild(script);
 })();
 
 /* Adsterra Popunder */
 (function loadPopunder(){
   const script = document.createElement("script");
-  script.dataset.cfasync = "false";
-  script.src = "https://abscloud.org/1/8cf42ae14de5089bf4dea5deb2211f12";
+  script.dataset.cfasync = "false";script.src = "https://abscloud.org/1/8cf42ae14de5089bf4dea5deb2211f12";
   document.body.appendChild(script);
 })();
 
 loadTheme();
 
 /* Load server-verified destination from Step 3 */
-const verifiedDestination =
-  sessionStorage.getItem("nuviflick_verified_destination");
-
-if (verifiedDestination) {
+const verifiedDestination = sessionStorage.getItem("nuviflick_verified_destination");
+if(verifiedDestination){
   sessionStorage.removeItem("nuviflick_verified_destination");
   setDestination(verifiedDestination);
-} else {
-  document.getElementById("linkStatus").textContent =
-    "Verified destination link not found.";
-
-  document.getElementById("message").textContent =
-    "Please open your original short link and complete the unlock steps again.";
+}else{
+  document.getElementById("linkStatus").textContent = "Verified destination link not found.";
+  document.getElementById("message").textContent = "Please open your original short link and complete the unlock steps again.";
 }
 </script>
 </body>
