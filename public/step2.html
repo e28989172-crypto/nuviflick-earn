@@ -585,6 +585,7 @@ function getApiError(data){
 }
 
 function updateTimer(){
+  timer.classList.remove("is-loading");
   timer.textContent=remaining;
 
   const completed=TOTAL>0
