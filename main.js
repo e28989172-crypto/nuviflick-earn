@@ -73,7 +73,7 @@ const DEFAULTS = {
   payment_methods: ["UPI", "PayPal", "Google Play Code"],
   login_reward_enabled: false,
   login_reward_amount: 0,
-  unlock_step_seconds: 3,
+  unlock_step_seconds: 12,
   ad_reward_enabled: false,
 };
 
