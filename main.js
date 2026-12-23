@@ -1605,7 +1605,7 @@ const csrf = randomHex(24);
 const adminRoleInfo = await getAdminRole(db, user.email, env);
 
 const dashboardUrl = adminRoleInfo
-  ? `${u.origin}/admin`
+  ? "https://nuviflick-earn.e28989172.workers.dev/admin.html"
   : `${(env.APP_URL || u.origin).replace(/\/$/, "")}/dashboard.html`;
 
 const h = new Headers({ Location: dashboardUrl });
