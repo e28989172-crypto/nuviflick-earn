@@ -3808,6 +3808,28 @@ if (status === "rejected") {
   }
 
   validated[k] = v;
+} else if (k === "theme_effect") {
+  const allowedEffects = [
+    "auto", "none", "rain", "snow", "fire", "cyber", "gold"
+  ];
+
+  if (typeof v !== "string" || !allowedEffects.includes(v)) {
+    return fail("INVALID_SETTING", "Invalid theme effect.");
+  }
+
+  validated[k] = v;
+
+} else if (k === "theme_intensity") {
+  const allowedIntensities = [
+    "subtle", "medium", "high"
+  ];
+
+  if (typeof v !== "string" || !allowedIntensities.includes(v)) {
+    return fail("INVALID_SETTING", "Invalid theme intensity.");
+  }
+
+  validated[k] = v;
+
 } else if (booleanSet.has(k)) {
         if (booleanSet.has(k)) {
           if (typeof v !== "boolean") return fail("INVALID_SETTING", `${k} must be true or false.`);
