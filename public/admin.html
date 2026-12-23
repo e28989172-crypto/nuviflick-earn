@@ -1628,51 +1628,54 @@ async function loadUsers(){
     <td><span class="status ${stCls}">${escapeHtml(u.status || 'active')}</span></td>
     <td>${escapeHtml(fmtTime(u.created_at))}</td>
     <td><div class="action-group">
-     <button class="action" data-user-act="profile" data-uid="${escapeHtml(u.id)}">Profile</button>
-     <button class="action" data-user-act="${u.status==='banned'?'unban':'ban'}" data-uid="${escapeHtml(u.id)}">${u.status==='banned'?'Unban':'Ban'}</button>
-     <button class="action" data-user-act="${u.status==='suspended'?'unsuspend':'suspend'}" data-uid="${escapeHtml(u.id)}">${u.status==='suspended'?'Unsuspend':'Suspend'}</button>
-     <button class="action danger" data-user-act="delete" data-uid="${escapeHtml(u.id)}">Soft Delete</button>
-    </div></td>
+ <button
+  class="action"
+  data-user-act="${u.status === 'active' ? 'ban' : 'unban'}"
+  data-uid="${escapeHtml(u.id)}">
+  ${u.status === 'active' ? 'Disable User' : 'Activate User'}
+ </button>
+</div></td>
    </tr>`;
   }).join('');
   body.querySelectorAll('[data-user-act]').forEach(btn => btn.addEventListener('click', () => handleUserAction(btn.dataset.uid, btn.dataset.userAct)));
  }catch(err){ body.innerHTML = `<tr><td colspan="7" class="empty">Unable to load users: ${escapeHtml(err.message)}</td></tr>`; }
 }
-async function handleUserAction(uid, act){
- if(act === 'profile'){
-  try{
-   const data = await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}`);
-   const u = data.user || data;
-   openModal({
-    title:`User Profile: ${u.name || uid}`,
-    html:`<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px">
-     <div class="theme-status-card"><span class="label">Email</span><strong style="font-size:12px">${escapeHtml(u.email||'—')}</strong></div>
-     <div class="theme-status-card"><span class="label">Coins / Status</span><strong style="font-size:12px">${fmtNum(u.coins)} · ${escapeHtml(u.status||'active')}</strong></div>
-    </div>
-    <p class="stat-note" style="margin-bottom:8px">Full payload (ledger, referrals, missions, ads, links, withdrawals, logins):</p>
-    <pre style="white-space:pre-wrap;font-size:11px;background:var(--input-bg);padding:12px;border-radius:9px;border:1px solid var(--border);max-height:320px;overflow:auto">${escapeHtml(JSON.stringify(data, null, 2))}</pre>`
-   });
-  }catch(err){ showToast(`Profile fetch failed: ${err.message}`, 'err'); }
-  return;
+async function handleUserAction(uid, act) {
+ const isBan = act === 'ban';
+
+ const confirmed = await confirmDialog(
+  isBan ? 'Disable User' : 'Activate User',
+  isBan
+   ? `Are you sure you want to disable user ${uid}?`
+   : `Are you sure you want to activate user ${uid}?`,
+  isBan ? 'Disable' : 'Activate',
+  isBan
+ );
+
+ if (!confirmed) return;
+
+ try {
+  const endpoint = isBan ? 'ban' : 'unban';
+
+  const result = await apiFetch(
+   `/api/admin/users/${encodeURIComponent(uid)}/${endpoint}`,
+   {
+    method: 'POST',
+    body: {}
+   }
+  );
+
+  showToast(
+   `User ${uid} status updated successfully.`,
+   'ok'
+  );
+
+  await loadUsers();
+
+ } catch (err) {
+  showToast(`Action failed: ${err.message}`, 'err');
  }
- let reason = '';
- if(act === 'ban' || act === 'suspend' || act === 'delete'){
-  reason = await promptReasonDialog(`Confirm ${act.toUpperCase()}`, `Apply "${act}" to user ${uid}?`, 'Reason (Required)');
-  if(reason === null) return;
- }else{
-  const ok = await confirmDialog(`Confirm ${act.toUpperCase()}`, `Apply "${act}" to user ${uid}?`, act.toUpperCase(), false);
-  if(!ok) return;
- }
- try{
-  if(act === 'delete') await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}`, {method:'DELETE', body:{reason, soft_delete:true}});
-  else await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/status`, {method:'POST', body:{action:act, reason}});
-  showToast(`User ${uid} updated (${act}).`, 'ok'); loadUsers();
- }catch(err){ showToast(`Action failed: ${err.message}`, 'err'); }
 }
-document.getElementById('userSearchBtn').addEventListener('click', () => { state.usersPage=1; loadUsers(); });
-document.getElementById('reloadUsersBtn').addEventListener('click', loadUsers);
-document.getElementById('usersPrevBtn').addEventListener('click', () => { if(state.usersPage>1){ state.usersPage--; loadUsers(); }});
-document.getElementById('usersNextBtn').addEventListener('click', () => { state.usersPage++; loadUsers(); });
 
 // === 3. WALLET ===
 document.getElementById('submitCoinAdjustBtn').addEventListener('click', async () => {
