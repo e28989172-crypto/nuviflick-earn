@@ -3770,6 +3770,8 @@ if (status === "rejected") {
         "maximum_withdrawal",
         "login_reward_amount",
         "unlock_step_seconds",
+        "unlock_step_2_seconds",
+"unlock_step_3_seconds",
       ]);
       const booleanSet = new Set(["login_reward_enabled", "ad_reward_enabled", "spin_wheel_enabled", "referral_enabled"]);
       const validated = {};
