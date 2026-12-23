@@ -1607,39 +1607,86 @@ async function loadOverview(){
 }
  
 // === 2. USERS ===
-async function loadUsers(){
+async function loadUsers() {
  const body = document.getElementById('usersTableBody');
+ const prevBtn = document.getElementById('usersPrevBtn');
+ const nextBtn = document.getElementById('usersNextBtn');
+
  body.innerHTML = '<tr><td colspan="7" class="loading-row"><span class="spinner"></span>Loading users...</td></tr>';
- const q = encodeURIComponent(document.getElementById('userSearchInput').value.trim());
- const st = encodeURIComponent(document.getElementById('userStatusFilter').value);
- try{
-  const data = await apiFetch(`/api/admin/users?q=${q}&status=${st}&page=${state.usersPage}`);
-  const rows = data.users || data.items || [];
-  document.getElementById('usersCountNote').textContent = `${fmtNum(data.total ?? rows.length)} users`;
-  document.getElementById('usersPageInfo').textContent = `Page ${state.usersPage}`;
-  if(!rows.length){ body.innerHTML = '<tr><td colspan="7" class="empty">No users match your filter.</td></tr>'; return; }
+
+ const q = encodeURIComponent(
+  document.getElementById('userSearchInput').value.trim()
+ );
+ const st = encodeURIComponent(
+  document.getElementById('userStatusFilter').value
+ );
+
+ try {
+  const data = await apiFetch(
+   `/api/admin/users?q=${q}&status=${st}&page=${state.usersPage}`
+  );
+
+  const rows = data.users || [];
+  const total = Number(data.total || 0);
+  const totalPages = Math.max(1, Number(data.totalPages || 1));
+
+  document.getElementById('usersCountNote').textContent =
+   `${fmtNum(total)} users`;
+
+  document.getElementById('usersPageInfo').textContent =
+   `Page ${state.usersPage} of ${totalPages}`;
+
+  prevBtn.disabled = state.usersPage <= 1;
+  nextBtn.disabled = state.usersPage >= totalPages;
+
+  if (!rows.length) {
+   body.innerHTML =
+    '<tr><td colspan="7" class="empty">No users match your filter.</td></tr>';
+   return;
+  }
+
   body.innerHTML = rows.map(u => {
-   const stCls = (u.status==='banned'||u.status==='suspended'||u.status==='deleted') ? 'blocked' : 'approved';
+   const disabled = u.status === 'disabled';
+
    return `<tr>
-    <td><strong>${escapeHtml(u.name || '—')}</strong><br><small style="color:var(--muted)">${escapeHtml(u.id)}</small></td>
+    <td>
+     <strong>${escapeHtml(u.name || '—')}</strong><br>
+     <small style="color:var(--muted)">${escapeHtml(u.id)}</small>
+    </td>
     <td>${escapeHtml(u.email || '—')}</td>
     <td>${fmtNum(u.coins)}</td>
     <td>${fmtNum(u.referrals)}</td>
-    <td><span class="status ${stCls}">${escapeHtml(u.status || 'active')}</span></td>
+    <td>
+     <span class="status ${disabled ? 'blocked' : 'approved'}">
+      ${escapeHtml(u.status || 'active')}
+     </span>
+    </td>
     <td>${escapeHtml(fmtTime(u.created_at))}</td>
-    <td><div class="action-group">
- <button
-  class="action"
-  data-user-act="${u.status === 'active' ? 'ban' : 'unban'}"
-  data-uid="${escapeHtml(u.id)}">
-  ${u.status === 'active' ? 'Disable User' : 'Activate User'}
- </button>
-</div></td>
+    <td>
+     <div class="action-group">
+      <button
+       class="action"
+       data-user-act="${disabled ? 'unban' : 'ban'}"
+       data-uid="${escapeHtml(u.id)}">
+       ${disabled ? 'Activate User' : 'Disable User'}
+      </button>
+     </div>
+    </td>
    </tr>`;
   }).join('');
-  body.querySelectorAll('[data-user-act]').forEach(btn => btn.addEventListener('click', () => handleUserAction(btn.dataset.uid, btn.dataset.userAct)));
- }catch(err){ body.innerHTML = `<tr><td colspan="7" class="empty">Unable to load users: ${escapeHtml(err.message)}</td></tr>`; }
+
+  body.querySelectorAll('[data-user-act]').forEach(btn => {
+   btn.addEventListener('click', () => {
+    handleUserAction(btn.dataset.uid, btn.dataset.userAct);
+   });
+  });
+
+ } catch (err) {
+  body.innerHTML =
+   `<tr><td colspan="7" class="empty">Unable to load users: ${escapeHtml(err.message)}</td></tr>`;
+ }
 }
+
 async function handleUserAction(uid, act) {
  const isBan = act === 'ban';
 
@@ -1657,7 +1704,7 @@ async function handleUserAction(uid, act) {
  try {
   const endpoint = isBan ? 'ban' : 'unban';
 
-  const result = await apiFetch(
+  await apiFetch(
    `/api/admin/users/${encodeURIComponent(uid)}/${endpoint}`,
    {
     method: 'POST',
