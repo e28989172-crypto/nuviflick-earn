@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +19,7 @@
   --border:rgba(217,173,69,.25);
   --glow:rgba(217,173,69,.15);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
@@ -27,7 +29,9 @@ body{
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
+  transition:.4s;
 }
+
 body:before{
   content:"";
   position:fixed;
@@ -36,20 +40,71 @@ body:before{
   z-index:-1;
   background:radial-gradient(circle at 50% 25%,var(--glow),transparent 48%);
 }
-body.theme-snow{
-  --bg:#071321;--panel:#102338;--panel2:#1a354e;
-  --gold:#9edfff;--gold2:#e1f7ff;
-  --border:rgba(158,223,255,.25);--glow:rgba(100,190,255,.16);
+
+/* ROYAL PURPLE */
+body.theme-purple{
+  --bg:#090611;
+  --panel:#171126;
+  --panel2:#251a3b;
+  --gold:#bd83ff;
+  --gold2:#edcfff;
+  --border:rgba(189,131,255,.28);
+  --glow:rgba(160,90,255,.18);
 }
+
+/* RAIN */
 body.theme-rain{
-  --bg:#071014;--panel:#101d23;--panel2:#1a3039;
-  --gold:#54c8d9;--gold2:#b0f3ff;
-  --border:rgba(84,200,217,.25);--glow:rgba(30,170,200,.16);
+  --bg:#071014;
+  --panel:#101d23;
+  --panel2:#1a3039;
+  --gold:#54c8d9;
+  --gold2:#b0f3ff;
+  --border:rgba(84,200,217,.25);
+  --glow:rgba(30,170,200,.16);
 }
+
+/* SNOW */
+body.theme-snow{
+  --bg:#071321;
+  --panel:#102338;
+  --panel2:#1a354e;
+  --gold:#9edfff;
+  --gold2:#e1f7ff;
+  --border:rgba(158,223,255,.25);
+  --glow:rgba(100,190,255,.16);
+}
+
+/* FIRE */
 body.theme-fire{
-  --bg:#130805;--panel:#21110d;--panel2:#361b13;
-  --gold:#ff8a35;--gold2:#ffd08c;
-  --border:rgba(255,138,53,.25);--glow:rgba(255,80,20,.17);
+  --bg:#130805;
+  --panel:#21110d;
+  --panel2:#361b13;
+  --gold:#ff8a35;
+  --gold2:#ffd08c;
+  --border:rgba(255,138,53,.25);
+  --glow:rgba(255,80,20,.17);
+}
+
+/* PURE BLACK */
+body.theme-black{
+  --bg:#000;
+  --panel:#080808;
+  --panel2:#151515;
+  --gold:#fff;
+  --gold2:#cfcfcf;
+  --border:rgba(255,255,255,.18);
+  --glow:rgba(255,255,255,.08);
+}
+
+/* CYBER NEON */
+body.theme-cyber{
+  --bg:#030611;
+  --panel:#0a1021;
+  --panel2:#121d36;
+  --gold:#00f5ff;
+  --gold2:#d400ff;
+  --border:rgba(0,245,255,.30);
+  --glow:rgba(0,245,255,.16);
 }
 
 header{
@@ -61,8 +116,10 @@ header{
   background:rgba(0,0,0,.2);
   backdrop-filter:blur(12px);
 }
+
 .logo{font-size:17px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--gold)}
+
 .header-step{
   font-size:11px;
   color:var(--gold);
@@ -86,12 +143,14 @@ header{
   border-radius:12px;
   background:var(--panel);
 }
+
 .ad-label{
   color:var(--muted);
   font-size:9px;
   letter-spacing:1px;
   margin-bottom:7px;
 }
+
 .ad-banner-small{min-height:80px}
 .ad-native{min-height:120px}
 .ad-banner-large{min-height:285px}
@@ -103,6 +162,7 @@ main{
   padding:42px 0;
   text-align:center;
 }
+
 .top-label{
   color:var(--gold);
   font-size:11px;
@@ -110,8 +170,10 @@ main{
   font-weight:bold;
   margin-bottom:16px;
 }
+
 h1{font-size:clamp(29px,6vw,43px);margin-bottom:12px}
 h1 span{color:var(--gold)}
+
 .subtitle{
   color:var(--muted);
   font-size:14px;
@@ -128,19 +190,23 @@ h1 span{color:var(--gold)}
   padding:16px;
   text-align:left;
 }
+
 .progress-title{
   display:flex;
   justify-content:space-between;
   font-size:12px;
   margin-bottom:12px;
 }
+
 .progress-title span{color:var(--gold)}
+
 .progress-track{
   height:6px;
   background:var(--panel2);
   border-radius:20px;
   overflow:hidden;
 }
+
 .progress-fill{
   width:66%;
   height:100%;
@@ -156,6 +222,7 @@ h1 span{color:var(--gold)}
   padding:30px 20px;
   box-shadow:0 20px 55px rgba(0,0,0,.28);
 }
+
 .step-label{
   color:var(--gold);
   font-size:12px;
@@ -163,6 +230,7 @@ h1 span{color:var(--gold)}
   letter-spacing:2px;
   margin-bottom:24px;
 }
+
 .ring{
   width:190px;
   height:190px;
@@ -171,14 +239,17 @@ h1 span{color:var(--gold)}
   place-items:center;
   margin:0 auto 23px;
 }
+
 .ring svg{
   width:190px;
   height:190px;
   position:absolute;
   transform:rotate(-90deg);
 }
+
 .ring circle{fill:none;stroke-width:8}
 .track{stroke:var(--panel2)}
+
 .progress{
   stroke:var(--gold);
   stroke-linecap:round;
@@ -187,7 +258,9 @@ h1 span{color:var(--gold)}
   transition:stroke-dashoffset .9s linear;
   filter:drop-shadow(0 0 7px var(--gold));
 }
+
 .timer-content{position:relative;z-index:1}
+
 .timer-number{
   font-size:67px;
   font-weight:900;
@@ -196,18 +269,21 @@ h1 span{color:var(--gold)}
   font-variant-numeric:tabular-nums;
   text-shadow:0 0 22px var(--glow);
 }
+
 .timer-caption{
   margin-top:9px;
   font-size:10px;
   color:var(--muted);
   letter-spacing:2px;
 }
+
 .status{
   color:var(--muted);
   font-size:13px;
   margin-bottom:24px;
   min-height:20px;
 }
+
 .continue-btn{
   width:100%;
   max-width:350px;
@@ -226,12 +302,15 @@ h1 span{color:var(--gold)}
   cursor:pointer;
   transition:.25s;
 }
+
 .continue-btn:hover{transform:translateY(-3px)}
+
 .continue-btn:disabled{
   opacity:.35;
   cursor:not-allowed;
   transform:none;
 }
+
 .next-info{
   margin-top:22px;
   padding:17px;
@@ -240,9 +319,21 @@ h1 span{color:var(--gold)}
   border-radius:14px;
   animation:appear .5s ease;
 }
-.next-info h3{color:var(--gold);font-size:14px;margin-bottom:7px}
-.next-info p{color:var(--muted);font-size:12px;line-height:1.6}
+
+.next-info h3{
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.next-info p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
 .hidden{display:none!important}
+
 footer{
   text-align:center;
   padding:22px 10px;
@@ -250,10 +341,12 @@ footer{
   color:var(--muted);
   font-size:11px;
 }
+
 @keyframes appear{
   from{opacity:0;transform:translateY(12px)}
   to{opacity:1;transform:translateY(0)}
 }
+
 @media(max-width:480px){
   header{padding:15px 4%}
   .logo{font-size:14px}
@@ -329,7 +422,7 @@ footer{
       </svg>
 
       <div class="timer-content">
-        <div class="timer-number" id="timer">6</div>
+        <div class="timer-number" id="timer">--</div>
         <div class="timer-caption" id="caption">SECONDS LEFT</div>
       </div>
     </div>
@@ -392,198 +485,256 @@ footer{
 <script>
 const API="https://nuviflick-api.e28989172.workers.dev";
 
+/* Load Admin Panel Theme */
 async function loadAdminTheme(){
   try{
     const response=await fetch(API+"/api/public-settings");
     if(!response.ok)return;
 
     const data=await response.json();
-    const theme=data?.settings?.theme;
+    let theme=data?.settings?.theme;
+
+    if(theme && typeof theme==="object"){
+      theme=theme.value || theme.name || theme.theme;
+    }
+
+    theme=String(theme || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[\s-]+/g,"_");
+
+    const themeMap={
+      royal_purple:"purple",
+      royalpurple:"purple",
+      purple:"purple",
+      rain:"rain",
+      snow:"snow",
+      fire:"fire",
+      pure_black:"black",
+      pureblack:"black",
+      black:"black",
+      cyber_neon:"cyber",
+      cyberneon:"cyber",
+      cyber:"cyber"
+    };
 
     document.body.classList.remove(
-      "theme-snow","theme-rain","theme-fire"
+      "theme-purple",
+      "theme-rain",
+      "theme-snow",
+      "theme-fire",
+      "theme-black",
+      "theme-cyber"
     );
 
-    if(["snow","rain","fire"].includes(theme)){
-      document.body.classList.add("theme-"+theme);
+    const selectedTheme=themeMap[theme];
+
+    if(selectedTheme){
+      document.body.classList.add("theme-"+selectedTheme);
     }
+
   }catch(error){
     console.log("Default theme active.");
   }
 }
+
 loadAdminTheme();
 
+/* Unlock Step 2 */
+const token=new URLSearchParams(
+  window.location.search
+).get("token");
 
-/* Server-verified Step 2 countdown */
-const token = new URLSearchParams(window.location.search).get("token");
+let TOTAL=0;
+let remaining=0;
+let finished=false;
+let submitting=false;
+let countdown=null;
 
-let TOTAL = 6;
-let remaining = TOTAL;
-let finished = false;
-let submitting = false;
-let countdown = null;
+const timer=document.getElementById("timer");
+const status=document.getElementById("status");
+const button=document.getElementById("continueBtn");
+const progress=document.getElementById("ringProgress");
+const nextInfo=document.getElementById("nextInfo");
+const caption=document.getElementById("caption");
 
-const timer = document.getElementById("timer");
-const status = document.getElementById("status");
-const button = document.getElementById("continueBtn");
-const progress = document.getElementById("ringProgress");
-const nextInfo = document.getElementById("nextInfo");
-const caption = document.getElementById("caption");
+const circumference=2*Math.PI*82;
 
-const circumference = 2 * Math.PI * 82;
-progress.style.strokeDasharray = circumference;
-progress.style.strokeDashoffset = circumference;
+progress.style.strokeDasharray=circumference;
+progress.style.strokeDashoffset=circumference;
 
-function updateTimer() {
-  timer.textContent = remaining;
-
-  const completed = TOTAL > 0 ? (TOTAL - remaining) / TOTAL : 1;
-  progress.style.strokeDashoffset =
-    circumference - (completed * circumference);
+/* Read API error safely */
+function getApiError(data){
+  return (
+    data?.error?.message ||
+    data?.message ||
+    data?.error?.code ||
+    "Request failed. Please try again."
+  );
 }
 
-function finishStep() {
-  finished = true;
-  timer.textContent = "✓";
-  caption.textContent = "COMPLETED";
-  progress.style.strokeDashoffset = 0;
+function updateTimer(){
+  timer.textContent=remaining;
 
-  status.textContent = "Timer completed. Verify your step to continue.";
-  button.disabled = false;
-  button.textContent = "CONTINUE TO STEP 3 ➜";
+  const completed=TOTAL>0
+    ? (TOTAL-remaining)/TOTAL
+    : 1;
+
+  progress.style.strokeDashoffset=
+    circumference-(completed*circumference);
+}
+
+function finishStep(){
+  finished=true;
+  remaining=0;
+
+  timer.textContent="✓";
+  caption.textContent="COMPLETED";
+  progress.style.strokeDashoffset=0;
+
+  status.textContent="Timer completed. Verify your step to continue.";
+
+  button.disabled=false;
+  button.textContent="CONTINUE TO STEP 3 ➜";
+
   nextInfo.classList.remove("hidden");
 }
 
+/* Start server-controlled countdown */
+async function startStep2(){
 
-async function startStep2() {
-  if (!token) {
-    status.textContent = "Unlock session missing. Open your short link again.";
-    button.disabled = true;
+  if(!token){
+    status.textContent="Unlock session missing. Open your short link again.";
+    button.disabled=true;
     return;
   }
 
-  try {
-    button.disabled = true;
-    button.textContent = "PLEASE WAIT...";
+  try{
+    button.disabled=true;
+    button.textContent="PLEASE WAIT...";
+    status.textContent="Verifying your unlock session...";
 
-    const response = await fetch(API + "/api/unlock/start", {
-      method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: token })
+    const response=await fetch(API+"/api/unlock/start",{
+      method:"POST",
+      credentials:"include",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({token:token})
     });
 
-    const data = await response.json();
+    const data=await response.json().catch(()=>null);
 
-    if (!response.ok || data.step !== 2) {
-      throw new Error(data.message || data.error || "Unable to start Step 2.");
+    if(!data){
+      throw new Error("Invalid server response.");
     }
 
-    TOTAL = Number(data.requiredSeconds);
-
-    if (!Number.isFinite(TOTAL) || TOTAL < 1) {
-      throw new Error("Invalid timer duration.");
+    if(!response.ok || Number(data.step)!==2){
+      throw new Error(getApiError(data));
     }
 
-    // Start countdown when Step 2 opens
-    const startTime = Date.now();
-    const endTime = startTime + (TOTAL * 1000);
+    TOTAL=Number(data.requiredSeconds);
 
-    function tick() {
-      const now = Date.now();
+    if(!Number.isSafeInteger(TOTAL) || TOTAL<1){
+      throw new Error("Invalid timer duration received from server.");
+    }
 
-      remaining = Math.max(
+    const startedAt=Number(data.startedAt);
+
+    if(!Number.isFinite(startedAt) || startedAt<=0){
+      throw new Error("Invalid timer start time received from server.");
+    }
+
+    /*
+      Worker now() returns Unix seconds.
+      Use server start time so refreshing the page
+      does not restart the full countdown.
+    */
+    const endTime=(startedAt+TOTAL)*1000;
+
+    status.textContent="Please wait while your next step is preparing.";
+
+    function tick(){
+      const now=Date.now();
+
+      remaining=Math.max(
         0,
-        Math.ceil((endTime - now) / 1000)
+        Math.ceil((endTime-now)/1000)
       );
 
       updateTimer();
 
-      if (remaining <= 0) {
+      if(remaining<=0){
         clearInterval(countdown);
+        countdown=null;
         finishStep();
       }
     }
 
     tick();
 
-    if (!finished) {
-      countdown = setInterval(tick, 250);
+    if(!finished){
+      countdown=setInterval(tick,250);
     }
 
-  } catch (error) {
-    status.textContent = error.message;
-    button.disabled = true;
-    button.textContent = "PLEASE WAIT...";
+  }catch(error){
+    status.textContent=error.message || "Unable to start Step 2.";
+    button.disabled=true;
+    button.textContent="PLEASE WAIT...";
   }
 }
 
-button.addEventListener("click", async () => {
-  if (!finished || submitting) return;
+/* Verify Step 2 and open Step 3 */
+button.addEventListener("click",async()=>{
 
-  submitting = true;
-  button.disabled = true;
-  button.textContent = "VERIFYING...";
+  if(!finished || submitting)return;
 
-  try {
-    const response = await fetch(API + "/api/unlock/complete", {
-      method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: token })
+  if(!token){
+    status.textContent="Unlock session missing. Open your short link again.";
+    return;
+  }
+
+  submitting=true;
+  button.disabled=true;
+  button.textContent="VERIFYING...";
+
+  try{
+    const response=await fetch(API+"/api/unlock/complete",{
+      method:"POST",
+      credentials:"include",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({token:token})
     });
 
-    const data = await response.json();
+    const data=await response.json().catch(()=>null);
 
-    if (!response.ok || data.nextStep !== 3) {
-      throw new Error(
-        data.message || data.error || "Step 2 verification failed."
-      );
+    if(!data){
+      throw new Error("Invalid server response.");
     }
 
-    window.location.href =
-      "step3.html?token=" + encodeURIComponent(token);
+    if(!response.ok || Number(data.nextStep)!==3){
+      throw new Error(getApiError(data));
+    }
 
-  } catch (error) {
-    submitting = false;
-    button.disabled = false;
-    button.textContent = "TRY AGAIN";
-    status.textContent = error.message;
+    status.textContent="Step 2 verified successfully!";
+    button.textContent="OPENING STEP 3...";
+
+    window.location.href=
+      "step3.html?token="+encodeURIComponent(token);
+
+  }catch(error){
+    submitting=false;
+    button.disabled=false;
+    button.textContent="TRY AGAIN";
+
+    status.textContent=error.message ||
+      "Step 2 verification failed.";
   }
 });
 
-button.addEventListener("click", async () => {
-  if (!finished || submitting) return;
-
-  submitting = true;
-  button.disabled = true;
-  button.textContent = "VERIFYING...";
-
-  try {
-    const response = await fetch(API + "/api/unlock/complete", {
-      method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: token })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || data.nextStep !== 3) {
-      throw new Error(data.message || data.error || "Step 2 verification failed.");
-    }
-
-    window.location.href =
-      "step3.html?token=" + encodeURIComponent(token);
-
-  } catch (error) {
-    submitting = false;
-    button.disabled = false;
-    button.textContent = "TRY AGAIN";
-    status.textContent = error.message;
-  }
-});
-
+/* Initialize page */
 startStep2();
 
 </script>
