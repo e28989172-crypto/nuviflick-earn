@@ -1365,18 +1365,41 @@ if (p === "/dashboard.html" && m === "GET") {
     });
   }
   if (!db) return fail("D1_NOT_BOUND", "Bind the existing D1 database as DB.", 503);
-  // Public Settings — only published theme is exposed
+  // Public Settings — published theme, effect and intensity
 if (p === "/api/public-settings" && m === "GET") {
   const savedTheme = await readSetting(db, "theme");
+  const savedEffect = await readSetting(db, "theme_effect");
+  const savedIntensity = await readSetting(db, "theme_intensity");
 
   const theme = THEME_VALUES.includes(savedTheme)
     ? savedTheme
     : "gold";
 
+  const effectValues = [
+    "auto", "none", "rain", "snow", "fire", "cyber", "gold"
+  ];
+
+  const intensityValues = [
+    "subtle", "medium", "high"
+  ];
+
+  const effect = effectValues.includes(savedEffect)
+    ? savedEffect
+    : "auto";
+
+  const intensity = intensityValues.includes(savedIntensity)
+    ? savedIntensity
+    : "subtle";
+
   return ok({
     success: true,
+    theme,
+    effect,
+    intensity,
     settings: {
-      theme
+      theme,
+      theme_effect: effect,
+      theme_intensity: intensity
     }
   });
 }
