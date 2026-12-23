@@ -379,7 +379,11 @@ tbody tr:hover{background:rgba(255,255,255,.02)}
   <div class="card">
    <div class="form-grid-3">
     <div class="field"><label>Search User</label><input id="userSearchInput" placeholder="Name, email or user ID"></div>
-    <div class="field"><label>Account Status</label><select id="userStatusFilter"><option value="">All Users</option><option value="active">Active</option><option value="banned">Banned</option><option value="suspended">Suspended</option><option value="deleted">Soft-Deleted</option></select></div>
+    <div class="field"><label>Account Status</label><select id="userStatusFilter">
+  <option value="">All Users</option>
+  <option value="active">Active</option>
+  <option value="disabled">Disabled</option>
+    </select></div>
     <div class="field" style="justify-content:flex-end"><label>&nbsp;</label><button class="primary" type="button" id="userSearchBtn">Search Users</button></div>
    </div>
   </div>
