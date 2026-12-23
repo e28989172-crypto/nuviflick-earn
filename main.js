@@ -57,6 +57,8 @@ function telegramLinkCodeTtl(env) {
 
 const DEFAULTS = {
   theme: "gold",
+  theme_effect: "auto",
+theme_intensity: "subtle",
   signup_bonus: 100,
   referral_enabled: true,
   referral_reward: 20,
