@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,23 +41,70 @@ body:before{
   background:radial-gradient(circle at 50% 25%,var(--glow),transparent 48%);
 }
 
-body.theme-snow{
-  --bg:#071321;--panel:#102338;--panel2:#1a354e;
-  --gold:#9edfff;--gold2:#e1f7ff;
-  --border:rgba(158,223,255,.25);
-  --glow:rgba(100,190,255,.16);
+/* ROYAL PURPLE */
+body.theme-purple{
+  --bg:#090611;
+  --panel:#171126;
+  --panel2:#251a3b;
+  --gold:#bd83ff;
+  --gold2:#edcfff;
+  --border:rgba(189,131,255,.28);
+  --glow:rgba(160,90,255,.18);
 }
+
+/* RAIN */
 body.theme-rain{
-  --bg:#071014;--panel:#101d23;--panel2:#1a3039;
-  --gold:#54c8d9;--gold2:#b0f3ff;
+  --bg:#071014;
+  --panel:#101d23;
+  --panel2:#1a3039;
+  --gold:#54c8d9;
+  --gold2:#b0f3ff;
   --border:rgba(84,200,217,.25);
   --glow:rgba(30,170,200,.16);
 }
+
+/* SNOW */
+body.theme-snow{
+  --bg:#071321;
+  --panel:#102338;
+  --panel2:#1a354e;
+  --gold:#9edfff;
+  --gold2:#e1f7ff;
+  --border:rgba(158,223,255,.25);
+  --glow:rgba(100,190,255,.16);
+}
+
+/* FIRE */
 body.theme-fire{
-  --bg:#130805;--panel:#21110d;--panel2:#361b13;
-  --gold:#ff8a35;--gold2:#ffd08c;
+  --bg:#130805;
+  --panel:#21110d;
+  --panel2:#361b13;
+  --gold:#ff8a35;
+  --gold2:#ffd08c;
   --border:rgba(255,138,53,.25);
   --glow:rgba(255,80,20,.17);
+}
+
+/* PURE BLACK */
+body.theme-black{
+  --bg:#000000;
+  --panel:#080808;
+  --panel2:#151515;
+  --gold:#ffffff;
+  --gold2:#cfcfcf;
+  --border:rgba(255,255,255,.18);
+  --glow:rgba(255,255,255,.08);
+}
+
+/* CYBER NEON */
+body.theme-cyber{
+  --bg:#030611;
+  --panel:#0a1021;
+  --panel2:#121d36;
+  --gold:#00f5ff;
+  --gold2:#d400ff;
+  --border:rgba(0,245,255,.30);
+  --glow:rgba(0,245,255,.16);
 }
 
 header{
@@ -107,21 +155,11 @@ header{
   margin-bottom:7px;
 }
 
-.ad-banner-small{
-  min-height:80px;
-}
+.ad-banner-small{min-height:80px}
+.ad-native{min-height:120px}
+.ad-banner-large{min-height:285px}
 
-.ad-native{
-  min-height:120px;
-}
-
-.ad-banner-large{
-  min-height:285px;
-}
-
-.ad-slot iframe{
-  max-width:100%;
-}
+.ad-slot iframe{max-width:100%}
 
 main{
   width:min(620px,92%);
@@ -434,25 +472,64 @@ async function loadAdminTheme(){
     if(!response.ok)return;
 
     const data=await response.json();
-    const theme=data?.settings?.theme;
+
+    let theme=data?.settings?.theme;
+
+    if(theme && typeof theme==="object"){
+      theme=theme.value || theme.name || theme.theme;
+    }
+
+    theme=String(theme || "").toLowerCase()
+      .trim()
+      .replace(/[\s-]+/g,"_");
+
+    const themeMap={
+      "royal_purple":"purple",
+      "purple":"purple",
+      "royalpurple":"purple",
+
+      "rain":"rain",
+
+      "snow":"snow",
+
+      "fire":"fire",
+
+      "pure_black":"black",
+      "black":"black",
+      "pureblack":"black",
+
+      "cyber_neon":"cyber",
+      "cyber":"cyber",
+      "cyberneon":"cyber"
+    };
 
     document.body.classList.remove(
-      "theme-snow","theme-rain","theme-fire"
+      "theme-purple",
+      "theme-rain",
+      "theme-snow",
+      "theme-fire",
+      "theme-black",
+      "theme-cyber"
     );
 
-    if(["snow","rain","fire"].includes(theme)){
-      document.body.classList.add("theme-"+theme);
+    const selectedTheme=themeMap[theme];
+
+    if(selectedTheme){
+      document.body.classList.add("theme-"+selectedTheme);
     }
+
   }catch(error){
     console.log("Default theme active.");
   }
 }
+
 loadAdminTheme();
 
-/* 3-second countdown */
+/* Existing 3-second countdown */
 const TOTAL=3;
 let remaining=TOTAL;
 let finished=false;
+let submitting=false;
 
 const timer=document.getElementById("timer");
 const status=document.getElementById("status");
@@ -461,6 +538,7 @@ const progress=document.getElementById("ringProgress");
 const nextInfo=document.getElementById("nextInfo");
 
 const circumference=2*Math.PI*82;
+
 progress.style.strokeDasharray=circumference;
 progress.style.strokeDashoffset=circumference;
 
@@ -468,6 +546,7 @@ function updateTimer(){
   timer.textContent=remaining;
 
   const completed=(TOTAL-remaining)/TOTAL;
+
   progress.style.strokeDashoffset=
     circumference-(completed*circumference);
 }
@@ -484,6 +563,7 @@ const countdown=setInterval(()=>{
 
 function finishStep(){
   finished=true;
+
   timer.textContent="✓";
   progress.style.strokeDashoffset=0;
 
@@ -497,37 +577,66 @@ function finishStep(){
   nextInfo.classList.remove("hidden");
 }
 
-button.addEventListener("click",()=>{
-  if(!finished)return;
+/* Extract readable API error message */
+function getApiError(data){
+  return (
+    data?.error?.message ||
+    data?.message ||
+    data?.error?.code ||
+    "Step verification failed. Please try again."
+  );
+}
 
-  const token = new URLSearchParams(window.location.search).get("token");
+/* Step 1 server verification */
+button.addEventListener("click",async()=>{
+  if(!finished || submitting)return;
 
-(async () => {
-  if (!token) {
+  const token=new URLSearchParams(
+    window.location.search
+  ).get("token");
+
+  if(!token){
     alert("Unlock session missing. Please open your short link again.");
     return;
   }
 
-  try {
-    const response = await fetch(API + "/api/unlock/complete", {
-      method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: token })
+  submitting=true;
+  button.disabled=true;
+  button.textContent="VERIFYING...";
+
+  try{
+    const response=await fetch(API+"/api/unlock/complete",{
+      method:"POST",
+      credentials:"include",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({token:token})
     });
 
-    const data = await response.json();
+    const data=await response.json().catch(()=>null);
 
-    if (!response.ok || data.nextStep !== 2) {
-      throw new Error(data.message || data.error || "Step 1 verification failed.");
+    if(!data){
+      throw new Error("Invalid server response. Please try again.");
     }
 
-    window.location.href = "step2.html?token=" + encodeURIComponent(token);
-  } catch (error) {
-    alert(error.message);
+    if(!response.ok || data.nextStep!==2){
+      throw new Error(getApiError(data));
+    }
+
+    status.textContent="Step 1 verified successfully!";
+    button.textContent="OPENING STEP 2...";
+
+    window.location.href=
+      "step2.html?token="+encodeURIComponent(token);
+
+  }catch(error){
+    alert(error.message || "Step 1 verification failed.");
+
+    submitting=false;
+    button.disabled=false;
+    button.textContent="CONTINUE TO STEP 2  ➜";
   }
-})();
-  
 });
 </script>
 
