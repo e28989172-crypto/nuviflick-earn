@@ -74,6 +74,8 @@ const DEFAULTS = {
   login_reward_enabled: false,
   login_reward_amount: 0,
   unlock_step_seconds: 12,
+  unlock_step_2_seconds: 6,
+unlock_step_3_seconds: 9,
   ad_reward_enabled: false,
 };
 
