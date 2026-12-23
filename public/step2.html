@@ -624,6 +624,10 @@ async function startStep2(){
     button.disabled=true;
     button.textContent="PLEASE WAIT...";
     status.textContent="Verifying your unlock session...";
+    
+    timer.textContent="LOADING…";
+timer.classList.add("is-loading");
+caption.textContent="PREPARING TIMER";
 
     /* Loading display while waiting for API */
     timer.textContent="LOADING…";
