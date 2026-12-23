@@ -4366,7 +4366,6 @@ for (const [k, v] of Object.entries(b)) {
 
   return fail("NOT_FOUND", "API route not found.", 404);
 }
-}
 
 // ---------------------------------------------------------------------------
 // Frontend Views (Mobile-First, Zero Secrets, Fully Wired to Live APIs)
