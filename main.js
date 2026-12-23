@@ -3802,54 +3802,52 @@ if (status === "rejected") {
       const validated = {};
       for (const [k, v] of Object.entries(b)) {
         if (!(k in DEFAULTS)) return fail("INVALID_SETTING", `Unknown setting: ${k}`);
-        if (k === "theme") {
+        
+if (k === "theme") {
   if (typeof v !== "string" || !THEME_VALUES.includes(v)) {
     return fail("INVALID_SETTING", "Invalid theme selected.");
   }
-
   validated[k] = v;
-} else if (k === "theme_effect") {
-  const allowedEffects = [
-    "auto", "none", "rain", "snow", "fire", "cyber", "gold"
-  ];
 
+} else if (k === "theme_effect") {
+  const allowedEffects = ["auto", "none", "rain", "snow", "fire", "cyber", "gold"];
   if (typeof v !== "string" || !allowedEffects.includes(v)) {
     return fail("INVALID_SETTING", "Invalid theme effect.");
   }
-
   validated[k] = v;
 
 } else if (k === "theme_intensity") {
-  const allowedIntensities = [
-    "subtle", "medium", "high"
-  ];
-
+  const allowedIntensities = ["subtle", "medium", "high"];
   if (typeof v !== "string" || !allowedIntensities.includes(v)) {
     return fail("INVALID_SETTING", "Invalid theme intensity.");
   }
-
   validated[k] = v;
 
 } else if (booleanSet.has(k)) {
-        if (booleanSet.has(k)) {
-          if (typeof v !== "boolean") return fail("INVALID_SETTING", `${k} must be true or false.`);
-          validated[k] = v;
-        } else if (k === "payment_methods") {
-          if (!Array.isArray(v) || !v.length || v.some((x) => typeof x !== "string" || !x.trim())) {
-            return fail("INVALID_SETTING", "payment_methods must be a non-empty array of strings.");
-          }
-          validated[k] = [...new Set(v.map((x) => clean(x, 40)).filter(Boolean))];
-        } else if (numeric.has(k)) {
-          if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 0 || v > 1000000000) {
-            return fail("INVALID_SETTING", `Invalid integer setting: ${k}`);
-          }
-          if (k === "coins_per_rupee" && v === 0) return fail("INVALID_SETTING", "coins_per_rupee must be > 0.");
-          if (["maximum_withdrawal", "daily_earning_cap", "daily_redemption_cap"].includes(k) && v > HARD_DAILY_CAP) {
-            return fail("INVALID_SETTING", `${k} cannot exceed ${HARD_DAILY_CAP} coins.`);
-          }
-          validated[k] = v;
-        }
-      }
+  if (typeof v !== "boolean") {
+    return fail("INVALID_SETTING", `${k} must be true or false.`);
+  }
+  validated[k] = v;
+
+} else if (k === "payment_methods") {
+  if (!Array.isArray(v) || !v.length || v.some((x) => typeof x !== "string" || !x.trim())) {
+    return fail("INVALID_SETTING", "payment_methods must be a non-empty array of strings.");
+  }
+  validated[k] = [...new Set(v.map((x) => clean(x, 40)).filter(Boolean))];
+
+} else if (numeric.has(k)) {
+  if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 0 || v > 1000000000) {
+    return fail("INVALID_SETTING", `Invalid integer setting: ${k}`);
+  }
+  if (k === "coins_per_rupee" && v === 0) {
+    return fail("INVALID_SETTING", "coins_per_rupee must be > 0.");
+  }
+  if (["maximum_withdrawal", "daily_earning_cap", "daily_redemption_cap"].includes(k) && v > HARD_DAILY_CAP) {
+    return fail("INVALID_SETTING", `${k} cannot exceed ${HARD_DAILY_CAP} coins.`);
+  }
+  validated[k] = v;
+}
+
       const min = validated.minimum_withdrawal ?? Number(await readSetting(db, "minimum_withdrawal"));
       const max = Math.min(HARD_DAILY_CAP, validated.maximum_withdrawal ?? Number(await readSetting(db, "maximum_withdrawal")));
       if (min > max) return fail("INVALID_SETTING", "minimum_withdrawal cannot exceed maximum_withdrawal.");
