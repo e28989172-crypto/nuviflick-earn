@@ -3408,11 +3408,39 @@ if (amount > 0) {
     else if (p.startsWith("/api/admin/settings")) perm = isWrite ? "settings:write" : "settings:read";
     else if (p.startsWith("/api/admin/roles")) perm = "roles";
     else if (p === "/api/admin/dashboard" || p === "/api/admin/overview") perm = "dashboard";
+    else if (p === "/api/admin/health") perm = "dashboard";
     else if (p === "/api/admin/logs") perm = "logs";
 
     const a = await adminAuth(req, env, isWrite, perm);
     if (a.error) return a.error;
     const aid = a.user.uid;
+    
+    // Admin D1 Health Check — Read Only
+if (p === "/api/admin/health" && m === "GET") {
+  try {
+    const dbCheck = await db.prepare("SELECT 1 AS ok").first();
+
+    const tableCheck = await db.prepare(
+      "SELECT COUNT(*) AS total FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+    ).first();
+
+    return ok({
+      db_ok: Number(dbCheck?.ok) === 1,
+      database: "connected",
+      table_count: Number(tableCheck?.total || 0),
+      last_backup: null,
+      checked_at: now()
+    });
+  } catch (error) {
+    return ok({
+      db_ok: false,
+      database: "error",
+      error: "D1 health check failed",
+      last_backup: null,
+      checked_at: now()
+    });
+  }
+}
         // Verified admin identity for the standalone Admin Panel
     if (p === "/api/admin/me" && m === "GET") {
       return ok({
