@@ -1723,7 +1723,18 @@ async function handleUserAction(uid, act) {
   showToast(`Action failed: ${err.message}`, 'err');
  }
 }
+// Users Pagination
+document.getElementById('usersPrevBtn').addEventListener('click', () => {
+ if (state.usersPage > 1) {
+  state.usersPage--;
+  loadUsers();
+ }
+});
 
+document.getElementById('usersNextBtn').addEventListener('click', () => {
+ state.usersPage++;
+ loadUsers();
+});
 // === 3. WALLET ===
 document.getElementById('submitCoinAdjustBtn').addEventListener('click', async () => {
  const user = document.getElementById('coinUser').value.trim();
