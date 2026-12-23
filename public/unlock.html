@@ -1,25 +1,41 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+<meta name="description" content="Complete the steps to unlock your destination link.">
 <title>Unlock Your Link | NUVIFLICK EARN</title>
 
 <style>
-:root {
+:root{
   --bg:#080808;
   --panel:#111111;
   --panel2:#171717;
   --gold:#d9ad45;
   --gold2:#ffdc82;
   --text:#ffffff;
-  --muted:#aaa;
+  --muted:#aaaaaa;
   --border:rgba(217,173,69,.22);
   --glow:rgba(217,173,69,.13);
+  --btn-text:#171006;
+  --header-bg:rgba(8,8,8,.74);
+  --shadow:rgba(0,0,0,.28);
+  --particle-color:#d9ad45;
+  --effect-opacity:.38;
+  --effect-speed:1.25;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  min-height:100%;
+}
 
 body{
   min-height:100vh;
@@ -27,7 +43,8 @@ body{
   color:var(--text);
   font-family:Arial,sans-serif;
   overflow-x:hidden;
-  transition:.4s;
+  isolation:isolate;
+  transition:background .4s ease,color .4s ease;
 }
 
 body:before{
@@ -35,37 +52,275 @@ body:before{
   position:fixed;
   inset:0;
   pointer-events:none;
-  background:radial-gradient(circle at 50% 0%,var(--glow),transparent 45%);
+  background:radial-gradient(circle at 50% 0%,var(--glow),transparent 48%);
   z-index:-1;
 }
 
-body.theme-snow{
-  --bg:#071321;--panel:#102338;--panel2:#17314a;
-  --gold:#9edfff;--gold2:#e1f7ff;
-  --border:rgba(158,223,255,.25);--glow:rgba(100,190,255,.16);
+/* =========================
+   ADMIN GLOBAL THEMES
+   ========================= */
+
+body.theme-gold,
+body[data-theme="gold"]{
+  --bg:#080808;
+  --panel:#111111;
+  --panel2:#171717;
+  --gold:#d9ad45;
+  --gold2:#ffdc82;
+  --text:#ffffff;
+  --muted:#aaaaaa;
+  --border:rgba(217,173,69,.22);
+  --glow:rgba(217,173,69,.14);
+  --btn-text:#171006;
+  --header-bg:rgba(8,8,8,.74);
+  --shadow:rgba(0,0,0,.28);
+  --particle-color:#e5bf5f;
 }
 
-body.theme-rain{
-  --bg:#071014;--panel:#101d23;--panel2:#172a32;
-  --gold:#54c8d9;--gold2:#b0f3ff;
-  --border:rgba(84,200,217,.25);--glow:rgba(30,170,200,.16);
+body.theme-royal-purple,
+body[data-theme="royal-purple"]{
+  --bg:#0d0718;
+  --panel:#170d2a;
+  --panel2:#22133d;
+  --gold:#b983ff;
+  --gold2:#e2c6ff;
+  --text:#f8f3ff;
+  --muted:#bcaed1;
+  --border:rgba(185,131,255,.28);
+  --glow:rgba(160,92,255,.18);
+  --btn-text:#160826;
+  --header-bg:rgba(13,7,24,.76);
+  --shadow:rgba(8,2,20,.4);
+  --particle-color:#d4adff;
 }
 
-body.theme-fire{
-  --bg:#130805;--panel:#21110d;--panel2:#301711;
-  --gold:#ff8a35;--gold2:#ffd08c;
-  --border:rgba(255,138,53,.25);--glow:rgba(255,80,20,.17);
+body.theme-rain,
+body[data-theme="rain"]{
+  --bg:#071014;
+  --panel:#101d23;
+  --panel2:#172a32;
+  --gold:#54c8d9;
+  --gold2:#b0f3ff;
+  --text:#f2fcff;
+  --muted:#9abec6;
+  --border:rgba(84,200,217,.25);
+  --glow:rgba(30,170,200,.16);
+  --btn-text:#061a1f;
+  --header-bg:rgba(7,16,20,.76);
+  --shadow:rgba(0,8,12,.36);
+  --particle-color:#7ce0ee;
 }
+
+body.theme-snow,
+body[data-theme="snow"]{
+  --bg:#071321;
+  --panel:#102338;
+  --panel2:#17314a;
+  --gold:#9edfff;
+  --gold2:#e1f7ff;
+  --text:#f5fbff;
+  --muted:#a7c4d8;
+  --border:rgba(158,223,255,.25);
+  --glow:rgba(100,190,255,.16);
+  --btn-text:#071a2b;
+  --header-bg:rgba(7,19,33,.76);
+  --shadow:rgba(0,10,22,.36);
+  --particle-color:#e6f7ff;
+}
+
+body.theme-fire,
+body[data-theme="fire"]{
+  --bg:#130805;
+  --panel:#21110d;
+  --panel2:#301711;
+  --gold:#ff8a35;
+  --gold2:#ffd08c;
+  --text:#fff7f2;
+  --muted:#cca695;
+  --border:rgba(255,138,53,.25);
+  --glow:rgba(255,80,20,.17);
+  --btn-text:#1f0a03;
+  --header-bg:rgba(19,8,5,.76);
+  --shadow:rgba(16,4,0,.42);
+  --particle-color:#ff9b42;
+}
+
+body.theme-pure-black,
+body[data-theme="pure-black"]{
+  --bg:#000000;
+  --panel:#0c0c0c;
+  --panel2:#151515;
+  --gold:#e6e6e6;
+  --gold2:#ffffff;
+  --text:#ffffff;
+  --muted:#9a9a9a;
+  --border:rgba(255,255,255,.18);
+  --glow:rgba(255,255,255,.08);
+  --btn-text:#000000;
+  --header-bg:rgba(0,0,0,.85);
+  --shadow:rgba(0,0,0,.55);
+  --particle-color:#d9d9d9;
+}
+
+body.theme-cyber-neon,
+body[data-theme="cyber-neon"]{
+  --bg:#040812;
+  --panel:#0a1324;
+  --panel2:#101f38;
+  --gold:#00f0ff;
+  --gold2:#ff3cf2;
+  --text:#f0fcff;
+  --muted:#94b7cb;
+  --border:rgba(0,240,255,.28);
+  --glow:rgba(0,240,255,.17);
+  --btn-text:#041019;
+  --header-bg:rgba(4,8,18,.8);
+  --shadow:rgba(0,12,28,.45);
+  --particle-color:#00f0ff;
+}
+
+/* =========================
+   INTENSITY
+   ========================= */
+
+body[data-theme-intensity="subtle"]{
+  --effect-opacity:.38;
+  --effect-speed:1.25;
+}
+
+body[data-theme-intensity="medium"]{
+  --effect-opacity:.65;
+  --effect-speed:1;
+}
+
+body[data-theme-intensity="high"]{
+  --effect-opacity:.92;
+  --effect-speed:.72;
+}
+
+/* =========================
+   BACKGROUND EFFECTS
+   ========================= */
 
 .ambient{
-  position:fixed;inset:0;pointer-events:none;
-  overflow:hidden;z-index:-1;
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+  opacity:var(--effect-opacity);
+  transition:opacity .4s ease;
+}
+
+body[data-effect="none"] .ambient{
+  display:none;
 }
 
 .particle{
-  position:absolute;width:4px;height:4px;
-  border-radius:50%;background:var(--gold);
-  opacity:.45;animation:float 8s infinite ease-in-out;
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--particle-color);
+  opacity:.45;
+  animation:float 8s infinite ease-in-out;
+  will-change:transform,opacity;
+}
+
+.particle.fx-gold{
+  background:radial-gradient(circle,var(--gold2),var(--gold));
+  box-shadow:0 0 8px var(--gold);
+  animation-name:floatGold;
+}
+
+@keyframes floatGold{
+  0%,100%{transform:translate3d(0,0,0) scale(.85);opacity:.15}
+  50%{transform:translate3d(8px,-38px,0) scale(1.25);opacity:.85}
+}
+
+.particle.fx-rain{
+  width:2px;
+  height:18px;
+  border-radius:2px;
+  background:linear-gradient(to bottom,transparent,var(--particle-color));
+  animation-name:fallRain;
+  animation-timing-function:linear;
+}
+
+@keyframes fallRain{
+  0%{transform:translate3d(0,-12vh,0);opacity:0}
+  10%{opacity:.75}
+  90%{opacity:.55}
+  100%{transform:translate3d(-16px,112vh,0);opacity:0}
+}
+
+.particle.fx-snow{
+  width:6px;
+  height:6px;
+  background:radial-gradient(circle,#fff,var(--particle-color));
+  box-shadow:0 0 6px var(--glow);
+  animation-name:fallSnow;
+  animation-timing-function:linear;
+}
+
+@keyframes fallSnow{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+  12%{opacity:.85}
+  50%{transform:translate3d(18px,50vh,0) rotate(180deg);opacity:.75}
+  100%{transform:translate3d(-10px,112vh,0) rotate(360deg);opacity:0}
+}
+
+.particle.fx-fire{
+  width:5px;
+  height:5px;
+  background:radial-gradient(circle,#fff0b3,var(--particle-color) 60%,transparent);
+  box-shadow:0 0 10px var(--particle-color);
+  animation-name:riseFire;
+  animation-timing-function:ease-in;
+}
+
+@keyframes riseFire{
+  0%{transform:translate3d(0,0,0) scale(1.1);opacity:0}
+  15%{opacity:.95}
+  60%{transform:translate3d(14px,-48vh,0) scale(.85);opacity:.65}
+  100%{transform:translate3d(-12px,-95vh,0) scale(.25);opacity:0}
+}
+
+body[data-effect="cyber"] .ambient:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,240,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,60,242,.06) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(circle at 50% 25%,#000 15%,transparent 85%);
+  -webkit-mask-image:radial-gradient(circle at 50% 25%,#000 15%,transparent 85%);
+}
+
+.particle.fx-cyber{
+  width:3px;
+  height:14px;
+  border-radius:2px;
+  background:linear-gradient(to bottom,var(--gold2),var(--gold));
+  box-shadow:0 0 10px var(--gold);
+  animation-name:cyberPulse;
+  animation-timing-function:linear;
+}
+
+.particle.fx-cyber:nth-child(even){
+  width:4px;
+  height:4px;
+  border-radius:0;
+  background:var(--gold2);
+  box-shadow:0 0 10px var(--gold2);
+}
+
+@keyframes cyberPulse{
+  0%{transform:translate3d(0,108vh,0) scale(.8);opacity:0}
+  15%{opacity:.85}
+  85%{opacity:.65}
+  100%{transform:translate3d(0,-12vh,0) scale(1.1);opacity:0}
 }
 
 @keyframes float{
@@ -73,194 +328,348 @@ body.theme-fire{
   50%{transform:translateY(-35px);opacity:.7}
 }
 
+/* Keep page content above ambient effects */
+header,main,footer{
+  position:relative;
+  z-index:1;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .ambient,.particle{
+    display:none!important;
+    animation:none!important;
+  }
+  .progress-fill{
+    animation:none!important;
+    width:12%;
+  }
+  *{
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}
+
+/* =========================
+   PAGE LAYOUT
+   ========================= */
+
 header{
-  width:100%;padding:18px 6%;
-  display:flex;align-items:center;justify-content:space-between;
+  width:100%;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   border-bottom:1px solid var(--border);
-  background:rgba(0,0,0,.2);
+  background:var(--header-bg);
   backdrop-filter:blur(14px);
 }
 
 .logo{
-  display:flex;align-items:center;gap:11px;
-  font-weight:900;letter-spacing:1px;font-size:18px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  font-size:18px;
+  color:var(--text);
 }
 
 .logo-icon{
-  width:39px;height:39px;display:grid;place-items:center;
-  border:1px solid var(--gold);border-radius:12px;
-  color:var(--gold);font-size:23px;
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  color:var(--gold);
+  font-size:23px;
   box-shadow:0 0 20px var(--glow);
 }
 
 .header-label{
-  font-size:11px;color:var(--gold);
+  font-size:11px;
+  color:var(--gold);
   border:1px solid var(--border);
-  padding:8px 12px;border-radius:30px;
+  padding:8px 12px;
+  border-radius:30px;
 }
 
-main{width:min(850px,92%);margin:30px auto 55px}
+main{
+  width:min(850px,92%);
+  margin:30px auto 55px;
+}
 
 .top-label{
-  text-align:center;color:var(--gold);
-  font-size:11px;letter-spacing:3px;
-  font-weight:bold;margin-bottom:17px;
+  text-align:center;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:17px;
 }
 
 h1{
-  text-align:center;font-size:clamp(30px,6vw,49px);
-  line-height:1.12;margin-bottom:14px;
+  text-align:center;
+  font-size:clamp(30px,6vw,49px);
+  line-height:1.12;
+  margin-bottom:14px;
+  color:var(--text);
 }
 
 h1 span{color:var(--gold)}
 
 .subtitle{
-  text-align:center;color:var(--muted);
-  line-height:1.7;font-size:14px;
-  max-width:550px;margin:0 auto;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+  max-width:550px;
+  margin:0 auto;
 }
 
 .progress-card{
-  margin:35px 0 25px;padding:23px 20px;
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:19px;box-shadow:0 15px 45px rgba(0,0,0,.2);
+  margin:35px 0 25px;
+  padding:23px 20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  box-shadow:0 15px 45px var(--shadow);
 }
 
 .progress-heading{
-  display:flex;justify-content:space-between;
-  gap:10px;margin-bottom:19px;font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:19px;
+  font-size:13px;
+  color:var(--text);
 }
 
 .progress-heading span:last-child{color:var(--gold)}
 
 .progress-track{
-  height:7px;background:var(--panel2);
-  border-radius:20px;overflow:hidden;
+  height:7px;
+  background:var(--panel2);
+  border-radius:20px;
+  overflow:hidden;
 }
 
 .progress-fill{
-  width:0%;height:100%;
+  width:0%;
+  height:100%;
   background:linear-gradient(90deg,var(--gold),var(--gold2));
-  border-radius:20px;animation:progress 2s ease forwards;
+  border-radius:20px;
+  animation:progress 2s ease forwards;
 }
 
-@keyframes progress{to{width:12%}}
+@keyframes progress{
+  to{width:12%}
+}
 
 .steps{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;margin:25px 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:25px 0;
 }
 
 .step{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:23px 15px;
-  text-align:center;position:relative;overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px 15px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
   transition:.3s;
 }
 
 .step:hover{
-  transform:translateY(-5px);border-color:var(--gold);
+  transform:translateY(-5px);
+  border-color:var(--gold);
   box-shadow:0 10px 30px var(--glow);
 }
 
 .step-number{
-  width:43px;height:43px;display:grid;place-items:center;
-  margin:0 auto 15px;border-radius:50%;
-  border:1px solid var(--gold);color:var(--gold);
-  font-size:18px;font-weight:bold;
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 15px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:18px;
+  font-weight:bold;
   box-shadow:0 0 17px var(--glow);
 }
 
-.step h3{font-size:15px;margin-bottom:9px}
+.step h3{
+  font-size:15px;
+  margin-bottom:9px;
+  color:var(--text);
+}
 
 .step p{
-  font-size:12px;line-height:1.6;color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
 }
 
 .step-time{
-  display:inline-block;margin-top:14px;
-  font-size:11px;color:var(--gold);
-  background:var(--glow);border:1px solid var(--border);
-  padding:6px 11px;border-radius:30px;
+  display:inline-block;
+  margin-top:14px;
+  font-size:11px;
+  color:var(--gold);
+  background:var(--glow);
+  border:1px solid var(--border);
+  padding:6px 11px;
+  border-radius:30px;
 }
 
 .info{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:19px;margin:25px 0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:19px;
+  margin:25px 0;
 }
 
 .info-title{
-  color:var(--gold);font-weight:bold;
-  margin-bottom:9px;font-size:14px;
+  color:var(--gold);
+  font-weight:bold;
+  margin-bottom:9px;
+  font-size:14px;
 }
 
-.info p{font-size:12px;color:var(--muted);line-height:1.8}
+.info p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
 
-.action{text-align:center;margin-top:30px}
+.action{
+  text-align:center;
+  margin-top:30px;
+}
 
 .continue-btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:12px;width:min(100%,390px);min-height:57px;
-  border:0;border-radius:13px;color:#171006;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:min(100%,390px);
+  min-height:57px;
+  border:0;
+  border-radius:13px;
+  color:var(--btn-text);
   background:linear-gradient(110deg,var(--gold),var(--gold2));
-  font-size:15px;font-weight:900;text-decoration:none;
-  cursor:pointer;box-shadow:0 8px 28px var(--glow);
+  font-size:15px;
+  font-weight:900;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 8px 28px var(--glow);
   transition:.25s;
 }
 
-.continue-btn:hover{transform:translateY(-3px)}
+.continue-btn:hover{
+  transform:translateY(-3px);
+}
 
-.action-note{font-size:11px;color:var(--muted);margin-top:13px}
+.continue-btn[aria-disabled="true"]{
+  opacity:.5;
+  pointer-events:none;
+  cursor:not-allowed;
+}
+
+.action-note{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:13px;
+}
 
 .ad-wrap{
-  width:100%;display:flex;justify-content:center;
-  align-items:center;margin:24px auto;overflow:hidden;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:24px auto;
+  overflow:hidden;
 }
 
 .ad-label{
-  color:var(--muted);font-size:10px;
-  text-align:center;letter-spacing:1px;
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+  letter-spacing:1px;
   margin-bottom:8px;
 }
 
 .ad-box{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:12px;padding:12px;
-  text-align:center;width:100%;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+  width:100%;
+  color:var(--text);
 }
 
-.ad-300{max-width:324px;min-height:274px}
-.ad-320{max-width:340px;min-height:74px}
+.ad-300{
+  max-width:324px;
+  min-height:274px;
+}
+
+.ad-320{
+  max-width:340px;
+  min-height:74px;
+}
 
 .native-ad{
-  background:var(--panel);border:1px solid var(--border);
-  padding:12px;border-radius:12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:12px;
+  color:var(--text);
 }
 
 .smartlink-box{
-  text-align:center;background:var(--panel);
-  border:1px solid var(--border);padding:16px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:16px;
   border-radius:12px;
 }
 
 .smartlink-box a{
-  color:var(--gold);text-decoration:underline;
+  color:var(--gold);
+  text-decoration:underline;
   font-weight:bold;
 }
 
 #finalTimerAd{
-  display:block;margin:25px auto;
-  padding:18px;background:var(--panel);
-  border:1px solid var(--border);border-radius:15px;
+  display:block;
+  margin:25px auto;
+  padding:18px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
   text-align:center;
 }
 
-#finalTimerAd h3{color:var(--gold);margin-bottom:12px}
+#finalTimerAd h3{
+  color:var(--gold);
+  margin-bottom:12px;
+}
 
 footer{
   border-top:1px solid var(--border);
-  text-align:center;padding:23px 10px;
-  color:var(--muted);font-size:11px;
+  text-align:center;
+  padding:23px 10px;
+  color:var(--muted);
+  font-size:11px;
 }
 
 @media(max-width:600px){
@@ -268,10 +677,17 @@ footer{
   .logo{font-size:15px}
   .header-label{font-size:9px;padding:7px 9px}
   main{margin-top:25px}
-  .steps{grid-template-columns:1fr;gap:12px}
+  .steps{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
   .step{
-    display:grid;grid-template-columns:52px 1fr;
-    text-align:left;align-items:center;gap:12px;padding:17px;
+    display:grid;
+    grid-template-columns:52px 1fr;
+    text-align:left;
+    align-items:center;
+    gap:12px;
+    padding:17px;
   }
   .step-number{margin:0}
   .step-content h3{margin-bottom:5px}
@@ -281,9 +697,13 @@ footer{
 </style>
 </head>
 
-<body>
+<body class="theme-gold"
+      data-theme="gold"
+      data-theme-effect="auto"
+      data-effect="gold"
+      data-theme-intensity="subtle">
 
-<div class="ambient" id="ambient"></div>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
 
 <header>
   <div class="logo">
@@ -299,15 +719,15 @@ footer{
     <div class="ad-label">ADVERTISEMENT</div>
     <script>
       atOptions = {
-        'key' : 'a186aa3faae73c82a6d4c6ee16f0ce31',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
+        'key':'a186aa3faae73c82a6d4c6ee16f0ce31',
+        'format':'iframe',
+        'height':50,
+        'width':320,
+        'params':{}
       };
     </script>
     <script data-cfasync="false"
-    src="https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31"></script>
+      src="https://bauval.org/22/a186aa3faae73c82a6d4c6ee16f0ce31"></script>
   </div>
 </div>
 
@@ -338,15 +758,15 @@ footer{
       <div class="ad-label">ADVERTISEMENT</div>
       <script>
         atOptions = {
-          'key' : '89527907344a0c3bbfb2d5a79b5bb5f2',
-          'format' : 'iframe',
-          'height' : 250,
-          'width' : 300,
-          'params' : {}
+          'key':'89527907344a0c3bbfb2d5a79b5bb5f2',
+          'format':'iframe',
+          'height':250,
+          'width':300,
+          'params':{}
         };
       </script>
       <script data-cfasync="false"
-      src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"></script>
+        src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"></script>
     </div>
   </div>
 
@@ -387,7 +807,7 @@ footer{
       <div class="ad-label">SPONSORED CONTENT</div>
       <div id="container-613f563b2e6cddbd4e1415e4634fdc99"></div>
       <script async fetchpriority="high" data-cfasync="false"
-      src="https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99"></script>
+        src="https://bauval.org/21/613f563b2e6cddbd4e1415e4634fdc99.js"></script>
     </div>
   </div>
 
@@ -401,17 +821,23 @@ footer{
   </section>
 
   <div class="action">
-    <a id="startStep1" href="step1.html" class="continue-btn">
+    <a id="startStep1"
+       href="#"
+       class="continue-btn"
+       aria-disabled="true">
       START STEP 1 <span>➜</span>
     </a>
-    <p class="action-note">Secure link process · Please follow each step</p>
+    <p class="action-note" id="actionNote" aria-live="polite">
+      Checking your unlock session...
+    </p>
   </div>
 
   <!-- Smartlink -->
   <div class="smartlink-box" style="margin-top:25px">
     <div class="ad-label">SPONSORED OFFER</div>
     <a href="https://araplhn.org/4/b672eb96bd85c4bcd083d5478d0ac57a"
-       target="_blank" rel="nofollow sponsored noopener">
+       target="_blank"
+       rel="nofollow sponsored noopener">
        View Sponsored Offer
     </a>
   </div>
@@ -424,15 +850,15 @@ footer{
         <div class="ad-label">ADVERTISEMENT</div>
         <script>
           atOptions = {
-            'key' : '89527907344a0c3bbfb2d5a79b5bb5f2',
-            'format' : 'iframe',
-            'height' : 250,
-            'width' : 300,
-            'params' : {}
+            'key':'89527907344a0c3bbfb2d5a79b5bb5f2',
+            'format':'iframe',
+            'height':250,
+            'width':300,
+            'params':{}
           };
         </script>
         <script data-cfasync="false"
-        src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"></script>
+          src="https://bauval.org/22/89527907344a0c3bbfb2d5a79b5bb5f2"></script>
       </div>
     </div>
   </section>
@@ -445,57 +871,439 @@ footer{
 
 <!-- Popunder -->
 <script data-cfasync="false"
-src="https://abscloud.org/1/8cf42ae14de5089bf4dea5deb2211f12"></script>
+  src="https://abscloud.org/1/8cf42ae14de5089bf4dea5deb2211f12"></script>
 
 <!-- SocialBar -->
 <script data-cfasync="false"
-src="https://bauval.org/14/12d2a2506072449ee581e9632b35a153"></script>
+  src="https://bauval.org/14/12d2a2506072449ee581e9632b35a153"></script>
 
 <script>
+"use strict";
+
+/* =========================
+   API CONFIGURATION
+   ========================= */
+
 const API = "https://nuviflick-api.e28989172.workers.dev";
-  const params = new URLSearchParams(window.location.search);
+
+/* =========================
+   UNLOCK TOKEN HANDLING
+   ========================= */
+
+const params = new URLSearchParams(window.location.search);
 const token = params.get("token");
 
-if (!token) {
-  alert("Invalid unlock session. Please open your short link again.");
-} else {
-  document.getElementById("startStep1").href =
-    "step1.html?token=" + encodeURIComponent(token);
-}
+const startButton = document.getElementById("startStep1");
+const actionNote = document.getElementById("actionNote");
 
-async function loadAdminTheme(){
-  try{
-    const response = await fetch(API + "/api/public-settings");
-    if(!response.ok) return;
+function disableStartButton(message){
+  startButton.removeAttribute("href");
+  startButton.setAttribute("aria-disabled","true");
+  startButton.textContent = "INVALID UNLOCK SESSION";
 
-    const data = await response.json();
-    const theme = data?.settings?.theme;
-
-    document.body.classList.remove(
-      "theme-snow","theme-rain","theme-fire"
-    );
-
-    if(["snow","rain","fire"].includes(theme)){
-      document.body.classList.add("theme-" + theme);
-    }
-  }catch(error){
-    console.log("Using default theme until settings are available.");
+  if(actionNote){
+    actionNote.textContent = message;
   }
 }
 
+if(
+  typeof token === "string" &&
+  token.trim().length > 0 &&
+  token.length <= 2048
+){
+  startButton.href =
+    "step1.html?token=" + encodeURIComponent(token);
+
+  startButton.setAttribute("aria-disabled","false");
+
+  if(actionNote){
+    actionNote.textContent =
+      "Secure link process · Please follow each step";
+  }
+}else{
+  disableStartButton(
+    "Invalid session. Please open your original short link again."
+  );
+}
+
+/*
+  IMPORTANT:
+  This page only checks that a token is present.
+  The Cloudflare Worker must validate the token,
+  expiry, ownership and completed steps server-side.
+*/
+
+/* =========================
+   ADMIN GLOBAL THEME SYSTEM
+   ========================= */
+
+const ALLOWED_THEMES = [
+  "gold",
+  "royal-purple",
+  "rain",
+  "snow",
+  "fire",
+  "pure-black",
+  "cyber-neon"
+];
+
+const ALLOWED_EFFECTS = [
+  "auto",
+  "none",
+  "rain",
+  "snow",
+  "fire",
+  "cyber",
+  "gold"
+];
+
+const ALLOWED_INTENSITIES = [
+  "subtle",
+  "medium",
+  "high"
+];
+
+const THEME_CLASSES =
+  ALLOWED_THEMES.map(theme => "theme-" + theme);
+
+const AUTO_EFFECT_MAP = {
+  "gold":"gold",
+  "royal-purple":"gold",
+  "rain":"rain",
+  "snow":"snow",
+  "fire":"fire",
+  "pure-black":"none",
+  "cyber-neon":"cyber"
+};
+
+const THEME_META_COLORS = {
+  "gold":"#080808",
+  "royal-purple":"#0d0718",
+  "rain":"#071014",
+  "snow":"#071321",
+  "fire":"#130805",
+  "pure-black":"#000000",
+  "cyber-neon":"#040812"
+};
+
+const DEFAULT_THEME_SETTINGS = {
+  theme:"gold",
+  theme_effect:"auto",
+  theme_intensity:"subtle"
+};
+
+const reducedMotionQuery = window.matchMedia
+  ? window.matchMedia("(prefers-reduced-motion: reduce)")
+  : {matches:false};
+
+function normalizeSlug(value){
+  if(typeof value !== "string") return "";
+  return value.trim().toLowerCase().replace(/[\s_]+/g,"-");
+}
+
+function normalizeThemeSettings(raw){
+  let source = {};
+
+  if(raw && typeof raw === "object"){
+    if(raw.settings && typeof raw.settings === "object"){
+      source = raw.settings;
+    }else if(
+      raw.data &&
+      raw.data.settings &&
+      typeof raw.data.settings === "object"
+    ){
+      source = raw.data.settings;
+    }else if(
+      raw.public_settings &&
+      typeof raw.public_settings === "object"
+    ){
+      source = raw.public_settings;
+    }else if(
+      raw.data &&
+      typeof raw.data === "object"
+    ){
+      source = raw.data;
+    }else{
+      source = raw;
+    }
+  }
+
+  const rawTheme = normalizeSlug(source.theme);
+  const rawEffect = normalizeSlug(source.theme_effect);
+  const rawIntensity = normalizeSlug(source.theme_intensity);
+
+  return {
+    theme:ALLOWED_THEMES.includes(rawTheme)
+      ? rawTheme
+      : DEFAULT_THEME_SETTINGS.theme,
+
+    theme_effect:ALLOWED_EFFECTS.includes(rawEffect)
+      ? rawEffect
+      : DEFAULT_THEME_SETTINGS.theme_effect,
+
+    theme_intensity:ALLOWED_INTENSITIES.includes(rawIntensity)
+      ? rawIntensity
+      : DEFAULT_THEME_SETTINGS.theme_intensity
+  };
+}
+
+function updateMetaThemeColor(theme){
+  let metaTheme =
+    document.querySelector('meta[name="theme-color"]');
+
+  if(!metaTheme){
+    metaTheme = document.createElement("meta");
+    metaTheme.name = "theme-color";
+    document.head.appendChild(metaTheme);
+  }
+
+  metaTheme.setAttribute(
+    "content",
+    THEME_META_COLORS[theme] || THEME_META_COLORS.gold
+  );
+}
+
+/* =========================
+   AMBIENT EFFECT RENDERER
+   ========================= */
+
+function renderAmbientEffects(effect,intensity){
+  const ambient = document.getElementById("ambient");
+
+  if(!ambient) return;
+
+  ambient.innerHTML = "";
+
+  if(effect === "none" || reducedMotionQuery.matches){
+    ambient.style.display = "none";
+    return;
+  }
+
+  ambient.style.display = "block";
+
+  const countMap = {
+    subtle:{
+      gold:18,
+      rain:28,
+      snow:20,
+      fire:18,
+      cyber:18
+    },
+    medium:{
+      gold:28,
+      rain:48,
+      snow:34,
+      fire:30,
+      cyber:30
+    },
+    high:{
+      gold:42,
+      rain:72,
+      snow:50,
+      fire:44,
+      cyber:44
+    }
+  };
+
+  const speedMultiplier =
+    intensity === "high" ? 0.72 :
+    intensity === "medium" ? 1 :
+    1.25;
+
+  document.body.style.setProperty(
+    "--effect-speed",
+    String(speedMultiplier)
+  );
+
+  let count =
+    (countMap[intensity] && countMap[intensity][effect]) || 24;
+
+  /* Mobile particle limit for better performance */
+  const isMobile =
+    window.matchMedia("(max-width:600px)").matches;
+
+  if(isMobile){
+    count = Math.min(count,24);
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  for(let i=0;i<count;i++){
+    const particle = document.createElement("span");
+
+    particle.className = "particle fx-" + effect;
+
+    particle.style.left =
+      (Math.random()*100).toFixed(2) + "%";
+
+    let baseDuration = 8;
+    let maxDelay = 7;
+
+    if(effect === "rain"){
+      particle.style.top =
+        (-10 - Math.random()*20).toFixed(2) + "%";
+
+      baseDuration = 1.1 + Math.random()*0.9;
+      maxDelay = 2.5;
+
+    }else if(effect === "snow"){
+      particle.style.top =
+        (-8 - Math.random()*18).toFixed(2) + "%";
+
+      baseDuration = 6 + Math.random()*6;
+      maxDelay = 8;
+
+      const size =
+        (4 + Math.random()*4).toFixed(1) + "px";
+
+      particle.style.width = size;
+      particle.style.height = size;
+
+    }else if(effect === "fire"){
+      particle.style.top =
+        (92 + Math.random()*15).toFixed(2) + "%";
+
+      baseDuration = 3.5 + Math.random()*4;
+      maxDelay = 5;
+
+      const size =
+        (3 + Math.random()*4).toFixed(1) + "px";
+
+      particle.style.width = size;
+      particle.style.height = size;
+
+    }else if(effect === "cyber"){
+      particle.style.top =
+        (90 + Math.random()*18).toFixed(2) + "%";
+
+      baseDuration = 4.5 + Math.random()*4.5;
+      maxDelay = 6;
+
+    }else{
+      particle.style.top =
+        (Math.random()*100).toFixed(2) + "%";
+
+      baseDuration = 6 + Math.random()*6;
+      maxDelay = 7;
+    }
+
+    particle.style.animationDuration =
+      (baseDuration*speedMultiplier).toFixed(2) + "s";
+
+    particle.style.animationDelay =
+      (Math.random()*maxDelay).toFixed(2) + "s";
+
+    fragment.appendChild(particle);
+  }
+
+  ambient.appendChild(fragment);
+}
+
+/* =========================
+   APPLY ADMIN THEME
+   ========================= */
+
+let activeThemeSettings = {
+  ...DEFAULT_THEME_SETTINGS
+};
+
+function applyAdminTheme(settings){
+  const normalized = normalizeThemeSettings(settings);
+
+  activeThemeSettings = normalized;
+
+  const resolvedEffect =
+    normalized.theme_effect === "auto"
+      ? (AUTO_EFFECT_MAP[normalized.theme] || "gold")
+      : normalized.theme_effect;
+
+  document.body.classList.remove(...THEME_CLASSES);
+
+  document.body.classList.add(
+    "theme-" + normalized.theme
+  );
+
+  document.body.dataset.theme = normalized.theme;
+
+  document.body.dataset.themeEffect =
+    normalized.theme_effect;
+
+  document.body.dataset.effect = resolvedEffect;
+
+  document.body.dataset.themeIntensity =
+    normalized.theme_intensity;
+
+  updateMetaThemeColor(normalized.theme);
+
+  renderAmbientEffects(
+    resolvedEffect,
+    normalized.theme_intensity
+  );
+}
+
+/* =========================
+   LOAD PUBLIC SETTINGS
+   ========================= */
+
+async function loadAdminTheme(){
+  try{
+    const response = await fetch(
+      API + "/api/public-settings",
+      {
+        method:"GET",
+        headers:{
+          "Accept":"application/json"
+        },
+        cache:"no-store"
+      }
+    );
+
+    if(!response.ok){
+      throw new Error(
+        "Public settings request failed: " + response.status
+      );
+    }
+
+    const data = await response.json();
+
+    const normalized =
+      normalizeThemeSettings(data);
+
+    applyAdminTheme(normalized);
+
+  }catch(error){
+    console.warn(
+      "Using default Gold theme:",
+      error
+    );
+
+    applyAdminTheme(DEFAULT_THEME_SETTINGS);
+  }
+}
+
+/* =========================
+   INITIALIZE
+   ========================= */
+
+/* Apply default immediately to prevent theme flash */
+applyAdminTheme(DEFAULT_THEME_SETTINGS);
+
+/* Then load the latest published Admin theme */
 loadAdminTheme();
 
-/* Subtle background particles */
-const ambient = document.getElementById("ambient");
-
-for(let i=0;i<24;i++){
-  const particle = document.createElement("span");
-  particle.className = "particle";
-  particle.style.left = Math.random()*100+"%";
-  particle.style.top = Math.random()*100+"%";
-  particle.style.animationDelay = Math.random()*7+"s";
-  particle.style.animationDuration = (6+Math.random()*6)+"s";
-  ambient.appendChild(particle);
+/* Re-check effects if device motion preference changes */
+if(
+  typeof reducedMotionQuery.addEventListener === "function"
+){
+  reducedMotionQuery.addEventListener("change",function(){
+    applyAdminTheme(activeThemeSettings);
+  });
+}else if(
+  typeof reducedMotionQuery.addListener === "function"
+){
+  reducedMotionQuery.addListener(function(){
+    applyAdminTheme(activeThemeSettings);
+  });
 }
 </script>
 
