@@ -2025,34 +2025,90 @@ async function loadMissions(){
 async function loadMissionClaims(){
  const body = document.getElementById('missionClaimsBody');
  body.innerHTML = '<tr><td colspan="8" class="loading-row"><span class="spinner"></span>Loading claims...</td></tr>';
+
  try{
-  const data = await apiFetch('/api/admin/missions/claims');
+  const data = await apiFetch('/api/admin/mission-claims?status=pending');
   const rows = data.claims || [];
-  if(!rows.length){ body.innerHTML = '<tr><td colspan="8" class="empty">No pending mission claims.</td></tr>'; return; }
-  body.innerHTML = rows.map(c => `<tr><td>${escapeHtml(c.id)}</td><td>${escapeHtml(c.user_id)}</td><td>${escapeHtml(c.mission_title)}</td><td>${escapeHtml(c.proof||'—')}</td><td>${fmtNum(c.reward_coins)}</td><td><span class="status pending">${escapeHtml(c.status)}</span></td><td>${escapeHtml(fmtTime(c.created_at))}</td>
-  <td><div class="action-group">
-   <button class="action" data-mc-act="approve" data-mc-id="${escapeHtml(c.id)}">Approve</button>
-   <button class="action danger" data-mc-act="reject" data-mc-id="${escapeHtml(c.id)}">Reject</button>
-  </div></td></tr>`).join('');
+
+  if(!rows.length){
+   body.innerHTML = '<tr><td colspan="8" class="empty">No pending mission claims.</td></tr>';
+   return;
+  }
+
+  body.innerHTML = rows.map(c => `<tr>
+   <td>${escapeHtml(c.id)}</td>
+   <td>${escapeHtml(c.user_id)}</td>
+   <td>${escapeHtml(c.mission_title)}</td>
+   <td>${escapeHtml(c.proof || '—')}</td>
+   <td>${fmtNum(c.reward_coins)}</td>
+   <td><span class="status pending">${escapeHtml(c.status)}</span></td>
+   <td>${escapeHtml(fmtTime(c.created_at))}</td>
+   <td>
+    <div class="action-group">
+     <button class="action" data-mc-act="approve" data-mc-id="${escapeHtml(c.id)}">Approve</button>
+     <button class="action danger" data-mc-act="reject" data-mc-id="${escapeHtml(c.id)}">Reject</button>
+    </div>
+   </td>
+  </tr>`).join('');
+
   body.querySelectorAll('[data-mc-act]').forEach(btn => {
    btn.addEventListener('click', async () => {
-    const id = btn.dataset.mcId, act = btn.dataset.mcAct;
+    const id = btn.dataset.mcId;
+    const act = btn.dataset.mcAct;
+
     let reason = '';
+
     if(act === 'reject'){
-     reason = await promptReasonDialog('Reject Mission Claim', `Reject claim ${id}?`, 'Rejection Reason (Required)');
+     reason = await promptReasonDialog(
+      'Reject Mission Claim',
+      `Reject claim ${id}?`,
+      'Rejection Reason (Required)'
+     );
+
      if(reason === null) return;
+     if(!reason.trim()){
+      showToast('Rejection reason is required.', 'err');
+      return;
+     }
     }else{
-     const ok = await confirmDialog('Approve Mission Claim', `Approve claim ${id} and credit reward server-side?`, 'Approve', false);
+     const ok = await confirmDialog(
+      'Approve Mission Claim',
+      `Approve claim ${id} and credit reward server-side?`,
+      'Approve',
+      false
+     );
+
      if(!ok) return;
     }
+
+    btn.disabled = true;
+
     try{
-     await apiFetch(`/api/admin/missions/claims/${encodeURIComponent(id)}/action`, {method:'POST', body:{action:act, reason:reason||undefined}});
-     showToast(`Claim ${id} ${act}d.`, 'ok'); loadMissionClaims();
-    }catch(err){ showToast(`Failed: ${err.message}`, 'err'); }
+     await apiFetch(
+      `/api/admin/mission-claims/${encodeURIComponent(id)}`,
+      {
+       method: 'PATCH',
+       body: {
+        status: act === 'approve' ? 'approved' : 'rejected'
+       }
+      }
+     );
+
+     showToast(`Claim ${id} ${act === 'approve' ? 'approved' : 'rejected'}.`, 'ok');
+     await loadMissionClaims();
+
+    }catch(err){
+     showToast(`Failed: ${err.message}`, 'err');
+     btn.disabled = false;
+    }
    });
   });
- }catch(err){ body.innerHTML = `<tr><td colspan="8" class="empty">Unable to load claims: ${escapeHtml(err.message)}</td></tr>`; }
+
+ }catch(err){
+  body.innerHTML = `<tr><td colspan="8" class="empty">Unable to load claims: ${escapeHtml(err.message)}</td></tr>`;
+ }
 }
+
 document.getElementById('missionTypeFilter').addEventListener('change', loadMissions);
 document.getElementById('reloadMissionsBtn').addEventListener('click', loadMissions);
 document.getElementById('reloadMissionClaimsBtn').addEventListener('click', loadMissionClaims);
