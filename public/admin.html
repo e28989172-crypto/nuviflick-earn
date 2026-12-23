@@ -1540,49 +1540,68 @@ function renderOverviewChart(series){
   return `<div class="chart-col"><span class="chart-val">${fmtNum(v)}</span><div class="chart-bar" style="height:${pct}%"></div><span class="chart-lbl">${escapeHtml(d.label || d.date || '')}</span></div>`;
  }).join('')}</div>`;
 }
+
 async function loadOverview(){
  try{
-  const data = await apiFetch(`/api/admin/overview?period=${encodeURIComponent(state.ovPeriod)}`);
+  const data = await apiFetch('/api/admin/overview');
   const s = data.stats || data;
-  document.getElementById('ovTotalUsers').textContent = fmtNum(s.total_users);
-  document.getElementById('ovActiveBanned').textContent = `${fmtNum(s.active_users)} / ${fmtNum(s.banned_users)}`;
-  document.getElementById('ovNewUsers').textContent = fmtNum(s.new_users_today);
-  document.getElementById('ovCoins').textContent = `${fmtNum(s.coins_earned)} / ${fmtNum(s.coins_redeemed)}`;
-  document.getElementById('ovPendingClaims').textContent = fmtNum(s.pending_claims ?? 0);
-  document.getElementById('ovPendingWd').textContent = fmtNum(s.pending_withdrawals);
-  document.getElementById('ovPaidWd').textContent = fmtNum(s.paid_withdrawals);
-  document.getElementById('ovReferrals').textContent = fmtNum(s.total_referrals);
-  document.getElementById('ovAdStats').textContent = fmtNum(s.rewarded_ad_completions);
+
+  document.getElementById('ovTotalUsers').textContent =
+   fmtNum(s.users);
+
+  document.getElementById('ovActiveBanned').textContent =
+   `${fmtNum(s.activeUsers)} / ${fmtNum(s.bannedUsers)}`;
+
+  document.getElementById('ovNewUsers').textContent =
+   fmtNum(s.todaySignups);
+
+  document.getElementById('ovCoins').textContent =
+   `${fmtNum(s.todayCoinsIssued)} / —`;
+
+  document.getElementById('ovPendingClaims').textContent =
+   fmtNum(s.pendingMissionClaims);
+
+  document.getElementById('ovPendingWd').textContent =
+   fmtNum(s.pendingWithdrawals);
+
+  document.getElementById('ovPaidWd').textContent =
+   s.totalPaidInr == null ? '—' : `₹${fmtNum(s.totalPaidInr)}`;
+
+  document.getElementById('ovReferrals').textContent = '—';
+  document.getElementById('ovAdStats').textContent = '—';
 
   const wdBadge = document.getElementById('navPendingWithdrawals');
-  if(Number(s.pending_withdrawals) > 0){ wdBadge.textContent = s.pending_withdrawals; wdBadge.style.display = 'inline-block'; }
-  else wdBadge.style.display = 'none';
-  const clBadge = document.getElementById('navPendingClaims');
-  if(Number(s.pending_claims) > 0){ clBadge.textContent = s.pending_claims; clBadge.style.display = 'inline-block'; }
-  else clBadge.style.display = 'none';
+  if(Number(s.pendingWithdrawals) > 0){
+   wdBadge.textContent = s.pendingWithdrawals;
+   wdBadge.style.display = 'inline-block';
+  }else{
+   wdBadge.style.display = 'none';
+  }
 
-  renderOverviewChart(data.chart || data.series || []);
-  const alerts = data.alerts || [];
-  document.getElementById('ovAlertsBox').innerHTML = alerts.length
-   ? alerts.map(a => `<div class="notice" style="margin-bottom:8px">${escapeHtml(a.message || a)}</div>`).join('')
-   : '';
-  const acts = data.recent_activity || [];
-  document.getElementById('ovActivityList').innerHTML = acts.length
-   ? acts.map(a => `<div class="activity"><span class="dot"></span><div>${escapeHtml(a.title || a.action)}<small>${escapeHtml(a.detail || '')} · ${escapeHtml(fmtTime(a.created_at))}</small></div></div>`).join('')
-   : '<div class="empty">No recent activity returned by backend.</div>';
-  document.getElementById('ovActivityBadge').textContent = 'Synced';
+  const clBadge = document.getElementById('navPendingClaims');
+  if(Number(s.pendingMissionClaims) > 0){
+   clBadge.textContent = s.pendingMissionClaims;
+   clBadge.style.display = 'inline-block';
+  }else{
+   clBadge.style.display = 'none';
+  }
+
+  renderOverviewChart([]);
+  document.getElementById('ovAlertsBox').innerHTML = '';
+
+  document.getElementById('ovActivityList').innerHTML =
+   '<div class="empty">Backend activity endpoint data is not available yet.</div>';
+
+  document.getElementById('ovActivityBadge').textContent = 'API Synced';
   document.getElementById('ovActivityBadge').className = 'status approved';
+
  }catch(err){
   document.getElementById('ovActivityBadge').textContent = 'API Pending / Auth';
   document.getElementById('ovActivityBadge').className = 'status pending';
   document.getElementById('ovTotalUsersNote').textContent = err.message;
  }
 }
-document.getElementById('refreshOverviewBtn').addEventListener('click', loadOverview);
-document.querySelectorAll('[data-chart-period]').forEach(btn => {
- btn.addEventListener('click', () => { state.ovPeriod = btn.dataset.chartPeriod; loadOverview(); });
-});
-
+ 
 // === 2. USERS ===
 async function loadUsers(){
  const body = document.getElementById('usersTableBody');
