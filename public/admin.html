@@ -1100,12 +1100,12 @@ function resolveApiBase(){
 }
 let API_BASE = resolveApiBase();
 let PUBLIC_SETTINGS_URL = `${API_BASE}/api/public-settings`;
-let ADMIN_THEME_URL = `${API_BASE}/api/admin/theme`;
+let ADMIN_THEME_URL = `${API_BASE}/api/admin/settings`;
 function setApiBase(next){
  const clean = (next || '').trim().replace(/\/+$/, '') || window.location.origin;
  API_BASE = clean;
  PUBLIC_SETTINGS_URL = `${API_BASE}/api/public-settings`;
- ADMIN_THEME_URL = `${API_BASE}/api/admin/theme`;
+ ADMIN_THEME_URL = `${API_BASE}/api/admin/settings`;
  try{
   if(clean === window.location.origin) localStorage.removeItem('nuviflick_api_base');
   else localStorage.setItem('nuviflick_api_base', clean);
