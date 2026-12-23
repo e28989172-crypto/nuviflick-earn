@@ -3510,20 +3510,58 @@ if (p === "/api/admin/health" && m === "GET") {
     }
 
     if (p === "/api/admin/users" && m === "GET") {
-      const q = clean(u.searchParams.get("q"), 100);
-      const status = clean(u.searchParams.get("status"), 20);
-      const r = await db
-        .prepare(
-          `SELECT id,name,email,coins,status,referral_code,created_at,last_login
-           FROM users
-           WHERE (?='' OR lower(email) LIKE ? OR lower(name) LIKE ? OR CAST(id AS TEXT)=?)
-             AND (?='' OR status=?)
-           ORDER BY id DESC LIMIT 200`
-        )
-        .bind(q, `%${q.toLowerCase()}%`, `%${q.toLowerCase()}%`, q, status, status)
-        .all();
-      return ok({ users: r.results || [] });
-    }
+  const q = clean(u.searchParams.get("q"), 100);
+  const status = clean(u.searchParams.get("status"), 20);
+
+  const page = Math.max(
+    1,
+    Math.min(100000, Number(u.searchParams.get("page")) || 1)
+  );
+
+  const pageSize = 50;
+  const offset = (page - 1) * pageSize;
+
+  const where = `
+    FROM users
+    WHERE (?='' OR lower(email) LIKE ? OR lower(name) LIKE ? OR CAST(id AS TEXT)=?)
+      AND (?='' OR status=?)
+  `;
+
+  const search = q.toLowerCase();
+  const params = [
+    q,
+    `%${search}%`,
+    `%${search}%`,
+    q,
+    status,
+    status
+  ];
+
+  const [countResult, usersResult] = await Promise.all([
+    db.prepare(`SELECT COUNT(*) AS total ${where}`)
+      .bind(...params)
+      .first(),
+
+    db.prepare(`
+      SELECT id,name,email,coins,status,referral_code,created_at,last_login
+      ${where}
+      ORDER BY id DESC
+      LIMIT ? OFFSET ?
+    `)
+      .bind(...params, pageSize, offset)
+      .all()
+  ]);
+
+  const total = Number(countResult?.total || 0);
+
+  return ok({
+    users: usersResult.results || [],
+    total,
+    page,
+    pageSize,
+    totalPages: Math.ceil(total / pageSize)
+  });
+}
 
     const userEdit = p.match(/^\/api\/admin\/users\/(\d+)$/);
     if (userEdit && ["PATCH", "POST"].includes(m)) {
