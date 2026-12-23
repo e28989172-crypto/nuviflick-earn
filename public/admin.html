@@ -1095,7 +1095,6 @@ function resolveApiBase(){
  return raw.replace(/\/+$/, '');
 }
 let API_BASE = resolveApiBase();
-API_BASE = 'https://nuviflick-api.e28989172.workers.dev';
 let PUBLIC_SETTINGS_URL = `${API_BASE}/api/public-settings`;
 let ADMIN_THEME_URL = `${API_BASE}/api/admin/theme`;
 function setApiBase(next){
