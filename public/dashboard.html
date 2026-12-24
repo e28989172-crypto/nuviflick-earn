@@ -1,119 +1,800 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090713">
-<meta name="description" content="NUVIFLICK EARN user dashboard — wallet, missions, spin wheel, Telegram verification, short links and withdrawals.">
+<meta name="description" content="NUVIFLICK EARN user dashboard — missions, spin wheel, Telegram verification, short links and withdrawals.">
 <title>NUVIFLICK EARN — Dashboard</title>
+
 <style>
-:root{--bg:#090713;--panel:#151126;--panel2:#1c1732;--line:#30264c;--text:#f5f1ff;--muted:#a99fbd;--purple:#9b5cff;--pink:#ec62c5;--cyan:#54d8e8;--green:#55d6a2;--red:#ff7188;--gold:#f5c76b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#24133d 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:#cba8ff}.hidden{display:none!important}
-.top{position:sticky;top:0;z-index:5;background:#0b0815ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topin{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 5px 25px #9b5cff55}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.8px;font-weight:700}
-.topright{display:flex;align-items:center;gap:10px}.userpill{font-size:12px;color:var(--muted);max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.btn{border:0;border-radius:12px;padding:10px 15px;font-weight:800;color:white;background:linear-gradient(100deg,var(--purple),var(--pink));box-shadow:0 6px 20px #9b5cff2b}
-.btn.secondary{background:#27203b;border:1px solid var(--line);box-shadow:none;color:#e9e1ff}.btn.danger{background:#4b1f35;border:1px solid #7a3554;box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}
-.wrap{max-width:1200px;margin:28px auto;padding:0 20px 50px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}
-.side{align-self:start;position:sticky;top:82px;background:#100d1d;border:1px solid var(--line);border-radius:18px;padding:12px}
-.navbtn{display:flex;width:100%;text-align:left;align-items:center;gap:10px;background:transparent;border:0;color:var(--muted);padding:11px 12px;border-radius:11px;margin:2px 0;font-weight:700}
-.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#6d3ca833,#e35db322);color:white}.navbtn span{width:23px;text-align:center}.main{min-width:0}
-.welcome{padding:24px;border:1px solid #49356c;border-radius:20px;background:linear-gradient(115deg,#281648,#17112b 58%,#18243a);margin-bottom:18px}
-.welcome h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}.welcome p{color:#c6badb;margin:0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
-.card{background:linear-gradient(145deg,#19142a,#110e1d);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
-.statlabel{color:var(--muted);font-size:12px;font-weight:700}.statvalue{font-size:27px;font-weight:900;margin:5px 0 0;overflow-wrap:anywhere}.statnote{color:var(--cyan);font-size:12px}
-.section{display:none}.section.active{display:block}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}.sectionhead h2{margin:0;font-size:22px}
-.paneltitle{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px}
-.progress{height:9px;border-radius:20px;background:#302842;overflow:hidden;margin:9px 0 17px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px}
-label{display:block;color:#c9bfd9;font-size:12px;font-weight:700;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:12px 13px;background:#0d0a17;border:1px solid #3a3051;border-radius:11px;color:white;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff20}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #302842;vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-.status{display:inline-block;padding:4px 8px;border-radius:30px;background:#33294a;color:#d7caff;font-size:11px;font-weight:800}.status.approved,.status.paid,.status.active,.status.member{background:#153d32;color:#78e8bd}.status.rejected,.status.disabled,.status.left,.status.banned{background:#4a2032;color:#ff9db0}.status.pending,.status.not_checked{background:#493b1c;color:#ffdc87}
-.item{padding:15px;border:1px solid var(--line);border-radius:14px;background:#100d1d;margin:10px 0}.item h3{margin:0 0 4px;font-size:15px}.item p{margin:5px 0;color:var(--muted);font-size:13px}
-.notice{padding:13px;border:1px solid #59477b;background:#241a38;border-radius:12px;color:#d8c9f1;font-size:13px;margin:12px 0}
-.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #44385c;border-radius:13px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:#211a32;border:1px solid #5b477e;padding:12px 18px;border-radius:12px;box-shadow:0 8px 35px #0008;max-width:90vw}
-.guest{max-width:620px;margin:12vh auto;padding:28px 22px;text-align:center;background:#151126;border:1px solid var(--line);border-radius:22px}
-.guest h1{font-size:30px;margin:8px 0}.guest p{color:var(--muted)}
-.wheel{width:190px;height:190px;max-width:60vw;max-height:60vw;margin:15px auto;border-radius:50%;border:8px solid #3c2a5c;background:conic-gradient(#8c55e8 0 45deg,#30234d 45deg 90deg,#d65db7 90deg 135deg,#30234d 135deg 180deg,#8c55e8 180deg 225deg,#30234d 225deg 270deg,#d65db7 270deg 315deg,#30234d 315deg 360deg);display:grid;place-items:center;transition:transform 1.4s cubic-bezier(.12,.72,.15,1);box-shadow:0 0 35px #9b5cff35}
-.wheel span{background:#100d1d;border:3px solid #e5c4ff;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;font-weight:900}
-.mobilebar{display:none}
-@media(max-width:850px){.wrap{grid-template-columns:1fr;margin-top:15px}.side{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.navbtn{white-space:nowrap;width:auto;padding:10px}.navbtn span{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.userpill{display:none}}
-@media(max-width:480px){.topin{padding:11px 13px}.wrap{padding:0 12px 35px}.welcome{padding:19px}.grid{gap:9px}.card{padding:13px}.statvalue{font-size:23px}.btn{padding:10px 12px}.navbtn{font-size:12px}}
+:root{
+  --bg:#090713;
+  --panel:#151126;
+  --panel2:#1c1732;
+  --line:#30264c;
+  --text:#f5f1ff;
+  --muted:#a99fbd;
+  --purple:#9b5cff;
+  --pink:#ec62c5;
+  --cyan:#54d8e8;
+  --green:#55d6a2;
+  --red:#ff7188;
+  --gold:#f5c76b;
+  --top-height:68px;
+}
 
-/* ===== PREMIUM DASHBOARD LAYER · ADMIN PUBLISHED THEMES ===== */
-html{min-height:100%;background:#07070b}
-body{--bg:#090713;--panel:#151126;--panel2:#1c1732;--line:#30264c;--text:#f5f1ff;--muted:#a99fbd;--accent:#9b5cff;--accent2:#ec62c5;--glow:rgba(155,92,255,.24);background:radial-gradient(ellipse at 12% -8%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 42%),radial-gradient(ellipse at 100% 20%,color-mix(in srgb,var(--accent2) 10%,transparent),transparent 34%),var(--bg);color:var(--text);min-height:100vh;visibility:hidden;opacity:0;transition:opacity .22s ease}
+*{box-sizing:border-box}
+html{
+  min-height:100%;
+  scroll-behavior:smooth;
+  scroll-padding-top:145px;
+  background:#07070b;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:radial-gradient(circle at 15% 0%,#24133d 0,transparent 34%),var(--bg);
+  color:var(--text);
+  font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity .22s ease;
+}
 html.theme-ready body{visibility:visible;opacity:1}
-body[data-theme="gold"]{--bg:#090909;--panel:#15130e;--panel2:#211b10;--line:#4b3b1b;--text:#fff8e8;--muted:#b9aa8a;--accent:#d9ad45;--accent2:#f3d47c;--glow:rgba(217,173,69,.25)}
-body[data-theme="royal-purple"]{--bg:#090713;--panel:#151126;--panel2:#211638;--line:#493366;--text:#f7efff;--muted:#b7a5ce;--accent:#9b5cff;--accent2:#e36bd0;--glow:rgba(155,92,255,.28)}
-body[data-theme="rain"]{--bg:#07111b;--panel:#0d1b29;--panel2:#13283a;--line:#23465d;--text:#e8f7ff;--muted:#9bb8c9;--accent:#39b8e8;--accent2:#7ce0ef;--glow:rgba(57,184,232,.24)}
-body[data-theme="snow"]{--bg:#091522;--panel:#112234;--panel2:#183047;--line:#31536b;--text:#f1f9ff;--muted:#b1c8d9;--accent:#75cfff;--accent2:#d5f3ff;--glow:rgba(117,207,255,.24)}
-body[data-theme="fire"]{--bg:#160906;--panel:#24110c;--panel2:#35180e;--line:#67321c;--text:#fff2e8;--muted:#d1a18a;--accent:#ff713b;--accent2:#ffc04d;--glow:rgba(255,113,59,.25)}
-body[data-theme="pure-black"]{--bg:#030303;--panel:#0d0d0d;--panel2:#171717;--line:#303030;--text:#f5f5f5;--muted:#a5a5a5;--accent:#d8d8d8;--accent2:#8b8b8b;--glow:rgba(255,255,255,.12)}
-body[data-theme="cyber-neon"]{--bg:#050812;--panel:#0d1224;--panel2:#141d34;--line:#293b65;--text:#e9fbff;--muted:#9ab5c8;--accent:#00e5ff;--accent2:#fa42d5;--glow:rgba(0,229,255,.24)}
-.top{background:color-mix(in srgb,var(--bg) 86%,transparent);border-color:var(--line)}
-.logo{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 7px 28px var(--glow)}
-.btn{background:linear-gradient(110deg,var(--accent),var(--accent2));box-shadow:0 7px 24px var(--glow)}
-.btn.secondary{background:var(--panel2);border-color:var(--line);color:var(--text)}
-.wrap{max-width:1380px;grid-template-columns:248px minmax(0,1fr);gap:24px;margin-top:25px}
-.side{background:color-mix(in srgb,var(--panel) 92%,transparent);border-color:var(--line);box-shadow:0 18px 55px #0002}
-.navbtn{color:var(--muted);transition:background .18s ease,color .18s ease,transform .18s ease}
-.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 14%,transparent));color:var(--text)}
-.welcome{position:relative;overflow:hidden;border-color:var(--line);background:radial-gradient(circle at 90% 15%,var(--glow),transparent 35%),linear-gradient(120deg,var(--panel2),var(--panel));box-shadow:0 18px 50px #0002}
-.welcome:after{content:"✦";position:absolute;right:28px;top:5px;font-size:100px;line-height:1;color:var(--accent);opacity:.09;pointer-events:none}
-.card{background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,white 4%),var(--panel));border-color:var(--line);box-shadow:0 12px 35px #0002;transition:transform .2s ease,border-color .2s ease}
-.card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-1px)}
-.statvalue{letter-spacing:-.8px}.statnote{color:var(--accent2)}
-.progress{background:color-mix(in srgb,var(--panel2) 85%,black)}.progress i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
-input,select,textarea{background:color-mix(in srgb,var(--bg) 82%,var(--panel));border-color:var(--line);color:var(--text)}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
-.item{background:color-mix(in srgb,var(--panel) 88%,var(--bg));border-color:var(--line)}
-.notice{background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-color:color-mix(in srgb,var(--accent) 38%,var(--line));color:var(--text)}
-.wheel{position:relative;overflow:hidden;width:clamp(220px,34vw,310px);height:clamp(220px,34vw,310px);max-width:78vw;max-height:78vw;margin:22px auto;border:10px solid color-mix(in srgb,var(--accent) 48%,var(--panel2));background:conic-gradient(var(--accent) 0 45deg,var(--panel2) 45deg 90deg,var(--accent2) 90deg 135deg,var(--panel2) 135deg 180deg,var(--accent) 180deg 225deg,var(--panel2) 225deg 270deg,var(--accent2) 270deg 315deg,var(--panel2) 315deg 360deg);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),0 0 48px var(--glow),inset 0 0 22px #0008;transition:transform 5.2s cubic-bezier(.08,.78,.12,1)}
-.wheel:before{content:"";position:absolute;z-index:3;top:-18px;left:50%;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:0;border-bottom:28px solid var(--accent2);filter:drop-shadow(0 3px 4px #0008)}
-.wheel span.wheel-center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--panel2),var(--bg));border:4px solid var(--accent2);border-radius:50%;width:76px;height:76px;display:grid;place-items:center;font-weight:1000;letter-spacing:1px;color:var(--text);box-shadow:0 0 22px var(--glow)}
-.wheel-label{position:absolute;left:50%;top:50%;width:76px;margin-left:-38px;margin-top:-9px;text-align:center;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none;white-space:nowrap}
-.live-indicator{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:99px;color:var(--accent2);font-size:10px;font-weight:900;letter-spacing:.8px}
-.live-indicator:before{content:"";width:7px;height:7px;border-radius:50%;background:#42e39b;box-shadow:0 0 10px #42e39b;animation:livePulse 1.8s infinite}
-@keyframes livePulse{50%{opacity:.35;transform:scale(.75)}}
-body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px);background-size:54px 54px;animation:ambientDrift 18s linear infinite}
-body[data-effect="snow"]:after{opacity:var(--effect-opacity,.18);background-size:48px 48px,80px 80px; background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#bdeaff 1px,transparent 2px)}
-body[data-effect="rain"]:after{opacity:var(--effect-opacity,.18);background-image:repeating-linear-gradient(105deg,transparent 0 18px,color-mix(in srgb,var(--accent) 42%,transparent) 19px,transparent 20px 42px);background-size:100% 100%;animation:rainFall .7s linear infinite}
-body[data-effect="fire"]:after{opacity:var(--effect-opacity,.15);background-image:radial-gradient(ellipse at 20% 100%,#ff6a2730,transparent 40%),radial-gradient(ellipse at 80% 100%,#ffc04d25,transparent 38%);animation:fireGlow 3s ease-in-out infinite alternate}
-body[data-effect="cyber"]:after{opacity:var(--effect-opacity,.13);background-image:linear-gradient(color-mix(in srgb,var(--accent) 28%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent2) 25%,transparent) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
-body[data-effect="gold"]:after{opacity:var(--effect-opacity,.16);background-image:radial-gradient(circle,#f5d37b 1px,transparent 2px),radial-gradient(circle,#fff2b3 1px,transparent 2px);background-size:70px 70px,110px 110px}
-body[data-intensity="subtle"]{--effect-opacity:.09}body[data-intensity="medium"]{--effect-opacity:.17}body[data-intensity="high"]{--effect-opacity:.27}
-.top,.wrap,.guest,#toast{position:relative;z-index:1}.top{position:sticky}
-@keyframes ambientDrift{to{background-position:0 54px,0 0}}@keyframes rainFall{to{background-position:0 100vh}}@keyframes fireGlow{to{filter:brightness(1.35)}}
-@media(max-width:850px){.wrap{grid-template-columns:1fr;gap:14px}.side{position:sticky;top:67px;z-index:4;display:flex;overflow-x:auto;scrollbar-width:none;box-shadow:0 8px 24px #0003}.side::-webkit-scrollbar{display:none}.navbtn{flex:0 0 auto}.navbtn span{display:inline}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.wrap{padding:0 12px 30px}.topin{padding:10px 13px}.brand{font-size:13px}.brand small{font-size:8px}.live-indicator{font-size:9px;padding:5px 8px}.welcome{padding:20px}.grid{gap:9px}.card{padding:14px}.navbtn{font-size:11px;padding:9px 10px}.navbtn span{width:auto}.sectionhead h2{font-size:19px}.wheel-label{font-size:8px}}
 
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:#cba8ff}
+.hidden{display:none!important}
+
+/* TOP HEADER */
+.top{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#0b0815ed;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topin{
+  max-width:1200px;
+  min-height:var(--top-height);
+  margin:auto;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  letter-spacing:.4px;
+}
+.logo{
+  width:38px;
+  height:38px;
+  flex-shrink:0;
+  border-radius:13px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:20px;
+  box-shadow:0 5px 25px #9b5cff55;
+}
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.8px;
+  font-weight:700;
+}
+.topright{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.userpill{
+  font-size:12px;
+  color:var(--muted);
+  max-width:230px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:10px 15px;
+  font-weight:800;
+  color:white;
+  background:linear-gradient(100deg,var(--purple),var(--pink));
+  box-shadow:0 6px 20px #9b5cff2b;
+  transition:transform .18s ease,opacity .18s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn.secondary{
+  background:#27203b;
+  border:1px solid var(--line);
+  box-shadow:none;
+  color:#e9e1ff;
+}
+.btn.danger{
+  background:#4b1f35;
+  border:1px solid #7a3554;
+  box-shadow:none;
+}
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+/* MAIN LAYOUT */
+.wrap{
+  max-width:1380px;
+  margin:25px auto;
+  padding:0 20px 50px;
+  display:grid;
+  grid-template-columns:248px minmax(0,1fr);
+  gap:24px;
+  overflow:visible;
+}
+.side{
+  align-self:start;
+  position:sticky;
+  top:calc(var(--top-height) + 14px);
+  z-index:20;
+  max-height:calc(100vh - var(--top-height) - 25px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  background:rgba(21,17,38,.94);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px;
+  box-shadow:0 18px 55px #0002;
+}
+.navbtn{
+  display:flex;
+  width:100%;
+  text-align:left;
+  align-items:center;
+  gap:10px;
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  padding:11px 12px;
+  border-radius:11px;
+  margin:2px 0;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background .18s ease,color .18s ease;
+}
+.navbtn.active,.navbtn:hover{
+  background:linear-gradient(100deg,#6d3ca833,#e35db322);
+  color:white;
+}
+.navbtn span{
+  width:23px;
+  flex-shrink:0;
+  text-align:center;
+}
+.main{min-width:0}
+
+/* WELCOME */
+.welcome{
+  position:relative;
+  overflow:hidden;
+  padding:24px;
+  border:1px solid #49356c;
+  border-radius:20px;
+  background:linear-gradient(115deg,#281648,#17112b 58%,#18243a);
+  margin-bottom:18px;
+}
+.welcome h1{
+  font-size:clamp(25px,4vw,36px);
+  margin:0 0 5px;
+}
+.welcome p{color:#c6badb;margin:0}
+.welcome:after{
+  content:"✦";
+  position:absolute;
+  right:28px;
+  top:5px;
+  font-size:100px;
+  line-height:1;
+  color:var(--purple);
+  opacity:.09;
+  pointer-events:none;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:18px;
+}
+.card{
+  background:linear-gradient(145deg,#19142a,#110e1d);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:17px;
+  min-width:0;
+  box-shadow:0 12px 35px #0002;
+  transition:border-color .2s ease;
+}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.statlabel{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+.statvalue{
+  font-size:27px;
+  font-weight:900;
+  margin:5px 0 0;
+  overflow-wrap:anywhere;
+  letter-spacing:-.8px;
+}
+.statnote{color:var(--cyan);font-size:12px}
+
+/* SECTIONS */
+.section{display:none}
+.section.active{display:block}
+.sectionhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:0 0 14px;
+}
+.sectionhead h2{margin:0;font-size:22px}
+.paneltitle{font-size:16px;margin:0 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* FORMS */
+label{
+  display:block;
+  color:#c9bfd9;
+  font-size:12px;
+  font-weight:700;
+  margin:12px 0 6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px 13px;
+  background:#0d0a17;
+  border:1px solid #3a3051;
+  border-radius:11px;
+  color:white;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px #9b5cff20;
+}
+.row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.row>*{flex:1;min-width:0}
+
+/* TABLES */
+.tablewrap{overflow:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:540px;
+  font-size:13px;
+}
+th,td{
+  text-align:left;
+  padding:11px 9px;
+  border-bottom:1px solid #302842;
+  vertical-align:top;
+}
+th{
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+.status{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:30px;
+  background:#33294a;
+  color:#d7caff;
+  font-size:11px;
+  font-weight:800;
+}
+.status.approved,.status.paid,.status.active,.status.member{
+  background:#153d32;color:#78e8bd;
+}
+.status.rejected,.status.disabled,.status.left,.status.banned{
+  background:#4a2032;color:#ff9db0;
+}
+.status.pending,.status.not_checked{
+  background:#493b1c;color:#ffdc87;
+}
+
+/* ITEMS / NOTICES */
+.item{
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#100d1d;
+  margin:10px 0;
+}
+.item h3{margin:0 0 4px;font-size:15px}
+.item p{margin:5px 0;color:var(--muted);font-size:13px}
+.notice{
+  padding:13px;
+  border:1px solid #59477b;
+  background:#241a38;
+  border-radius:12px;
+  color:#d8c9f1;
+  font-size:13px;
+  margin:12px 0;
+}
+.empty{
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed #44385c;
+  border-radius:13px;
+}
+.progress{
+  height:9px;
+  border-radius:20px;
+  background:#302842;
+  overflow:hidden;
+  margin:9px 0 17px;
+}
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  border-radius:20px;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2000;
+  background:#211a32;
+  border:1px solid #5b477e;
+  padding:12px 18px;
+  border-radius:12px;
+  box-shadow:0 8px 35px #0008;
+  max-width:90vw;
+}
+
+/* GUEST */
+.guest{
+  max-width:620px;
+  margin:12vh auto;
+  padding:28px 22px;
+  text-align:center;
+  background:#151126;
+  border:1px solid var(--line);
+  border-radius:22px;
+}
+.guest h1{font-size:30px;margin:8px 0}
+.guest p{color:var(--muted)}
+
+/* SPIN WHEEL */
+.wheel-stage{
+  position:relative;
+  width:clamp(220px,34vw,310px);
+  height:clamp(220px,34vw,310px);
+  max-width:78vw;
+  max-height:78vw;
+  margin:28px auto;
+}
+.wheel-pointer{
+  position:absolute;
+  z-index:10;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:15px solid transparent;
+  border-right:15px solid transparent;
+  border-top:0;
+  border-bottom:30px solid var(--accent2);
+  filter:drop-shadow(0 3px 5px #0009);
+  pointer-events:none;
+}
+.wheel{
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  height:100%;
+  margin:0;
+  border-radius:50%;
+  border:10px solid color-mix(in srgb,var(--accent) 48%,var(--panel2));
+  background:conic-gradient(
+    var(--accent) 0 45deg,
+    var(--panel2) 45deg 90deg,
+    var(--accent2) 90deg 135deg,
+    var(--panel2) 135deg 180deg,
+    var(--accent) 180deg 225deg,
+    var(--panel2) 225deg 270deg,
+    var(--accent2) 270deg 315deg,
+    var(--panel2) 315deg 360deg
+  );
+  box-shadow:
+    0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),
+    0 0 48px var(--glow),
+    inset 0 0 22px #0008;
+  transition:transform 5.2s cubic-bezier(.08,.78,.12,1);
+  will-change:transform;
+}
+.wheel:before{content:none!important}
+.wheel-center{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--panel2),var(--bg));
+  border:4px solid var(--accent2);
+  border-radius:50%;
+  width:76px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  font-weight:1000;
+  letter-spacing:1px;
+  color:var(--text);
+  box-shadow:0 0 22px var(--glow);
+}
+.wheel-label{
+  position:absolute;
+  z-index:2;
+  left:50%;
+  top:50%;
+  width:76px;
+  margin-left:-38px;
+  margin-top:-9px;
+  text-align:center;
+  font-size:10px;
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 1px 4px #000,0 0 5px #000;
+  pointer-events:none;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* LIVE */
+.live-indicator{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 10px;
+  border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
+  border-radius:99px;
+  color:var(--accent2);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.8px;
+}
+.live-indicator:before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#42e39b;
+  box-shadow:0 0 10px #42e39b;
+  animation:livePulse 1.8s infinite;
+}
+@keyframes livePulse{
+  50%{opacity:.35;transform:scale(.75)}
+}
+
+/* ADMIN PUBLISHED THEMES */
+body{
+  --bg:#090713;
+  --panel:#151126;
+  --panel2:#1c1732;
+  --line:#30264c;
+  --text:#f5f1ff;
+  --muted:#a99fbd;
+  --accent:#9b5cff;
+  --accent2:#ec62c5;
+  --glow:rgba(155,92,255,.24);
+  background:
+    radial-gradient(ellipse at 12% -8%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 42%),
+    radial-gradient(ellipse at 100% 20%,color-mix(in srgb,var(--accent2) 10%,transparent),transparent 34%),
+    var(--bg);
+}
+body[data-theme="gold"]{
+  --bg:#090909;--panel:#15130e;--panel2:#211b10;
+  --line:#4b3b1b;--text:#fff8e8;--muted:#b9aa8a;
+  --accent:#d9ad45;--accent2:#f3d47c;
+  --glow:rgba(217,173,69,.25);
+}
+body[data-theme="royal-purple"]{
+  --bg:#090713;--panel:#151126;--panel2:#211638;
+  --line:#493366;--text:#f7efff;--muted:#b7a5ce;
+  --accent:#9b5cff;--accent2:#e36bd0;
+  --glow:rgba(155,92,255,.28);
+}
+body[data-theme="rain"]{
+  --bg:#07111b;--panel:#0d1b29;--panel2:#13283a;
+  --line:#23465d;--text:#e8f7ff;--muted:#9bb8c9;
+  --accent:#39b8e8;--accent2:#7ce0ef;
+  --glow:rgba(57,184,232,.24);
+}
+body[data-theme="snow"]{
+  --bg:#091522;--panel:#112234;--panel2:#183047;
+  --line:#31536b;--text:#f1f9ff;--muted:#b1c8d9;
+  --accent:#75cfff;--accent2:#d5f3ff;
+  --glow:rgba(117,207,255,.24);
+}
+body[data-theme="fire"]{
+  --bg:#160906;--panel:#24110c;--panel2:#35180e;
+  --line:#67321c;--text:#fff2e8;--muted:#d1a18a;
+  --accent:#ff713b;--accent2:#ffc04d;
+  --glow:rgba(255,113,59,.25);
+}
+body[data-theme="pure-black"]{
+  --bg:#030303;--panel:#0d0d0d;--panel2:#171717;
+  --line:#303030;--text:#f5f5f5;--muted:#a5a5a5;
+  --accent:#d8d8d8;--accent2:#8b8b8b;
+  --glow:rgba(255,255,255,.12);
+}
+body[data-theme="cyber-neon"]{
+  --bg:#050812;--panel:#0d1224;--panel2:#141d34;
+  --line:#293b65;--text:#e9fbff;--muted:#9ab5c8;
+  --accent:#00e5ff;--accent2:#fa42d5;
+  --glow:rgba(0,229,255,.24);
+}
+.top{
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  border-color:var(--line);
+}
+.logo{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 7px 28px var(--glow);
+}
+.btn{
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  box-shadow:0 7px 24px var(--glow);
+}
+.btn.secondary{
+  background:var(--panel2);
+  border-color:var(--line);
+  color:var(--text);
+}
+.side{
+  background:color-mix(in srgb,var(--panel) 92%,transparent);
+  border-color:var(--line);
+}
+.navbtn{color:var(--muted)}
+.navbtn.active,.navbtn:hover{
+  background:linear-gradient(
+    100deg,
+    color-mix(in srgb,var(--accent) 22%,transparent),
+    color-mix(in srgb,var(--accent2) 14%,transparent)
+  );
+  color:var(--text);
+}
+.card{
+  background:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--panel) 96%,white 4%),
+    var(--panel)
+  );
+  border-color:var(--line);
+}
+.progress{background:color-mix(in srgb,var(--panel2) 85%,black)}
+.progress i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+input,select,textarea{
+  background:color-mix(in srgb,var(--bg) 82%,var(--panel));
+  border-color:var(--line);
+  color:var(--text);
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--glow);
+}
+.item{
+  background:color-mix(in srgb,var(--panel) 88%,var(--bg));
+  border-color:var(--line);
+}
+.notice{
+  background:color-mix(in srgb,var(--accent) 9%,var(--panel));
+  border-color:color-mix(in srgb,var(--accent) 38%,var(--line));
+  color:var(--text);
+}
+
+/* EFFECTS */
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:0;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1.8px);
+  background-size:54px 54px;
+  animation:ambientDrift 18s linear infinite;
+}
+body[data-effect="snow"]:after{
+  opacity:var(--effect-opacity,.18);
+  background-size:48px 48px,80px 80px;
+  background-image:
+    radial-gradient(circle,#fff 1px,transparent 1.8px),
+    radial-gradient(circle,#bdeaff 1px,transparent 2px);
+}
+body[data-effect="rain"]:after{
+  opacity:var(--effect-opacity,.18);
+  background-image:repeating-linear-gradient(
+    105deg,
+    transparent 0 18px,
+    color-mix(in srgb,var(--accent) 42%,transparent) 19px,
+    transparent 20px 42px
+  );
+  background-size:100% 100%;
+  animation:rainFall .7s linear infinite;
+}
+body[data-effect="fire"]:after{
+  opacity:var(--effect-opacity,.15);
+  background-image:
+    radial-gradient(ellipse at 20% 100%,#ff6a2730,transparent 40%),
+    radial-gradient(ellipse at 80% 100%,#ffc04d25,transparent 38%);
+  animation:fireGlow 3s ease-in-out infinite alternate;
+}
+body[data-effect="cyber"]:after{
+  opacity:var(--effect-opacity,.13);
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--accent) 28%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--accent2) 25%,transparent) 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+body[data-effect="gold"]:after{
+  opacity:var(--effect-opacity,.16);
+  background-image:
+    radial-gradient(circle,#f5d37b 1px,transparent 2px),
+    radial-gradient(circle,#fff2b3 1px,transparent 2px);
+  background-size:70px 70px,110px 110px;
+}
+body[data-intensity="subtle"]{--effect-opacity:.09}
+body[data-intensity="medium"]{--effect-opacity:.17}
+body[data-intensity="high"]{--effect-opacity:.27}
+
+.top,.wrap,.guest,#toast{
+  position:relative;
+  z-index:1;
+}
+.top{position:sticky}
+
+@keyframes ambientDrift{
+  to{background-position:0 54px,0 0}
+}
+@keyframes rainFall{
+  to{background-position:0 100vh}
+}
+@keyframes fireGlow{
+  to{filter:brightness(1.35)}
+}
+
+/* MOBILE NAVIGATION */
+@media(max-width:850px){
+  :root{--top-height:64px}
+  html{scroll-padding-top:145px}
+  .wrap{
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-top:15px;
+    overflow:visible;
+  }
+  .side{
+    position:sticky;
+    top:var(--top-height);
+    z-index:900;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    gap:4px;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+    white-space:nowrap;
+    padding:7px;
+    border-radius:14px;
+    box-shadow:0 8px 24px #0005;
+    backdrop-filter:blur(16px);
+  }
+  .side::-webkit-scrollbar{display:none}
+  .navbtn{
+    flex:0 0 auto;
+    width:auto;
+    white-space:nowrap;
+    padding:10px 12px;
+  }
+  .navbtn span{
+    display:inline;
+    width:auto;
+  }
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .userpill{display:none}
+}
+@media(max-width:520px){
+  .topin{padding:10px 13px}
+  .brand{font-size:13px}
+  .brand small{font-size:8px}
+  .live-indicator{font-size:9px;padding:5px 8px}
+  .wrap{padding:0 12px 30px}
+  .welcome{padding:20px}
+  .grid{gap:9px}
+  .card{padding:14px}
+  .navbtn{font-size:11px;padding:9px 10px}
+  .sectionhead h2{font-size:19px}
+  .wheel-label{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="topin">
-  <div class="brand"><div class="logo">N</div><div>NUVIFLICK EARN<small>SMART LINKS · BETTER REWARDS</small></div></div>
-  <div class="topright"><span class="live-indicator">LIVE SYNC</span><span class="userpill" id="topUser">Checking account…</span><button class="btn secondary" id="logoutBtn">Logout</button></div>
-</div></header>
+
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>NUVIFLICK EARN<small>SMART LINKS · BETTER REWARDS</small></div>
+    </div>
+    <div class="topright">
+      <span class="live-indicator">LIVE SYNC</span>
+      <span class="userpill" id="topUser">Checking account…</span>
+      <button class="btn secondary" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </div>
+</header>
 
 <div id="guestView" class="guest hidden">
-  <div class="logo" style="margin:auto">N</div><h1>Welcome to NUVIFLICK EARN</h1>
-  <p>Sign in with Google to open your wallet, missions, short links and account dashboard.</p>
-  <a class="btn" id="loginBtn" href="https://nuviflick-api.e28989172.workers.dev/api/auth/google" style="display:inline-block;text-decoration:none;margin-top:10px">Continue with Google</a>
+  <div class="logo" style="margin:auto">N</div>
+  <h1>Welcome to NUVIFLICK EARN</h1>
+  <p>Sign in with Google to open your missions, short links and account dashboard.</p>
+  <a class="btn" id="loginBtn"
+     href="https://nuviflick-api.e28989172.workers.dev/api/auth/google"
+     style="display:inline-block;text-decoration:none;margin-top:10px">
+    Continue with Google
+  </a>
   <p class="small" style="margin-top:18px"><a href="index.html">Back to Home</a></p>
 </div>
 
 <div class="wrap hidden" id="appView">
+
   <aside class="side" aria-label="Dashboard navigation">
     <button class="navbtn active" data-page="overview"><span>⌂</span>Dashboard</button>
-    <button class="navbtn" data-page="wallet"><span>◈</span>Wallet & History</button>
     <button class="navbtn" data-page="missions"><span>✦</span>Earn Coins</button>
     <button class="navbtn" data-page="spin"><span>◎</span>Spin Wheel</button>
     <button class="navbtn" data-page="telegram"><span>➤</span>Telegram</button>
@@ -124,57 +805,87 @@ body[data-intensity="subtle"]{--effect-opacity:.09}body[data-intensity="medium"]
   </aside>
 
   <main class="main">
+
+    <!-- DASHBOARD -->
     <section class="section active" id="page-overview">
-      <div class="welcome"><h1 id="hello">Welcome back!</h1><p>Your NUVIFLICK EARN workspace at a glance.</p></div>
-      <div class="grid">
-        <div class="card"><div class="statlabel">Total Balance</div><div class="statvalue" id="totalBalance">—</div><div class="statnote" id="totalValue">—</div></div>
-        <div class="card"><div class="statlabel">Available Coins</div><div class="statvalue" id="availableCoins">—</div><div class="statnote" id="availableValue">—</div></div>
-        <div class="card"><div class="statlabel">Pending Coins</div><div class="statvalue" id="pendingCoins">—</div><div class="statnote">Under review / processing</div></div>
-        <div class="card"><div class="statlabel">Lifetime Earned</div><div class="statvalue" id="earnedTotal">—</div><div class="statnote" id="spentTotal">—</div></div>
+      <div class="welcome">
+        <h1 id="hello">Welcome back!</h1>
+        <p>Your NUVIFLICK EARN workspace at a glance.</p>
       </div>
+
       <div class="card">
-        <h2 class="paneltitle">Daily Earning Progress</h2><div class="row"><span class="muted small">Earned today</span><strong id="earnProgressText">—</strong></div><div class="progress"><i id="earnProgressBar"></i></div>
-        <div class="row"><span class="muted small">Redeemed today</span><strong id="redeemProgressText">—</strong></div><div class="progress"><i id="redeemProgressBar" style="background:linear-gradient(90deg,#d49b42,#f5d37b)"></i></div>
-        <div class="notice">Conversion rate: 1,000 coins = ₹20. Daily earning and redemption limits are enforced by the server.</div>
-        <button class="btn secondary" type="button" data-goto="missions">Explore earning missions</button>
+        <div class="sectionhead">
+          <h2 class="paneltitle" style="margin:0">Recent Wallet Activity</h2>
+          <span class="live-indicator">UPDATED</span>
+        </div>
+        <div class="tablewrap" id="recentTx">
+          <div class="muted">Loading wallet activity…</div>
+        </div>
       </div>
-      <div class="card" style="margin-top:14px"><h2 class="paneltitle">Recent Wallet Activity</h2><div class="tablewrap" id="recentTx"><div class="muted">Loading…</div></div></div>
+
+      <div class="card" style="margin-top:14px">
+        <h2 class="paneltitle">Explore NUVIFLICK EARN</h2>
+        <p class="muted small">Complete available earning activities, verify your Telegram membership, create short links and manage your withdrawals.</p>
+        <div class="row">
+          <button class="btn" type="button" data-goto="missions">Explore Missions</button>
+          <button class="btn secondary" type="button" data-goto="spin">Open Spin Wheel</button>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="page-wallet">
-      <div class="sectionhead"><h2>Wallet & History</h2><button class="btn secondary" type="button" data-refresh="wallet">Refresh</button></div>
-      <div class="grid">
-        <div class="card"><div class="statlabel">Available</div><div class="statvalue" id="walletAvailable">—</div></div>
-        <div class="card"><div class="statlabel">Total</div><div class="statvalue" id="walletTotal">—</div></div>
-        <div class="card"><div class="statlabel">Pending</div><div class="statvalue" id="walletPending">—</div></div>
-        <div class="card"><div class="statlabel">Lifetime Earned</div><div class="statvalue" id="walletLifetime">—</div></div>
-      </div>
-      <div class="card"><h3 class="paneltitle">Transaction History</h3><div class="tablewrap" id="txTable">Loading…</div></div>
-    </section>
-
+    <!-- MISSIONS -->
     <section class="section" id="page-missions">
-      <div class="sectionhead"><h2>Earn Coins</h2><button class="btn secondary" type="button" data-refresh="missions">Refresh</button></div>
-      <div class="notice">Complete available missions. Rewards are credited only after the server's configured verification process. Signup bonus is a one-time reward; daily login reward appears only when enabled by admin.</div>
-      <div id="loginRewardBox"></div><div id="missionList">Loading missions…</div>
-      <div class="card" style="margin-top:14px"><h3 class="paneltitle">My Mission Submissions</h3><div class="tablewrap" id="missionHistory">Loading…</div></div>
+      <div class="sectionhead">
+        <h2>Earn Coins</h2>
+        <button class="btn secondary" type="button" data-refresh="missions">Refresh</button>
+      </div>
+      <div class="notice">
+        Complete available missions. Rewards are credited only after the server's configured verification process. Signup bonus is a one-time reward; daily login reward appears only when enabled by admin.
+      </div>
+      <div id="loginRewardBox"></div>
+      <div id="missionList">Loading missions…</div>
+      <div class="card" style="margin-top:14px">
+        <h3 class="paneltitle">My Mission Submissions</h3>
+        <div class="tablewrap" id="missionHistory">Loading…</div>
+      </div>
     </section>
 
+    <!-- SPIN -->
     <section class="section" id="page-spin">
-      <div class="sectionhead"><h2>Spin Wheel</h2><button class="btn secondary" type="button" data-refresh="spin">Refresh</button></div>
+      <div class="sectionhead">
+        <h2>Spin Wheel</h2>
+        <button class="btn secondary" type="button" data-refresh="spin">Refresh</button>
+      </div>
       <div class="card" style="text-align:center">
         <p class="muted small">The server securely selects the result. The wheel animation is only a visual effect.</p>
-        <div class="wheel" id="wheel" role="img" aria-label="Prize wheel"><span class="wheel-center">NF</span></div>
+
+        <div class="wheel-stage">
+          <span class="wheel-pointer" aria-hidden="true"></span>
+          <div class="wheel" id="wheel" role="img" aria-label="Prize wheel">
+            <span class="wheel-center">NF</span>
+          </div>
+        </div>
+
         <p id="spinMeta" class="muted">Loading spin status…</p>
         <p id="spinPrizes" class="small muted"></p>
         <button class="btn" id="spinBtn" type="button" disabled>Spin Now</button>
         <p id="spinResult" aria-live="polite"></p>
       </div>
-      <div class="card" style="margin-top:14px"><h3 class="paneltitle">Spin History</h3><div class="tablewrap" id="spinHistory">Loading…</div></div>
+      <div class="card" style="margin-top:14px">
+        <h3 class="paneltitle">Spin History</h3>
+        <div class="tablewrap" id="spinHistory">Loading…</div>
+      </div>
     </section>
 
+    <!-- TELEGRAM -->
     <section class="section" id="page-telegram">
-      <div class="sectionhead"><h2>Telegram Verification</h2><button class="btn secondary" type="button" data-refresh="telegram">Refresh</button></div>
-      <div class="notice">Link your own Telegram account using the official bot deep-link. Then join required channels and verify membership. Direct Telegram ID linking is not supported.</div>
+      <div class="sectionhead">
+        <h2>Telegram Verification</h2>
+        <button class="btn secondary" type="button" data-refresh="telegram">Refresh</button>
+      </div>
+      <div class="notice">
+        Link your own Telegram account using the official bot deep-link. Then join required channels and verify membership. Direct Telegram ID linking is not supported.
+      </div>
       <div class="card">
         <h3 class="paneltitle">Telegram Account</h3>
         <p id="tgLinkStatus" class="muted">Checking Telegram link…</p>
@@ -182,69 +893,149 @@ body[data-intensity="subtle"]{--effect-opacity:.09}body[data-intensity="medium"]
         <div id="tgCodeBox" class="small" style="margin-top:12px"></div>
         <p class="muted small">The one-time code expires. Open the bot link and press Start to complete account ownership verification.</p>
       </div>
-      <div class="card" style="margin-top:14px"><h3 class="paneltitle">Required Channels & Membership</h3><div id="tgChannels">Loading channels…</div></div>
+      <div class="card" style="margin-top:14px">
+        <h3 class="paneltitle">Required Channels & Membership</h3>
+        <div id="tgChannels">Loading channels…</div>
+      </div>
     </section>
 
+    <!-- SHORT LINKS -->
     <section class="section" id="page-links">
-      <div class="sectionhead"><h2>My Short Links</h2><button class="btn secondary" type="button" data-refresh="links">Refresh</button></div>
+      <div class="sectionhead">
+        <h2>My Short Links</h2>
+        <button class="btn secondary" type="button" data-refresh="links">Refresh</button>
+      </div>
       <div class="card">
         <h3 class="paneltitle">Create a Short Link</h3>
-        <label for="linkDest">Destination URL</label><input id="linkDest" type="url" inputmode="url" placeholder="https://example.com">
-        <label for="linkTitle">Link title (optional)</label><input id="linkTitle" maxlength="120" placeholder="My website link">
+        <label for="linkDest">Destination URL</label>
+        <input id="linkDest" type="url" inputmode="url" placeholder="https://example.com">
+        <label for="linkTitle">Link title (optional)</label>
+        <input id="linkTitle" maxlength="120" placeholder="My website link">
         <button class="btn" style="margin-top:13px" id="createLinkBtn" type="button">Create Short Link</button>
       </div>
-      <div class="card" style="margin-top:14px"><h3 class="paneltitle">Your Links</h3><div class="tablewrap" id="linksTable">Loading…</div></div>
+      <div class="card" style="margin-top:14px">
+        <h3 class="paneltitle">Your Links</h3>
+        <div class="tablewrap" id="linksTable">Loading…</div>
+      </div>
     </section>
 
+    <!-- WITHDRAW -->
     <section class="section" id="page-withdraw">
-      <div class="sectionhead"><h2>Withdraw Coins</h2><button class="btn secondary" type="button" data-refresh="withdraw">Refresh</button></div>
-      <div class="notice">Withdrawal requests are reviewed manually by the NUVIFLICK EARN admin. Submitting a request does not mean it has been approved or paid. Pending, approved and paid requests count toward today's redemption cap.</div>
+      <div class="sectionhead">
+        <h2>Withdraw Coins</h2>
+        <button class="btn secondary" type="button" data-refresh="withdraw">Refresh</button>
+      </div>
+      <div class="notice">
+        Withdrawal requests are reviewed manually by the NUVIFLICK EARN admin. Submitting a request does not mean it has been approved or paid. Pending, approved and paid requests count toward today's redemption cap.
+      </div>
       <div class="grid">
-        <div class="card"><div class="statlabel">Available Coins</div><div class="statvalue" id="wdAvailable">—</div></div>
-        <div class="card"><div class="statlabel">Minimum</div><div class="statvalue" id="wdMinimum">—</div></div>
-        <div class="card"><div class="statlabel">Maximum per request</div><div class="statvalue" id="wdMaximum">—</div></div>
-        <div class="card"><div class="statlabel">Daily cap remaining</div><div class="statvalue" id="wdRemaining">—</div><div class="statnote" id="wdCapNote">—</div></div>
+        <div class="card">
+          <div class="statlabel">Available Coins</div>
+          <div class="statvalue" id="wdAvailable">—</div>
+        </div>
+        <div class="card">
+          <div class="statlabel">Minimum</div>
+          <div class="statvalue" id="wdMinimum">—</div>
+        </div>
+        <div class="card">
+          <div class="statlabel">Maximum per request</div>
+          <div class="statvalue" id="wdMaximum">—</div>
+        </div>
+        <div class="card">
+          <div class="statlabel">Daily cap remaining</div>
+          <div class="statvalue" id="wdRemaining">—</div>
+          <div class="statnote" id="wdCapNote">—</div>
+        </div>
       </div>
       <div class="card">
         <h3 class="paneltitle">New Withdrawal Request</h3>
-        <label for="wdCoins">Coins to withdraw</label><input id="wdCoins" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter coin amount">
-        <label for="wdMethod">Payment method</label><select id="wdMethod"><option value="">Loading methods…</option></select>
-        <label for="wdDetails">Payment details (e.g. UPI ID)</label><input id="wdDetails" maxlength="1000" autocomplete="off" placeholder="yourname@upi">
+        <label for="wdCoins">Coins to withdraw</label>
+        <input id="wdCoins" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter coin amount">
+        <label for="wdMethod">Payment method</label>
+        <select id="wdMethod"><option value="">Loading methods…</option></select>
+        <label for="wdDetails">Payment details (e.g. UPI ID)</label>
+        <input id="wdDetails" maxlength="1000" autocomplete="off" placeholder="yourname@upi">
         <p class="muted small" id="wdEstimate">Enter coins to see estimated amount.</p>
         <button class="btn" id="withdrawBtn" type="button">Submit Request</button>
       </div>
-      <div class="card" style="margin-top:14px"><h3 class="paneltitle">My Withdrawal Requests</h3><div class="tablewrap" id="withdrawTable">Loading…</div></div>
-    </section>
-
-    <section class="section" id="page-referrals">
-      <div class="sectionhead"><h2>Referrals</h2><button class="btn secondary" type="button" data-refresh="referrals">Refresh</button></div>
-      <div class="card"><h3 class="paneltitle">Your Referral Link</h3><div class="row"><input id="refUrl" readonly placeholder="Loading referral link…"><button class="btn" id="copyRefBtn" type="button" style="flex:0 0 auto">Copy</button></div><p class="muted small" id="refStatus"></p></div>
-      <div class="grid" style="margin-top:14px">
-        <div class="card"><div class="statlabel">Total Referrals</div><div class="statvalue" id="refTotal">—</div></div>
-        <div class="card"><div class="statlabel">Pending</div><div class="statvalue" id="refPending">—</div></div>
-        <div class="card"><div class="statlabel">Paid</div><div class="statvalue" id="refPaid">—</div></div>
-        <div class="card"><div class="statlabel">Coins Earned</div><div class="statvalue" id="refEarned">—</div></div>
+      <div class="card" style="margin-top:14px">
+        <h3 class="paneltitle">My Withdrawal Requests</h3>
+        <div class="tablewrap" id="withdrawTable">Loading…</div>
       </div>
-      <div class="card"><h3 class="paneltitle">Referral Activity</h3><div class="tablewrap" id="refTable">Loading…</div></div>
     </section>
 
-    <section class="section" id="page-profile">
-      <div class="sectionhead"><h2>My Profile</h2><button class="btn secondary" type="button" data-refresh="profile">Refresh</button></div>
+    <!-- REFERRALS -->
+    <section class="section" id="page-referrals">
+      <div class="sectionhead">
+        <h2>Referrals</h2>
+        <button class="btn secondary" type="button" data-refresh="referrals">Refresh</button>
+      </div>
       <div class="card">
-        <div class="row" style="align-items:center"><div style="flex:0 0 58px"><img id="avatar" alt="Profile picture" width="58" height="58" referrerpolicy="no-referrer" style="border-radius:50%;object-fit:cover;background:#302842"></div><div><strong id="profileName">—</strong><div class="muted small" id="profileEmail">—</div></div></div>
-        <label for="displayName">Display name</label><input id="displayName" maxlength="120" autocomplete="name">
-        <label>Account status</label><div id="profileStatus" class="muted">—</div>
-        <label>Referral code</label><div id="profileRef" class="muted">—</div>
+        <h3 class="paneltitle">Your Referral Link</h3>
+        <div class="row">
+          <input id="refUrl" readonly placeholder="Loading referral link…">
+          <button class="btn" id="copyRefBtn" type="button" style="flex:0 0 auto">Copy</button>
+        </div>
+        <p class="muted small" id="refStatus"></p>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card">
+          <div class="statlabel">Total Referrals</div>
+          <div class="statvalue" id="refTotal">—</div>
+        </div>
+        <div class="card">
+          <div class="statlabel">Pending</div>
+          <div class="statvalue" id="refPending">—</div>
+        </div>
+        <div class="card">
+          <div class="statlabel">Paid</div>
+          <div class="statvalue" id="refPaid">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="paneltitle">Referral Activity</h3>
+        <div class="tablewrap" id="refTable">Loading…</div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="section" id="page-profile">
+      <div class="sectionhead">
+        <h2>My Profile</h2>
+        <button class="btn secondary" type="button" data-refresh="profile">Refresh</button>
+      </div>
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <div style="flex:0 0 58px">
+            <img id="avatar" alt="Profile picture" width="58" height="58"
+              referrerpolicy="no-referrer"
+              style="border-radius:50%;object-fit:cover;background:#302842">
+          </div>
+          <div>
+            <strong id="profileName">—</strong>
+            <div class="muted small" id="profileEmail">—</div>
+          </div>
+        </div>
+        <label for="displayName">Display name</label>
+        <input id="displayName" maxlength="120" autocomplete="name">
+        <label>Account status</label>
+        <div id="profileStatus" class="muted">—</div>
+        <label>Referral code</label>
+        <div id="profileRef" class="muted">—</div>
         <button class="btn" id="saveProfileBtn" type="button" style="margin-top:15px">Save Profile</button>
       </div>
     </section>
+
   </main>
 </div>
+
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
+
 const API_URL='https://nuviflick-api.e28989172.workers.dev';
+
 let CSRF='';
 let profileData=null;
 let walletData=null;
@@ -257,180 +1048,664 @@ let lastActivePage='overview';
 let liveWalletAt=0;
 let livePageAt=0;
 let liveTimer=null;
-const THEME_IDS=new Set(['gold','royal-purple','rain','snow','fire','pure-black','cyber-neon']);
-const EFFECT_IDS=new Set(['auto','none','rain','snow','fire','cyber','gold']);
+let spinInProgress=false;
+
+const THEME_IDS=new Set([
+  'gold','royal-purple','rain','snow','fire','pure-black','cyber-neon'
+]);
+const EFFECT_IDS=new Set([
+  'auto','none','rain','snow','fire','cyber','gold'
+]);
 const INTENSITY_IDS=new Set(['subtle','medium','high']);
+
 const $=id=>document.getElementById(id);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
 const num=v=>Number(v||0).toLocaleString('en-IN');
-const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
-function toast(message){const t=$('toast');t.textContent=String(message||'Something went wrong.');t.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.add('hidden'),4000);}
-function dateFmt(v){if(!v)return '—';const n=Number(v);const d=new Date(n<1e12?n*1000:n);return Number.isNaN(d.getTime())?String(v):d.toLocaleString('en-IN');}
-function table(headers,rows){if(!rows.length)return '<div class="empty">No records found yet.</div>';return '<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';}
-function badge(s){const value=String(s||'—');return '<span class="status '+esc(value.toLowerCase().replace(/[^a-z0-9_-]/g,''))+'">'+esc(value)+'</span>';}
+
+const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{
+  minimumFractionDigits:0,
+  maximumFractionDigits:2
+});
+
+function toast(message){
+  const t=$('toast');
+  t.textContent=String(message||'Something went wrong.');
+  t.classList.remove('hidden');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer=setTimeout(()=>t.classList.add('hidden'),4000);
+}
+
+function dateFmt(v){
+  if(!v)return '—';
+  const n=Number(v);
+  const d=new Date(n<1e12?n*1000:n);
+  return Number.isNaN(d.getTime())?String(v):d.toLocaleString('en-IN');
+}
+
+function table(headers,rows){
+  if(!rows.length)return '<div class="empty">No records found yet.</div>';
+  return '<table><thead><tr>'+
+    headers.map(h=>'<th>'+esc(h)+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+}
+
+function badge(s){
+  const value=String(s||'—');
+  return '<span class="status '+esc(value.toLowerCase().replace(/[^a-z0-9_-]/g,''))+'">'+esc(value)+'</span>';
+}
+
 async function api(path,options={}){
   const method=(options.method||'GET').toUpperCase();
   const headers={...(options.headers||{})};
-  if(options.body && !headers['Content-Type'])headers['Content-Type']='application/json';
-  if(!['GET','HEAD','OPTIONS'].includes(method)&&CSRF)headers['X-CSRF-Token']=CSRF;
-  const response=await fetch(API_URL+path,{...options,method,headers,credentials:'include',cache:'no-store'});
+
+  if(options.body&&!headers['Content-Type']){
+    headers['Content-Type']='application/json';
+  }
+
+  if(!['GET','HEAD','OPTIONS'].includes(method)&&CSRF){
+    headers['X-CSRF-Token']=CSRF;
+  }
+
+  const response=await fetch(API_URL+path,{
+    ...options,
+    method,
+    headers,
+    credentials:'include',
+    cache:'no-store'
+  });
+
   const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data?.error?.message||data?.message||('Request failed ('+response.status+')'));
+
+  if(!response.ok){
+    throw new Error(
+      data?.error?.message||
+      data?.message||
+      ('Request failed ('+response.status+')')
+    );
+  }
+
   return data;
 }
-function showPage(page){
-  lastActivePage=page;
-  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='page-'+page));
-  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  const loaders={wallet:loadWallet,missions:loadMissions,spin:loadSpin,telegram:loadTelegram,links:loadLinks,withdraw:loadWithdrawals,referrals:loadReferrals,profile:loadProfile};
-  if(loaders[page])loaders[page]().catch(e=>toast(e.message));
-}
-window.showPage=showPage;
-document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
-document.querySelectorAll('[data-refresh]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.refresh)));
 
+/* NAVIGATION */
+function showPage(page){
+  const allowed=[
+    'overview','missions','spin','telegram',
+    'links','withdraw','referrals','profile'
+  ];
+
+  if(!allowed.includes(page))return;
+
+  lastActivePage=page;
+
+  document.querySelectorAll('.section').forEach(s=>{
+    s.classList.toggle('active',s.id==='page-'+page);
+  });
+
+  document.querySelectorAll('.navbtn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+
+  const loaders={
+    missions:loadMissions,
+    spin:loadSpin,
+    telegram:loadTelegram,
+    links:loadLinks,
+    withdraw:loadWithdrawals,
+    referrals:loadReferrals,
+    profile:loadProfile
+  };
+
+  if(loaders[page]){
+    loaders[page]().catch(e=>toast(e.message));
+  }
+
+  if(window.innerWidth<=850){
+    const active=document.querySelector('.navbtn.active');
+    if(active){
+      active.scrollIntoView({
+        behavior:'smooth',
+        block:'nearest',
+        inline:'center'
+      });
+    }
+  }
+}
+
+window.showPage=showPage;
+
+document.querySelectorAll('.navbtn').forEach(b=>{
+  b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+
+document.querySelectorAll('[data-goto]').forEach(b=>{
+  b.addEventListener('click',()=>showPage(b.dataset.goto));
+});
+
+document.querySelectorAll('[data-refresh]').forEach(b=>{
+  b.addEventListener('click',()=>showPage(b.dataset.refresh));
+});
+
+/* WALLET DATA — ONLY RECENT ACTIVITY IS DISPLAYED */
 async function loadWallet(){
   const d=await api('/api/user/transactions?limit=100');
   walletData=d.wallet||{};
-  const w=walletData;
-  const set=(id,v)=>{if($(id))$(id).textContent=v;};
-  set('totalBalance',num(w.totalBalance));set('totalValue',money(w.totalValueInr));
-  set('availableCoins',num(w.availableCoins));set('availableValue',money(w.availableValueInr));
-  set('pendingCoins',num(w.pendingCoins));set('earnedTotal',num(w.earnedTotal));set('spentTotal','Spent: '+num(w.spentTotal)+' coins');
-  set('walletAvailable',num(w.availableCoins));set('walletTotal',num(w.totalBalance));set('walletPending',num(w.pendingCoins));set('walletLifetime',num(w.earnedTotal));
-  set('earnProgressText',num(w.todayEarned)+' / '+num(w.dailyEarningCap)+' coins');
-  set('redeemProgressText',num(w.todayRedeemed)+' / '+num(w.dailyRedemptionCap)+' coins');
-  $('earnProgressBar').style.width=Math.min(100,Number(w.todayEarned||0)/Math.max(1,Number(w.dailyEarningCap||1))*100)+'%';
-  $('redeemProgressBar').style.width=Math.min(100,Number(w.todayRedeemed||0)/Math.max(1,Number(w.dailyRedemptionCap||1))*100)+'%';
   const tx=d.transactions||[];
-  $('txTable').innerHTML=table(['Date','Type','Description','Coins'],tx.map(t=>'<tr><td>'+esc(dateFmt(t.created_at))+'</td><td>'+esc(t.type)+'</td><td>'+esc(t.reason)+'</td><td style="font-weight:800;color:'+(Number(t.amount)>=0?'#55d6a2':'#ff879a')+'">'+(Number(t.amount)>0?'+':'')+num(t.amount)+'</td></tr>'));
-  $('recentTx').innerHTML=table(['Date','Activity','Coins'],tx.slice(0,5).map(t=>'<tr><td>'+esc(dateFmt(t.created_at))+'</td><td>'+esc(t.reason||t.type)+'</td><td>'+((Number(t.amount)>0?'+':'')+num(t.amount))+'</td></tr>'));
-  if(withdrawalConfig)updateWithdrawalLimits(withdrawalConfig,w);
+
+  $('recentTx').innerHTML=table(
+    ['Date','Activity','Coins'],
+    tx.slice(0,8).map(t=>
+      '<tr>'+
+      '<td>'+esc(dateFmt(t.created_at))+'</td>'+
+      '<td>'+esc(t.reason||t.type||'Wallet activity')+'</td>'+
+      '<td style="font-weight:800;color:'+
+      (Number(t.amount)>=0?'#55d6a2':'#ff879a')+'">'+
+      (Number(t.amount)>0?'+':'')+num(t.amount)+
+      '</td>'+
+      '</tr>'
+    )
+  );
+
+  if(withdrawalConfig){
+    updateWithdrawalLimits(withdrawalConfig,walletData);
+  }
 }
+
+/* PROFILE */
 async function loadProfile(){
-  const d=await api('/api/user/profile');profileData=d.user||{};
+  const d=await api('/api/user/profile');
+  profileData=d.user||{};
+
   $('profileName').textContent=profileData.name||'Member';
   $('profileEmail').textContent=profileData.email||'';
   $('displayName').value=profileData.name||'';
   $('profileStatus').innerHTML=badge(profileData.status);
   $('profileRef').textContent=profileData.referralCode||'—';
-  if(profileData.picture){$('avatar').src=profileData.picture;$('avatar').classList.remove('hidden');}else{$('avatar').removeAttribute('src');$('avatar').classList.add('hidden');}
+
+  if(profileData.picture){
+    $('avatar').src=profileData.picture;
+    $('avatar').classList.remove('hidden');
+  }else{
+    $('avatar').removeAttribute('src');
+    $('avatar').classList.add('hidden');
+  }
 }
+
+/* MISSIONS */
 async function loadMissions(){
-  const [m,h,rules]=await Promise.all([api('/api/missions'),api('/api/user/missions/history'),api('/api/rewards/rules')]);
+  const [m,h,rules]=await Promise.all([
+    api('/api/missions'),
+    api('/api/user/missions/history'),
+    api('/api/rewards/rules')
+  ]);
+
   const box=$('loginRewardBox');
+
   if(rules.loginRewardEnabled&&Number(rules.loginRewardAmount)>0){
-    box.innerHTML='<div class="item"><h3>Daily Login Reward</h3><p>Reward: '+num(rules.loginRewardAmount)+' coins. One claim per configured day.</p><button class="btn" id="claimLoginBtn" type="button">Claim Reward</button></div>';
-    $('claimLoginBtn').onclick=async()=>{const b=$('claimLoginBtn');b.disabled=true;try{const x=await api('/api/user/login-reward',{method:'POST',body:'{}'});toast('Credited '+num(x.credited)+' coins');await Promise.all([loadWallet(),loadMissions()]);}catch(e){toast(e.message);b.disabled=false;}};
-  }else{box.innerHTML='<div class="notice">Daily login reward is currently disabled. Signup bonus is a separate one-time reward.</div>';}
+    box.innerHTML=
+      '<div class="item">'+
+      '<h3>Daily Login Reward</h3>'+
+      '<p>Reward: '+num(rules.loginRewardAmount)+
+      ' coins. One claim per configured day.</p>'+
+      '<button class="btn" id="claimLoginBtn" type="button">Claim Reward</button>'+
+      '</div>';
+
+    $('claimLoginBtn').onclick=async()=>{
+      const b=$('claimLoginBtn');
+      b.disabled=true;
+
+      try{
+        const x=await api('/api/user/login-reward',{
+          method:'POST',
+          body:'{}'
+        });
+
+        toast('Credited '+num(x.credited)+' coins');
+        await Promise.all([loadWallet(),loadMissions()]);
+      }catch(e){
+        toast(e.message);
+        b.disabled=false;
+      }
+    };
+  }else{
+    box.innerHTML=
+      '<div class="notice">Daily login reward is currently disabled. Signup bonus is a separate one-time reward.</div>';
+  }
+
   const missions=m.missions||[];
-  $('missionList').innerHTML=missions.length?missions.map(x=>'<div class="item"><div class="row"><div><h3>'+esc(x.title)+' <span class="status">+'+num(x.reward_coins)+' coins</span></h3><p>'+esc(x.description||'')+'</p><p>Verification: '+esc(x.verification_method||'—')+' · Today: '+num(x.today_claims)+' / '+(x.daily_limit??'∞')+' · Status: '+esc(x.claim_status||'Not submitted')+'</p></div><div style="flex:0 0 150px"><label for="proof-'+esc(x.id)+'">Proof / note (if required)</label><input id="proof-'+esc(x.id)+'" maxlength="1000" placeholder="Enter proof or note"><button class="btn" style="width:100%;margin-top:7px" type="button" data-claim="'+esc(x.id)+'">Submit Mission</button></div></div></div>').join(''):'<div class="empty">No active missions are available right now.</div>';
-  document.querySelectorAll('[data-claim]').forEach(b=>b.onclick=async()=>{const id=b.dataset.claim;b.disabled=true;try{await api('/api/missions/'+encodeURIComponent(id)+'/claim',{method:'POST',body:JSON.stringify({proof:$('proof-'+id).value.trim()})});toast('Mission submitted. Reward depends on verification.');await Promise.all([loadMissions(),loadWallet()]);}catch(e){toast(e.message);b.disabled=false;}});
-  $('missionHistory').innerHTML=table(['Mission','Date','Reward','Status'],(h.claims||[]).map(x=>'<tr><td>'+esc(x.mission_title)+'</td><td>'+esc(x.claim_date)+'</td><td>'+num(x.reward_coins)+'</td><td>'+badge(x.status)+'</td></tr>'));
+
+  $('missionList').innerHTML=missions.length?
+    missions.map(x=>
+      '<div class="item">'+
+      '<div class="row">'+
+      '<div>'+
+      '<h3>'+esc(x.title)+' <span class="status">+'+
+      num(x.reward_coins)+' coins</span></h3>'+
+      '<p>'+esc(x.description||'')+'</p>'+
+      '<p>Verification: '+esc(x.verification_method||'—')+
+      ' · Today: '+num(x.today_claims)+' / '+
+      (x.daily_limit??'∞')+
+      ' · Status: '+esc(x.claim_status||'Not submitted')+
+      '</p>'+
+      '</div>'+
+      '<div style="flex:0 0 150px">'+
+      '<label for="proof-'+esc(x.id)+'">Proof / note (if required)</label>'+
+      '<input id="proof-'+esc(x.id)+'" maxlength="1000" placeholder="Enter proof or note">'+
+      '<button class="btn" style="width:100%;margin-top:7px" type="button" data-claim="'+esc(x.id)+'">Submit Mission</button>'+
+      '</div>'+
+      '</div>'+
+      '</div>'
+    ).join(''):
+    '<div class="empty">No active missions are available right now.</div>';
+
+  document.querySelectorAll('[data-claim]').forEach(b=>{
+    b.onclick=async()=>{
+      const id=b.dataset.claim;
+      b.disabled=true;
+
+      try{
+        await api('/api/missions/'+encodeURIComponent(id)+'/claim',{
+          method:'POST',
+          body:JSON.stringify({
+            proof:$('proof-'+id).value.trim()
+          })
+        });
+
+        toast('Mission submitted. Reward depends on verification.');
+        await Promise.all([loadMissions(),loadWallet()]);
+      }catch(e){
+        toast(e.message);
+        b.disabled=false;
+      }
+    };
+  });
+
+  $('missionHistory').innerHTML=table(
+    ['Mission','Date','Reward','Status'],
+    (h.claims||[]).map(x=>
+      '<tr>'+
+      '<td>'+esc(x.mission_title)+'</td>'+
+      '<td>'+esc(x.claim_date)+'</td>'+
+      '<td>'+num(x.reward_coins)+'</td>'+
+      '<td>'+badge(x.status)+'</td>'+
+      '</tr>'
+    )
+  );
 }
+
+/* SPIN WHEEL */
+function prizeReward(p){
+  return Number(p?.rewardCoins??p?.reward_coins??0);
+}
+
+function prizeLabel(p){
+  const title=String(p?.title||'Prize');
+  const reward=prizeReward(p);
+
+  if(reward>0)return num(reward)+' Coins';
+  return title.slice(0,16);
+}
+
 function renderSpinWheel(prizes){
   const wheel=$('wheel');
   if(!wheel)return;
+
   const list=(prizes||[]).slice(0,12);
   spinPrizes=list;
-  if(!list.length){wheel.innerHTML='<span class="wheel-center">NF</span>';return;}
-  const palette=['var(--accent)','var(--panel2)','var(--accent2)','#493b70','#277d91','#8a4e35','#5d7d48','#6b4b8f','#a34c79','#326b82','#9b7535','#3f5c76'];
+
+  wheel.style.transform='rotate('+spinRotation+'deg)';
+
+  if(!list.length){
+    wheel.style.background='conic-gradient(var(--panel2) 0deg 360deg)';
+    wheel.innerHTML='<span class="wheel-center">NF</span>';
+    $('spinPrizes').textContent='No prize segments are currently configured.';
+    return;
+  }
+
+  const palette=[
+    'var(--accent)',
+    'var(--panel2)',
+    'var(--accent2)',
+    '#493b70',
+    '#277d91',
+    '#8a4e35',
+    '#5d7d48',
+    '#6b4b8f',
+    '#a34c79',
+    '#326b82',
+    '#9b7535',
+    '#3f5c76'
+  ];
+
   const step=360/list.length;
-  const stops=list.map((_,i)=>`${palette[i%palette.length]} ${i*step}deg ${(i+1)*step}deg`).join(',');
-  wheel.style.background=`conic-gradient(${stops})`;
-  wheel.innerHTML='<span class="wheel-center">NF</span>'+list.map((p,i)=>{
-    const angle=i*step+step/2;
-    const label=String(p.title||'Prize').slice(0,14);
-    return `<span class="wheel-label" style="transform:rotate(${angle}deg) translateY(calc(clamp(72px,12vw,108px) * -1)) rotate(${-angle}deg)">${esc(label)}</span>`;
-  }).join('');
+
+  const stops=list.map((p,i)=>{
+    const start=i*step;
+    const end=(i+1)*step;
+    return palette[i%palette.length]+' '+start+'deg '+end+'deg';
+  }).join(',');
+
+  wheel.style.background='conic-gradient('+stops+')';
+
+  wheel.innerHTML=
+    '<span class="wheel-center">NF</span>'+
+    list.map((p,i)=>{
+      const angle=i*step+step/2;
+      const label=prizeLabel(p);
+
+      return '<span class="wheel-label" style="'+
+        'transform:rotate('+angle+'deg) '+
+        'translateY(calc(clamp(82px,12vw,118px) * -1)) '+
+        'rotate('+(-angle)+'deg)">'+
+        esc(label)+
+        '</span>';
+    }).join('');
+
+  $('spinPrizes').textContent=
+    'Available prizes: '+list.map(p=>prizeLabel(p)).join(' · ');
 }
+
 function selectedPrizeIndex(prize){
   if(!spinPrizes.length)return 0;
+
   const title=String(prize?.title||'').trim().toLowerCase();
-  const reward=Number(prize?.rewardCoins??prize?.reward_coins??NaN);
-  let i=spinPrizes.findIndex(p=>String(p.title||'').trim().toLowerCase()===title && (!Number.isFinite(reward)||Number(p.reward_coins)===reward));
-  if(i<0)i=spinPrizes.findIndex(p=>String(p.title||'').trim().toLowerCase()===title);
+  const reward=Number(
+    prize?.rewardCoins??prize?.reward_coins??NaN
+  );
+
+  let i=spinPrizes.findIndex(p=>
+    String(p.title||'').trim().toLowerCase()===title &&
+    (!Number.isFinite(reward)||prizeReward(p)===reward)
+  );
+
+  if(i<0){
+    i=spinPrizes.findIndex(p=>
+      String(p.title||'').trim().toLowerCase()===title
+    );
+  }
+
+  if(i<0&&Number.isFinite(reward)){
+    i=spinPrizes.findIndex(p=>prizeReward(p)===reward);
+  }
+
   return Math.max(0,i);
 }
+
 function animateServerPrize(prize){
-  if(!spinPrizes.length)renderSpinWheel([{title:prize?.title||'Prize',reward_coins:prize?.rewardCoins||0}]);
+  if(!spinPrizes.length){
+    renderSpinWheel([{
+      title:prize?.title||'Prize',
+      reward_coins:prize?.rewardCoins??prize?.reward_coins??0
+    }]);
+  }
+
   const i=selectedPrizeIndex(prize);
   const step=360/Math.max(1,spinPrizes.length);
   const center=i*step+step/2;
+
   const current=((spinRotation%360)+360)%360;
   const desired=((360-center-current)%360+360)%360;
+
   spinRotation+=360*7+desired;
-  $('wheel').style.transform=`rotate(${spinRotation}deg)`;
+
+  $('wheel').style.transform='rotate('+spinRotation+'deg)';
 }
 
 async function loadSpin(){
-  const [d,h]=await Promise.all([api('/api/spin'),api('/api/spin/history')]);
+  const [d,h]=await Promise.all([
+    api('/api/spin'),
+    api('/api/spin/history')
+  ]);
+
   renderSpinWheel(d.prizes||[]);
-  $('spinMeta').textContent=d.enabled?'Used today: '+num(d.used)+' / '+num(d.limit):'Spin wheel is currently disabled by admin.';
-  $('spinBtn').disabled=!d.enabled||Number(d.used)>=Number(d.limit)||!(d.prizes||[]).length;
-  $('spinPrizes').textContent='Wheel segments are loaded from the live reward configuration.';
-  $('spinHistory').innerHTML=table(['Date','Prize','Coins'],(h.history||[]).map(x=>'<tr><td>'+esc(dateFmt(x.created_at))+'</td><td>'+esc(x.prize_title||'Prize')+'</td><td>'+num(x.reward_coins)+'</td></tr>'));
+
+  $('spinMeta').textContent=d.enabled?
+    'Used today: '+num(d.used)+' / '+num(d.limit):
+    'Spin wheel is currently disabled by admin.';
+
+  $('spinBtn').disabled=
+    !d.enabled||
+    Number(d.used)>=Number(d.limit)||
+    !(d.prizes||[]).length||
+    spinInProgress;
+
+  $('spinHistory').innerHTML=table(
+    ['Date','Prize','Coins'],
+    (h.history||[]).map(x=>
+      '<tr>'+
+      '<td>'+esc(dateFmt(x.created_at))+'</td>'+
+      '<td>'+esc(x.prize_title||'Prize')+'</td>'+
+      '<td>'+num(x.reward_coins)+'</td>'+
+      '</tr>'
+    )
+  );
 }
+
 $('spinBtn').onclick=async()=>{
-  const b=$('spinBtn');b.disabled=true;$('spinResult').textContent='The wheel is spinning…';
+  if(spinInProgress)return;
+
+  const b=$('spinBtn');
+  spinInProgress=true;
+  b.disabled=true;
+  $('spinResult').textContent='The wheel is spinning…';
+
   try{
-    const d=await api('/api/spin',{method:'POST',body:'{}'});
+    const d=await api('/api/spin',{
+      method:'POST',
+      body:'{}'
+    });
+
     const prize=d.prize||{};
     animateServerPrize(prize);
+
     const reward=prize.rewardCoins??prize.reward_coins??0;
-    window.setTimeout(()=>{
-      $('spinResult').textContent=(prize.title||'Prize')+' — '+num(reward)+' coins';
-      toast('Spin completed: '+(prize.title||'Prize')+' ('+num(reward)+' coins)');
-      loadWallet().catch(()=>{});
-      loadSpin().catch(()=>{});
+
+    window.setTimeout(async()=>{
+      $('spinResult').textContent=
+        (prize.title||'Prize')+' — '+num(reward)+' coins';
+
+      toast(
+        'Spin completed: '+(prize.title||'Prize')+
+        ' ('+num(reward)+' coins)'
+      );
+
+      spinInProgress=false;
+
+      await Promise.allSettled([
+        loadWallet(),
+        loadSpin()
+      ]);
     },5350);
-  }catch(e){toast(e.message);$('spinResult').textContent=e.message;loadSpin().catch(()=>{});}
+
+  }catch(e){
+    spinInProgress=false;
+    toast(e.message);
+    $('spinResult').textContent=e.message;
+    loadSpin().catch(()=>{});
+  }
 };
 
+/* TELEGRAM */
 async function loadTelegram(){
   const d=await api('/api/telegram/status');
-  $('tgLinkStatus').textContent=d.linked?('Linked Telegram account: '+(d.link.telegram_username?'@'+d.link.telegram_username:'ID '+d.link.telegram_user_id)):'Telegram account not linked yet.';
-  if(d.pendingLinkCode)$('tgCodeBox').textContent='A verification code is already pending. Generate a new code only if the previous one expired.';
-  else if(!d.linked)$('tgCodeBox').textContent='';
+
+  $('tgLinkStatus').textContent=d.linked?
+    ('Linked Telegram account: '+
+      (d.link.telegram_username?
+        '@'+d.link.telegram_username:
+        'ID '+d.link.telegram_user_id
+      )
+    ):
+    'Telegram account not linked yet.';
+
+  if(d.pendingLinkCode){
+    $('tgCodeBox').textContent=
+      'A verification code is already pending. Generate a new code only if the previous one expired.';
+  }else if(!d.linked){
+    $('tgCodeBox').textContent='';
+  }
+
   const channels=d.channels||[];
-  $('tgChannels').innerHTML=channels.length?channels.map(c=>{
-    const join=c.inviteUrl?'<a class="btn secondary" href="'+esc(c.inviteUrl)+'" target="_blank" rel="noopener noreferrer">Join channel</a>':'';
-    const verify='<button class="btn" type="button" data-tgv="'+esc(c.channelId)+'" '+(!d.linked?'disabled':'')+'>Verify membership</button>';
-    return '<div class="item"><h3>'+esc(c.title)+' '+(c.isRequired?'<span class="status pending">Required</span>':'')+'</h3><p>Membership: '+badge(c.membershipStatus)+(c.rewarded?' · Reward already credited':'')+'</p><p class="small muted">'+(c.rewardCoins?'Reward: '+num(c.rewardCoins)+' coins':'No coin reward configured')+'</p><div class="row">'+join+verify+'</div></div>';
-  }).join(''):'<div class="empty">No Telegram channels are configured yet.</div>';
-  document.querySelectorAll('[data-tgv]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await api('/api/telegram/verify',{method:'POST',body:JSON.stringify({channelId:b.dataset.tgv})});toast(r.rewarded?'Membership verified. Reward credited: '+num(r.rewardCoins)+' coins.':'Membership check completed.');await Promise.all([loadTelegram(),loadWallet()]);}catch(e){toast(e.message);b.disabled=false;loadTelegram().catch(()=>{});}});
+
+  $('tgChannels').innerHTML=channels.length?
+    channels.map(c=>{
+      const join=c.inviteUrl?
+        '<a class="btn secondary" href="'+esc(c.inviteUrl)+
+        '" target="_blank" rel="noopener noreferrer">Join channel</a>':
+        '';
+
+      const verify=
+        '<button class="btn" type="button" data-tgv="'+
+        esc(c.channelId)+'" '+(!d.linked?'disabled':'')+
+        '>Verify membership</button>';
+
+      return '<div class="item">'+
+        '<h3>'+esc(c.title)+' '+
+        (c.isRequired?'<span class="status pending">Required</span>':'')+
+        '</h3>'+
+        '<p>Membership: '+badge(c.membershipStatus)+
+        (c.rewarded?' · Reward already credited':'')+
+        '</p>'+
+        '<p class="small muted">'+
+        (c.rewardCoins?'Reward: '+num(c.rewardCoins)+' coins':'No coin reward configured')+
+        '</p>'+
+        '<div class="row">'+join+verify+'</div>'+
+        '</div>';
+    }).join(''):
+    '<div class="empty">No Telegram channels are configured yet.</div>';
+
+  document.querySelectorAll('[data-tgv]').forEach(b=>{
+    b.onclick=async()=>{
+      b.disabled=true;
+
+      try{
+        const r=await api('/api/telegram/verify',{
+          method:'POST',
+          body:JSON.stringify({
+            channelId:b.dataset.tgv
+          })
+        });
+
+        toast(
+          r.rewarded?
+          'Membership verified. Reward credited: '+num(r.rewardCoins)+' coins.':
+          'Membership check completed.'
+        );
+
+        await Promise.all([loadTelegram(),loadWallet()]);
+      }catch(e){
+        toast(e.message);
+        b.disabled=false;
+        loadTelegram().catch(()=>{});
+      }
+    };
+  });
 }
+
 $('tgGenCodeBtn').onclick=async()=>{
-  const b=$('tgGenCodeBtn');b.disabled=true;
+  const b=$('tgGenCodeBtn');
+  b.disabled=true;
+
   try{
-    const r=await api('/api/telegram/link-code',{method:'POST',body:'{}'});
-    const link=r.deepLinkUrl?'<p><a class="btn" href="'+esc(r.deepLinkUrl)+'" target="_blank" rel="noopener noreferrer">Open Telegram Bot</a></p>':'';
-    $('tgCodeBox').innerHTML='<p>One-time command (valid for '+Math.ceil(Number(r.expiresInSeconds||600)/60)+' minutes):</p><code>'+esc(r.startCommand)+'</code>'+link;
+    const r=await api('/api/telegram/link-code',{
+      method:'POST',
+      body:'{}'
+    });
+
+    const link=r.deepLinkUrl?
+      '<p><a class="btn" href="'+esc(r.deepLinkUrl)+
+      '" target="_blank" rel="noopener noreferrer">Open Telegram Bot</a></p>':
+      '';
+
+    $('tgCodeBox').innerHTML=
+      '<p>One-time command (valid for '+
+      Math.ceil(Number(r.expiresInSeconds||600)/60)+
+      ' minutes):</p><code>'+esc(r.startCommand)+'</code>'+link;
+
     toast('Secure Telegram link code generated.');
-  }catch(e){toast(e.message);}finally{b.disabled=false;}
+  }catch(e){
+    toast(e.message);
+  }finally{
+    b.disabled=false;
+  }
 };
 
+/* SHORT LINKS */
 async function loadLinks(){
   const d=await api('/api/user/links');
-  $('linksTable').innerHTML=table(['Short link','Destination','Clicks','Status'],(d.links||[]).map(x=>{
-    const short=API_URL+'/s/'+encodeURIComponent(x.slug);
-    return '<tr><td><a href="'+esc(short)+'" target="_blank" rel="noopener noreferrer">'+esc(x.slug)+'</a><br><button class="btn secondary" style="padding:5px 8px;margin-top:5px" type="button" data-copy="'+esc(short)+'">Copy</button></td><td style="max-width:230px;overflow-wrap:anywhere">'+esc(x.destination_url)+'</td><td>'+num(x.click_count)+'</td><td>'+badge(x.status)+'</td></tr>';
-  }));
-  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(b.dataset.copy));
+
+  $('linksTable').innerHTML=table(
+    ['Short link','Destination','Clicks','Status'],
+    (d.links||[]).map(x=>{
+      const short=API_URL+'/s/'+encodeURIComponent(x.slug);
+
+      return '<tr>'+
+        '<td><a href="'+esc(short)+'" target="_blank" rel="noopener noreferrer">'+
+        esc(x.slug)+'</a><br>'+
+        '<button class="btn secondary" style="padding:5px 8px;margin-top:5px" type="button" data-copy="'+
+        esc(short)+'">Copy</button></td>'+
+        '<td style="max-width:230px;overflow-wrap:anywhere">'+
+        esc(x.destination_url)+'</td>'+
+        '<td>'+num(x.click_count)+'</td>'+
+        '<td>'+badge(x.status)+'</td>'+
+        '</tr>';
+    })
+  );
+
+  document.querySelectorAll('[data-copy]').forEach(b=>{
+    b.onclick=()=>copyText(b.dataset.copy);
+  });
 }
+
+/* WITHDRAWALS */
 async function loadWithdrawals(){
-  const d=await api('/api/withdrawals'),c=d.config||{},w=d.wallet||{};
+  const d=await api('/api/withdrawals');
+  const c=d.config||{};
+  const w=d.wallet||{};
+
   withdrawalConfig=c;
+
   $('wdMinimum').textContent=num(c.minimumWithdrawal)+' coins';
   $('wdMaximum').textContent=num(c.maximumWithdrawal)+' coins';
   $('wdCapNote').textContent='Daily cap: '+num(c.dailyRedemptionCap)+' coins';
+
   const methods=c.paymentMethods||[];
-  $('wdMethod').innerHTML='<option value="">Select payment method</option>'+methods.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
-  $('withdrawTable').innerHTML=table(['Date','Coins','Amount','Method','Payment details','Status'],(d.withdrawals||[]).map(x=>'<tr><td>'+esc(dateFmt(x.created_at))+'</td><td>'+num(x.coins)+'</td><td>'+money(x.amount_inr)+'</td><td>'+esc(x.payment_method)+'</td><td>'+esc(x.payment_details)+'</td><td>'+badge(x.status)+'</td></tr>'));
+
+  $('wdMethod').innerHTML=
+    '<option value="">Select payment method</option>'+
+    methods.map(m=>
+      '<option value="'+esc(m)+'">'+esc(m)+'</option>'
+    ).join('');
+
+  $('withdrawTable').innerHTML=table(
+    ['Date','Coins','Amount','Method','Payment details','Status'],
+    (d.withdrawals||[]).map(x=>
+      '<tr>'+
+      '<td>'+esc(dateFmt(x.created_at))+'</td>'+
+      '<td>'+num(x.coins)+'</td>'+
+      '<td>'+money(x.amount_inr)+'</td>'+
+      '<td>'+esc(x.payment_method)+'</td>'+
+      '<td>'+esc(x.payment_details)+'</td>'+
+      '<td>'+badge(x.status)+'</td>'+
+      '</tr>'
+    )
+  );
+
   updateWithdrawalLimits(c,w);
-  $('wdEstimate').textContent='Rate: '+num(c.coinsPerRupee)+' coins = ₹1. Estimated payout is calculated by the server.';
+
+  $('wdEstimate').textContent=
+    'Rate: '+num(c.coinsPerRupee)+
+    ' coins = ₹1. Estimated payout is calculated by the server.';
 }
+
 function updateWithdrawalLimits(c,w){
   const available=Math.max(0,Number(w.availableCoins||0));
   const cap=Math.max(0,Number(c.dailyRedemptionCap||0));
@@ -438,132 +1713,433 @@ function updateWithdrawalLimits(c,w){
   const remaining=Math.max(0,cap-used);
   const maxRequest=Math.max(0,Number(c.maximumWithdrawal||0));
   const allowed=Math.min(available,remaining,maxRequest);
+
   $('wdAvailable').textContent=num(available);
   $('wdRemaining').textContent=num(remaining);
   $('wdCapNote').textContent=num(used)+' coins already used today';
+
   $('wdCoins').min=String(Math.max(1,Number(c.minimumWithdrawal||1)));
   $('wdCoins').max=String(allowed);
-  $('wdCoins').placeholder=allowed>0?'Maximum available now: '+num(allowed):'No withdrawal limit remaining today';
-  $('withdrawBtn').disabled=allowed<Number(c.minimumWithdrawal||1);
+
+  $('wdCoins').placeholder=allowed>0?
+    'Maximum available now: '+num(allowed):
+    'No withdrawal limit remaining today';
+
+  $('withdrawBtn').disabled=
+    allowed<Number(c.minimumWithdrawal||1);
+
   if(allowed<Number(c.minimumWithdrawal||1)){
-    $('wdEstimate').textContent='Withdrawal unavailable: your available balance or today’s remaining cap is below the minimum.';
+    $('wdEstimate').textContent=
+      'Withdrawal unavailable: your available balance or today’s remaining cap is below the minimum.';
   }
 }
+
 $('wdCoins').addEventListener('input',()=>{
   const coins=Number($('wdCoins').value);
   const rate=Number(withdrawalConfig?.coinsPerRupee||50);
   const max=Number($('wdCoins').max||0);
-  if(coins>0)$('wdEstimate').textContent='Estimated amount: '+money(coins/rate)+' · Maximum allowed now: '+num(max)+' coins. Server performs the final check.';
+
+  if(coins>0){
+    $('wdEstimate').textContent=
+      'Estimated amount: '+money(coins/rate)+
+      ' · Maximum allowed now: '+num(max)+
+      ' coins. Server performs the final check.';
+  }
 });
+
+/* REFERRALS */
 async function loadReferrals(){
-  const d=await api('/api/user/referrals'),s=d.stats||{};
+  const d=await api('/api/user/referrals');
+  const s=d.stats||{};
+
   $('refUrl').value=d.referralUrl||'';
-  $('refStatus').textContent=d.enabled?'Referral rewards are enabled. Reward per eligible referral: '+num(d.rewardPerReferral)+' coins.':'Referral rewards are currently disabled by admin.';
-  $('refTotal').textContent=num(s.total);$('refPending').textContent=num(s.pending);$('refPaid').textContent=num(s.paid);$('refEarned').textContent=num(s.coinsEarned);
-  $('refTable').innerHTML=table(['Date','Referral user','Reward','Status'],(d.referrals||[]).map(x=>'<tr><td>'+esc(dateFmt(x.created_at))+'</td><td>#'+esc(x.referred_user_id)+'</td><td>'+num(x.reward_coins)+'</td><td>'+badge(x.status)+'</td></tr>'));
+
+  $('refStatus').textContent=d.enabled?
+    'Referral rewards are enabled. Reward per eligible referral: '+
+    num(d.rewardPerReferral)+' coins.':
+    'Referral rewards are currently disabled by admin.';
+
+  $('refTotal').textContent=num(s.total);
+  $('refPending').textContent=num(s.pending);
+  $('refPaid').textContent=num(s.paid);
+
+  $('refTable').innerHTML=table(
+    ['Date','Referral user','Reward','Status'],
+    (d.referrals||[]).map(x=>
+      '<tr>'+
+      '<td>'+esc(dateFmt(x.created_at))+'</td>'+
+      '<td>#'+esc(x.referred_user_id)+'</td>'+
+      '<td>'+num(x.reward_coins)+'</td>'+
+      '<td>'+badge(x.status)+'</td>'+
+      '</tr>'
+    )
+  );
 }
+
+/* COPY */
 async function copyText(value){
-  try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const el=document.createElement('textarea');el.value=value;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('Copy not available');}toast('Copied to clipboard.');}
-  catch(e){toast('Could not copy. Please copy the text manually.');}
-}
-$('createLinkBtn').onclick=async()=>{
-  const destination=$('linkDest').value.trim(),title=$('linkTitle').value.trim();
-  if(!destination){toast('Enter a destination URL first.');return;}
-  try{const u=new URL(destination);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw new Error();}catch{toast('Enter a valid public http or https URL.');return;}
-  const b=$('createLinkBtn');b.disabled=true;
-  try{const d=await api('/api/links',{method:'POST',body:JSON.stringify({destination,title})});toast('Short link created: '+d.shortUrl);$('linkDest').value='';$('linkTitle').value='';await loadLinks();}catch(e){toast(e.message);}finally{b.disabled=false;}
-};
-$('withdrawBtn').onclick=async()=>{
-  const coins=Number($('wdCoins').value),paymentMethod=$('wdMethod').value,paymentDetails=$('wdDetails').value.trim();
-  const min=Number(withdrawalConfig?.minimumWithdrawal||1),max=Number($('wdCoins').max||0);
-  if(!Number.isSafeInteger(coins)||coins<min||coins>max){toast('Enter a whole coin amount between '+num(min)+' and '+num(max)+'.');return;}
-  if(!paymentMethod||paymentDetails.length<4){toast('Select a payment method and enter valid payment details.');return;}
-  const b=$('withdrawBtn');b.disabled=true;
   try{
-    await api('/api/withdrawals',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({coins,paymentMethod,paymentDetails})});
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(value);
+    }else{
+      const el=document.createElement('textarea');
+      el.value=value;
+      el.style.position='fixed';
+      el.style.opacity='0';
+      document.body.appendChild(el);
+      el.select();
+
+      const ok=document.execCommand('copy');
+      el.remove();
+
+      if(!ok)throw new Error('Copy not available');
+    }
+
+    toast('Copied to clipboard.');
+  }catch(e){
+    toast('Could not copy. Please copy the text manually.');
+  }
+}
+
+/* CREATE SHORT LINK */
+$('createLinkBtn').onclick=async()=>{
+  const destination=$('linkDest').value.trim();
+  const title=$('linkTitle').value.trim();
+
+  if(!destination){
+    toast('Enter a destination URL first.');
+    return;
+  }
+
+  try{
+    const u=new URL(destination);
+
+    if(
+      !['http:','https:'].includes(u.protocol)||
+      u.username||
+      u.password
+    ){
+      throw new Error();
+    }
+  }catch{
+    toast('Enter a valid public http or https URL.');
+    return;
+  }
+
+  const b=$('createLinkBtn');
+  b.disabled=true;
+
+  try{
+    const d=await api('/api/links',{
+      method:'POST',
+      body:JSON.stringify({destination,title})
+    });
+
+    toast('Short link created: '+d.shortUrl);
+
+    $('linkDest').value='';
+    $('linkTitle').value='';
+
+    await loadLinks();
+  }catch(e){
+    toast(e.message);
+  }finally{
+    b.disabled=false;
+  }
+};
+
+/* SUBMIT WITHDRAWAL */
+$('withdrawBtn').onclick=async()=>{
+  const coins=Number($('wdCoins').value);
+  const paymentMethod=$('wdMethod').value;
+  const paymentDetails=$('wdDetails').value.trim();
+
+  const min=Number(withdrawalConfig?.minimumWithdrawal||1);
+  const max=Number($('wdCoins').max||0);
+
+  if(!Number.isSafeInteger(coins)||coins<min||coins>max){
+    toast(
+      'Enter a whole coin amount between '+
+      num(min)+' and '+num(max)+'.'
+    );
+    return;
+  }
+
+  if(!paymentMethod||paymentDetails.length<4){
+    toast('Select a payment method and enter valid payment details.');
+    return;
+  }
+
+  const b=$('withdrawBtn');
+  b.disabled=true;
+
+  try{
+    const idempotencyKey=
+      window.crypto?.randomUUID?
+      crypto.randomUUID():
+      'wd-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+
+    await api('/api/withdrawals',{
+      method:'POST',
+      headers:{'Idempotency-Key':idempotencyKey},
+      body:JSON.stringify({
+        coins,
+        paymentMethod,
+        paymentDetails
+      })
+    });
+
     toast('Withdrawal request submitted for admin review.');
-    $('wdCoins').value='';$('wdDetails').value='';
+
+    $('wdCoins').value='';
+    $('wdDetails').value='';
+
     await Promise.all([loadWithdrawals(),loadWallet()]);
-  }catch(e){toast(e.message);await loadWithdrawals().catch(()=>{});}finally{b.disabled=false;}
+  }catch(e){
+    toast(e.message);
+    await loadWithdrawals().catch(()=>{});
+  }finally{
+    b.disabled=false;
+  }
 };
+
+/* REFERRAL COPY */
 $('copyRefBtn').onclick=()=>copyText($('refUrl').value);
+
+/* SAVE PROFILE */
 $('saveProfileBtn').onclick=async()=>{
-  const name=$('displayName').value.trim();if(name.length<2){toast('Name must be at least 2 characters.');return;}
-  const b=$('saveProfileBtn');b.disabled=true;
-  try{await api('/api/user/profile',{method:'PATCH',body:JSON.stringify({name})});toast('Profile updated.');await loadProfile();$('hello').textContent='Welcome back, '+name+'!';$('topUser').textContent=profileData.email||name;}catch(e){toast(e.message);}finally{b.disabled=false;}
+  const name=$('displayName').value.trim();
+
+  if(name.length<2){
+    toast('Name must be at least 2 characters.');
+    return;
+  }
+
+  const b=$('saveProfileBtn');
+  b.disabled=true;
+
+  try{
+    await api('/api/user/profile',{
+      method:'PATCH',
+      body:JSON.stringify({name})
+    });
+
+    toast('Profile updated.');
+
+    await loadProfile();
+
+    $('hello').textContent='Welcome back, '+name+'!';
+    $('topUser').textContent=profileData.email||name;
+  }catch(e){
+    toast(e.message);
+  }finally{
+    b.disabled=false;
+  }
 };
+
+/* LOGOUT */
 $('logoutBtn').onclick=async()=>{
-  const b=$('logoutBtn');b.disabled=true;
-  try{await api('/api/auth/logout',{method:'POST',body:'{}'});location.href='index.html';}
-  catch(e){toast(e.message);b.disabled=false;}
+  const b=$('logoutBtn');
+  b.disabled=true;
+
+  try{
+    await api('/api/auth/logout',{
+      method:'POST',
+      body:'{}'
+    });
+
+    location.href='index.html';
+  }catch(e){
+    toast(e.message);
+    b.disabled=false;
+  }
 };
+
+/* PUBLISHED GLOBAL THEME */
 async function applyPublishedTheme(){
   const root=document.body;
+
   const apply=(theme,effect,intensity)=>{
     const t=THEME_IDS.has(theme)?theme:'gold';
     const e=EFFECT_IDS.has(effect)?effect:'auto';
     const i=INTENSITY_IDS.has(intensity)?intensity:'subtle';
-    const resolved=e==='auto'?({rain:'rain',snow:'snow',fire:'fire','cyber-neon':'cyber',gold:'gold'}[t]||'none'):e;
+
+    const resolved=e==='auto'?
+      ({
+        rain:'rain',
+        snow:'snow',
+        fire:'fire',
+        'cyber-neon':'cyber',
+        gold:'gold'
+      }[t]||'none'):
+      e;
+
     root.dataset.theme=t;
     root.dataset.effect=resolved;
     root.dataset.intensity=i;
+
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=({gold:'#090909','royal-purple':'#090713',rain:'#07111b',snow:'#091522',fire:'#160906','pure-black':'#030303','cyber-neon':'#050812'}[t]||'#090909');
+
+    if(meta){
+      meta.content=({
+        gold:'#090909',
+        'royal-purple':'#090713',
+        rain:'#07111b',
+        snow:'#091522',
+        fire:'#160906',
+        'pure-black':'#030303',
+        'cyber-neon':'#050812'
+      }[t]||'#090909');
+    }
   };
+
   try{
-    const response=await fetch(API_URL+'/api/public-settings',{credentials:'include',cache:'no-store',headers:{'Accept':'application/json'},signal:AbortSignal.timeout(4000)});
-    if(!response.ok)throw new Error('Theme settings unavailable');
+    const response=await fetch(
+      API_URL+'/api/public-settings',
+      {
+        credentials:'include',
+        cache:'no-store',
+        headers:{'Accept':'application/json'},
+        signal:AbortSignal.timeout(4000)
+      }
+    );
+
+    if(!response.ok){
+      throw new Error('Theme settings unavailable');
+    }
+
     const data=await response.json();
     const settings=data.settings||data;
-    apply(settings.theme||data.theme,settings.theme_effect||data.effect,settings.theme_intensity||data.intensity);
-  }catch(e){apply('gold','none','subtle');}
-  finally{document.documentElement.classList.add('theme-ready');}
+
+    apply(
+      settings.theme||data.theme,
+      settings.theme_effect||data.effect,
+      settings.theme_intensity||data.intensity
+    );
+  }catch(e){
+    apply('gold','none','subtle');
+  }finally{
+    document.documentElement.classList.add('theme-ready');
+  }
 }
+
+/* LIVE SYNC */
 function startLiveSync(){
   if(liveTimer)clearInterval(liveTimer);
+
   liveEnabled=true;
+
   const tick=async(force=false)=>{
-    if(!liveEnabled||liveBusy||document.visibilityState==='hidden')return;
+    if(
+      !liveEnabled||
+      liveBusy||
+      document.visibilityState==='hidden'
+    ){
+      return;
+    }
+
     const now=Date.now();
+
     const doWallet=force||now-liveWalletAt>=20000;
     const doPage=force||now-livePageAt>=30000;
+
     if(!doWallet&&!doPage)return;
+
     liveBusy=true;
+
     try{
       const jobs=[];
-      if(doWallet){jobs.push(loadWallet());liveWalletAt=now;}
+
+      if(doWallet){
+        jobs.push(loadWallet());
+        liveWalletAt=now;
+      }
+
       if(doPage){
-        const loaders={overview:null,wallet:loadWallet,missions:loadMissions,spin:loadSpin,telegram:loadTelegram,links:loadLinks,withdraw:loadWithdrawals,referrals:loadReferrals,profile:loadProfile};
+        const loaders={
+          overview:null,
+          missions:loadMissions,
+          spin:loadSpin,
+          telegram:loadTelegram,
+          links:loadLinks,
+          withdraw:loadWithdrawals,
+          referrals:loadReferrals,
+          profile:loadProfile
+        };
+
         const loader=loaders[lastActivePage];
-        if(loader&&lastActivePage!=='wallet')jobs.push(loader());
+
+        if(loader){
+          jobs.push(loader());
+        }
+
         livePageAt=now;
       }
+
       await Promise.allSettled(jobs);
-    }finally{liveBusy=false;}
+    }finally{
+      liveBusy=false;
+    }
   };
+
   liveTimer=setInterval(()=>tick(false),5000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick(true);});
+
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'){
+      tick(true);
+    }
+  });
+
   window.addEventListener('focus',()=>tick(true));
+
   tick(true);
 }
 
+/* INITIALIZE */
 async function init(){
   try{
     const me=await api('/api/auth/me');
-    if(!me.user){$('guestView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('topUser').textContent='Guest';return;}
-    const csrf=await api('/api/auth/csrf');CSRF=csrf.csrfToken||'';
-    if(!CSRF)throw new Error('Security token unavailable. Please sign in again.');
+
+    if(!me.user){
+      $('guestView').classList.remove('hidden');
+      $('logoutBtn').classList.add('hidden');
+      $('topUser').textContent='Guest';
+      return;
+    }
+
+    const csrf=await api('/api/auth/csrf');
+    CSRF=csrf.csrfToken||'';
+
+    if(!CSRF){
+      throw new Error('Security token unavailable. Please sign in again.');
+    }
+
     $('appView').classList.remove('hidden');
-    $('topUser').textContent=me.user.email||me.user.name||'Member';
-    $('hello').textContent='Welcome back, '+(me.user.name||'Member')+'!';
-    await Promise.all([loadWallet(),loadProfile()]);
+
+    $('topUser').textContent=
+      me.user.email||me.user.name||'Member';
+
+    $('hello').textContent=
+      'Welcome back, '+(me.user.name||'Member')+'!';
+
+    await Promise.all([
+      loadWallet(),
+      loadProfile()
+    ]);
+
     startLiveSync();
+
   }catch(e){
-    $('guestView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('topUser').textContent='Guest';
+    $('guestView').classList.remove('hidden');
+    $('logoutBtn').classList.add('hidden');
+    $('topUser').textContent='Guest';
     toast(e.message);
   }
 }
+
+/* THEME FIRST, THEN AUTHENTICATED APP */
 applyPublishedTheme().finally(()=>init());
+
 </script>
 </body>
 </html>
