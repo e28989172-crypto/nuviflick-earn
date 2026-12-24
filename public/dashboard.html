@@ -829,182 +829,297 @@ body[data-intensity="high"]{--effect-opacity:.27}
 
   <main class="main">
 
-    <!-- DASHBOARD -->
-    <section class="section active" id="page-overview">
-      <div class="welcome">
-        <h1 id="hello">Welcome back!</h1>
-        <p>Your NUVIFLICK EARN workspace at a glance.</p>
-      </div>
+    
+<!-- DASHBOARD -->
+<section class="section active" id="page-overview">
+  <div class="welcome">
+    <h1 id="hello">Welcome back!</h1>
+    <p>Your NUVIFLICK EARN workspace at a glance.</p>
+  </div>
 
-      <div class="card">
-        <div class="sectionhead">
-          <h2 class="paneltitle" style="margin:0">Recent Wallet Activity</h2>
-          <span class="live-indicator">UPDATED</span>
-        </div>
-        <div class="tablewrap" id="recentTx">
-          <div class="muted">Loading wallet activity…</div>
-        </div>
-      </div>
+  <div class="card">
+    <div class="sectionhead">
+      <h2 class="paneltitle" style="margin:0">Recent Wallet Activity</h2>
+      <span class="live-indicator">UPDATED</span>
+    </div>
+    <div class="tablewrap" id="recentTx">
+      <div class="muted">Loading wallet activity…</div>
+    </div>
+  </div>
+</section>
 
-      <div class="card" style="margin-top:14px">
-        <h2 class="paneltitle">Explore NUVIFLICK EARN</h2>
-        <p class="muted small">Complete available earning activities, verify your Telegram membership, create short links and manage your withdrawals.</p>
-        <div class="row">
-          <button class="btn" type="button" data-goto="missions">Explore Missions</button>
-          <button class="btn secondary" type="button" data-goto="spin">Open Spin Wheel</button>
-        </div>
-        <div class="quick-tools">
-          <button class="btn secondary" type="button" data-goto="telegram">Telegram Verification</button>
-          <button class="btn secondary" type="button" data-goto="withdraw">Withdraw Coins</button>
-          <button class="btn secondary" type="button" data-goto="referrals">Referrals</button>
-          <button class="btn secondary" type="button" data-goto="profile">My Profile</button>
-        </div>
-      </div>
-    </section>
 
-    <!-- WALLET HISTORY -->
-    <section class="section" id="page-wallet">
-      <div class="welcome"><h1>My Wallet</h1><p>Track your coin balance and wallet transactions.</p></div>
-      <div class="grid">
-        <div class="stat"><span>Available balance</span><strong id="walletBalance">—</strong></div>
-        <div class="stat"><span>Total transactions</span><strong id="walletTxCount">—</strong></div>
-      </div>
-      <div class="card">
-        <div class="sectionhead"><h2 class="paneltitle">Wallet &amp; Transaction History</h2><span class="live-indicator">LIVE</span></div>
-        <div class="tablewrap" id="walletHistory"><div class="muted">Loading wallet history…</div></div>
-      </div>
-    </section>
+<!-- WALLET HISTORY -->
+<section class="section" id="page-wallet">
 
-    <!-- MISSIONS -->
-    <section class="section" id="page-missions">
-      <div class="sectionhead">
-        <h2>Earn Coins</h2>
-        <button class="btn secondary" type="button" data-refresh="missions">Refresh</button>
-      </div>
-      <div class="notice">
-        Complete available missions. Rewards are credited only after the server's configured verification process. Signup bonus is a one-time reward; daily login reward appears only when enabled by admin.
-      </div>
-      <div id="loginRewardBox"></div>
-      <div id="missionList">Loading missions…</div>
-      <div class="card" style="margin-top:14px">
-        <h3 class="paneltitle">My Mission Submissions</h3>
-        <div class="tablewrap" id="missionHistory">Loading…</div>
-      </div>
-    </section>
+  <div class="welcome">
+    <h1>My Wallet</h1>
+    <p>Track your coin balance and wallet transactions.</p>
+  </div>
 
-    <!-- SPIN -->
-    <section class="section" id="page-spin">
-      <div class="sectionhead">
-        <h2>Spin Wheel</h2>
-        <button class="btn secondary" type="button" data-refresh="spin">Refresh</button>
-      </div>
-      <div class="card" style="text-align:center">
-        <p class="muted small">The server securely selects the result. The wheel animation is only a visual effect.</p>
+  <div class="grid">
+    <div class="stat">
+      <span>Available balance</span>
+      <strong id="walletBalance">—</strong>
+    </div>
+    <div class="stat">
+      <span>Total transactions</span>
+      <strong id="walletTxCount">—</strong>
+    </div>
+  </div>
 
-        <div class="wheel-stage">
-          <span class="wheel-pointer" aria-hidden="true"></span>
-          <div class="wheel" id="wheel" role="img" aria-label="Prize wheel">
-            <span class="wheel-center">NF</span>
-          </div>
-        </div>
+  <!-- WALLET SERVICES -->
+  <div class="card wallet-shortcuts">
+    <h2 class="paneltitle">Wallet Services</h2>
+    <p class="muted small">Manage your withdrawals and referral earnings.</p>
 
-        <p id="spinMeta" class="muted">Loading spin status…</p>
-        <p id="spinPrizes" class="small muted"></p>
-        <button class="btn" id="spinBtn" type="button" disabled>Spin Now</button>
-        <p id="spinResult" aria-live="polite"></p>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3 class="paneltitle">Spin History</h3>
-        <div class="tablewrap" id="spinHistory">Loading…</div>
-      </div>
-    </section>
+    <div class="row">
+      <button class="btn" type="button" data-goto="withdraw">
+        ₹ Withdraw Coins
+      </button>
 
-    <!-- TELEGRAM -->
-    <section class="section" id="page-telegram">
-      <div class="sectionhead">
-        <h2>Telegram Verification</h2>
-        <button class="btn secondary" type="button" data-refresh="telegram">Refresh</button>
-      </div>
-      <div class="notice">
-        Link your own Telegram account using the official bot deep-link. Then join required channels and verify membership. Direct Telegram ID linking is not supported.
-      </div>
-      <div class="card">
-        <h3 class="paneltitle">Telegram Account</h3>
-        <p id="tgLinkStatus" class="muted">Checking Telegram link…</p>
-        <button class="btn" type="button" id="tgGenCodeBtn">Generate Secure Link Code</button>
-        <div id="tgCodeBox" class="small" style="margin-top:12px"></div>
-        <p class="muted small">The one-time code expires. Open the bot link and press Start to complete account ownership verification.</p>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3 class="paneltitle">Required Channels & Membership</h3>
-        <div id="tgChannels">Loading channels…</div>
-      </div>
-    </section>
+      <button class="btn secondary" type="button" data-goto="referrals">
+        ♧ Referrals
+      </button>
+    </div>
+  </div>
 
-    <!-- SHORT LINKS -->
-    <section class="section" id="page-links">
-      <div class="sectionhead">
-        <h2>My Short Links</h2>
-        <button class="btn secondary" type="button" data-refresh="links">Refresh</button>
-      </div>
-      <div class="card">
-        <h3 class="paneltitle">Create a Short Link</h3>
-        <label for="linkDest">Destination URL</label>
-        <input id="linkDest" type="url" inputmode="url" placeholder="https://example.com">
-        <label for="linkTitle">Link title (optional)</label>
-        <input id="linkTitle" maxlength="120" placeholder="My website link">
-        <button class="btn" style="margin-top:13px" id="createLinkBtn" type="button">Create Short Link</button>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3 class="paneltitle">Your Links</h3>
-        <div class="tablewrap" id="linksTable">Loading…</div>
-      </div>
-    </section>
+  <div class="card" style="margin-top:14px">
+    <div class="sectionhead">
+      <h2 class="paneltitle">Wallet &amp; Transaction History</h2>
+      <span class="live-indicator">LIVE</span>
+    </div>
+    <div class="tablewrap" id="walletHistory">
+      <div class="muted">Loading wallet history…</div>
+    </div>
+  </div>
 
-    <!-- WITHDRAW -->
-    <section class="section" id="page-withdraw">
-      <div class="sectionhead">
-        <h2>Withdraw Coins</h2>
-        <button class="btn secondary" type="button" data-refresh="withdraw">Refresh</button>
+</section>
+
+
+<!-- MISSIONS / EARN -->
+<section class="section" id="page-missions">
+
+  <div class="sectionhead">
+    <h2>Earn Coins</h2>
+    <button class="btn secondary" type="button" data-refresh="missions">
+      Refresh
+    </button>
+  </div>
+
+  <!-- TELEGRAM SHORTCUT -->
+  <div class="card earn-shortcuts">
+    <h3 class="paneltitle">More Ways to Earn</h3>
+    <p class="muted small">
+      Verify your Telegram account and complete required channel memberships to unlock available rewards.
+    </p>
+
+    <button class="btn secondary" type="button" data-goto="telegram">
+      ✈ Telegram Verification
+    </button>
+  </div>
+
+  <div class="notice">
+    Complete available missions. Rewards are credited only after the server's configured verification process. Signup bonus is a one-time reward; daily login reward appears only when enabled by admin.
+  </div>
+
+  <div id="loginRewardBox"></div>
+
+  <div id="missionList">Loading missions…</div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 class="paneltitle">My Mission Submissions</h3>
+    <div class="tablewrap" id="missionHistory">Loading…</div>
+  </div>
+
+</section>
+
+
+<!-- SPIN -->
+<section class="section" id="page-spin">
+
+  <div class="sectionhead">
+    <h2>Spin Wheel</h2>
+    <button class="btn secondary" type="button" data-refresh="spin">
+      Refresh
+    </button>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <p class="muted small">
+      The server securely selects the result. The wheel animation is only a visual effect.
+    </p>
+
+    <div class="wheel-stage">
+      <span class="wheel-pointer" aria-hidden="true"></span>
+      <div class="wheel" id="wheel" role="img" aria-label="Prize wheel">
+        <span class="wheel-center">NF</span>
       </div>
-      <div class="notice">
-        Withdrawal requests are reviewed manually by the NUVIFLICK EARN admin. Submitting a request does not mean it has been approved or paid. Pending, approved and paid requests count toward today's redemption cap.
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div class="statlabel">Available Coins</div>
-          <div class="statvalue" id="wdAvailable">—</div>
-        </div>
-        <div class="card">
-          <div class="statlabel">Minimum</div>
-          <div class="statvalue" id="wdMinimum">—</div>
-        </div>
-        <div class="card">
-          <div class="statlabel">Maximum per request</div>
-          <div class="statvalue" id="wdMaximum">—</div>
-        </div>
-        <div class="card">
-          <div class="statlabel">Daily cap remaining</div>
-          <div class="statvalue" id="wdRemaining">—</div>
-          <div class="statnote" id="wdCapNote">—</div>
-        </div>
-      </div>
-      <div class="card">
-        <h3 class="paneltitle">New Withdrawal Request</h3>
-        <label for="wdCoins">Coins to withdraw</label>
-        <input id="wdCoins" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter coin amount">
-        <label for="wdMethod">Payment method</label>
-        <select id="wdMethod"><option value="">Loading methods…</option></select>
-        <label for="wdDetails">Payment details (e.g. UPI ID)</label>
-        <input id="wdDetails" maxlength="1000" autocomplete="off" placeholder="yourname@upi">
-        <p class="muted small" id="wdEstimate">Enter coins to see estimated amount.</p>
-        <button class="btn" id="withdrawBtn" type="button">Submit Request</button>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3 class="paneltitle">My Withdrawal Requests</h3>
-        <div class="tablewrap" id="withdrawTable">Loading…</div>
-      </div>
-    </section>
+    </div>
+
+    <p id="spinMeta" class="muted">Loading spin status…</p>
+    <p id="spinPrizes" class="small muted"></p>
+
+    <button class="btn" id="spinBtn" type="button" disabled>
+      Spin Now
+    </button>
+
+    <p id="spinResult" aria-live="polite"></p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 class="paneltitle">Spin History</h3>
+    <div class="tablewrap" id="spinHistory">Loading…</div>
+  </div>
+
+</section>
+
+
+<!-- TELEGRAM -->
+<section class="section" id="page-telegram">
+
+  <div class="sectionhead">
+    <h2>Telegram Verification</h2>
+    <button class="btn secondary" type="button" data-refresh="telegram">
+      Refresh
+    </button>
+  </div>
+
+  <div class="notice">
+    Link your own Telegram account using the official bot deep-link. Then join required channels and verify membership. Direct Telegram ID linking is not supported.
+  </div>
+
+  <div class="card">
+    <h3 class="paneltitle">Telegram Account</h3>
+
+    <p id="tgLinkStatus" class="muted">
+      Checking Telegram link…
+    </p>
+
+    <button class="btn" type="button" id="tgGenCodeBtn">
+      Generate Secure Link Code
+    </button>
+
+    <div id="tgCodeBox" class="small" style="margin-top:12px"></div>
+
+    <p class="muted small">
+      The one-time code expires. Open the bot link and press Start to complete account ownership verification.
+    </p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 class="paneltitle">Required Channels &amp; Membership</h3>
+    <div id="tgChannels">Loading channels…</div>
+  </div>
+
+</section>
+
+
+<!-- SHORT LINKS -->
+<section class="section" id="page-links">
+
+  <div class="sectionhead">
+    <h2>My Short Links</h2>
+    <button class="btn secondary" type="button" data-refresh="links">
+      Refresh
+    </button>
+  </div>
+
+  <div class="card">
+    <h3 class="paneltitle">Create a Short Link</h3>
+
+    <label for="linkDest">Destination URL</label>
+    <input id="linkDest" type="url" inputmode="url"
+      placeholder="https://example.com">
+
+    <label for="linkTitle">Link title (optional)</label>
+    <input id="linkTitle" maxlength="120"
+      placeholder="My website link">
+
+    <button class="btn" style="margin-top:13px"
+      id="createLinkBtn" type="button">
+      Create Short Link
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 class="paneltitle">Your Links</h3>
+    <div class="tablewrap" id="linksTable">Loading…</div>
+  </div>
+
+</section>
+
+
+<!-- WITHDRAW -->
+<section class="section" id="page-withdraw">
+
+  <div class="sectionhead">
+    <h2>Withdraw Coins</h2>
+    <button class="btn secondary" type="button" data-refresh="withdraw">
+      Refresh
+    </button>
+  </div>
+
+  <div class="notice">
+    Withdrawal requests are reviewed manually by the NUVIFLICK EARN admin. Submitting a request does not mean it has been approved or paid. Pending, approved and paid requests count toward today's redemption cap.
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="statlabel">Available Coins</div>
+      <div class="statvalue" id="wdAvailable">—</div>
+    </div>
+
+    <div class="card">
+      <div class="statlabel">Minimum</div>
+      <div class="statvalue" id="wdMinimum">—</div>
+    </div>
+
+    <div class="card">
+      <div class="statlabel">Maximum per request</div>
+      <div class="statvalue" id="wdMaximum">—</div>
+    </div>
+
+    <div class="card">
+      <div class="statlabel">Daily cap remaining</div>
+      <div class="statvalue" id="wdRemaining">—</div>
+      <div class="statnote" id="wdCapNote">—</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3 class="paneltitle">New Withdrawal Request</h3>
+
+    <label for="wdCoins">Coins to withdraw</label>
+    <input id="wdCoins" type="number" min="1" step="1"
+      inputmode="numeric" placeholder="Enter coin amount">
+
+    <label for="wdMethod">Payment method</label>
+    <select id="wdMethod">
+      <option value="">Loading methods…</option>
+    </select>
+
+    <label for="wdDetails">Payment details (e.g. UPI ID)</label>
+    <input id="wdDetails" maxlength="1000"
+      autocomplete="off" placeholder="yourname@upi">
+
+    <p class="muted small" id="wdEstimate">
+      Enter coins to see estimated amount.
+    </p>
+
+    <button class="btn" id="withdrawBtn" type="button">
+      Submit Request
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 class="paneltitle">My Withdrawal Requests</h3>
+    <div class="tablewrap" id="withdrawTable">Loading…</div>
+  </div>
+
+</section>
 
     <!-- REFERRALS -->
     <section class="section" id="page-referrals">
