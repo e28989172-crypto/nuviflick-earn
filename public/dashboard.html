@@ -1596,10 +1596,101 @@ document.querySelectorAll('[data-refresh]').forEach(b=>{
 });
 
 /* WALLET DATA — ONLY RECENT ACTIVITY IS DISPLAYED */
+/* HOMEPAGE WALLET OVERVIEW + RECENT ACTIVITY */
 async function loadWallet(){
   const d=await api('/api/user/transactions?limit=100');
+
   walletData=d.wallet||{};
+  const wallet=walletData;
   const tx=Array.isArray(d.transactions)?d.transactions:[];
+
+  const pick=(...keys)=>{
+    for(const key of keys){
+      if(wallet[key]!==undefined && wallet[key]!==null){
+        return Number(wallet[key])||0;
+      }
+    }
+    return null;
+  };
+
+  const available=pick(
+    'availableCoins','available_coins','balance'
+  );
+
+  const pending=pick(
+    'pendingCoins','pending_coins'
+  );
+
+  const total=pick(
+    'totalCoins','totalBalance','total_coins','total_balance'
+  );
+
+  const lifetime=pick(
+    'lifetimeEarned','lifetime_earned',
+    'totalEarned','total_earned'
+  );
+
+  const today= new Date().toDateString();
+
+  let earnedToday=0;
+  let redeemedToday=0;
+
+  tx.forEach(t=>{
+    let raw=t.created_at||t.createdAt||t.created;
+
+    if(typeof raw==='number' && raw<1000000000000){
+      raw=raw*1000;
+    }
+
+    const date=new Date(raw);
+
+    if(!raw || isNaN(date.getTime()) ||
+       date.toDateString()!==today) return;
+
+    const amount=Number(t.amount)||0;
+
+    if(amount>0) earnedToday+=amount;
+    if(amount<0) redeemedToday+=Math.abs(amount);
+  });
+
+  const serverEarned=pick(
+    'earnedToday','earned_today'
+  );
+
+  const serverRedeemed=pick(
+    'todayRedeemed','today_redeemed','redeemedToday'
+  );
+
+  if(serverEarned!==null) earnedToday=serverEarned;
+  if(serverRedeemed!==null) redeemedToday=serverRedeemed;
+
+  const totalValue=total!==null
+    ?total
+    :(available!==null && pending!==null
+      ?available+pending
+      :available);
+
+  const setValue=(id,value)=>{
+    const el=$(id);
+    if(el) el.textContent=value===null
+      ?'—'
+      :num(value);
+  };
+
+  setValue('homeTotalBalance',totalValue);
+  setValue('homeAvailableCoins',available);
+  setValue('homePendingCoins',pending);
+  setValue('homeLifetimeEarned',lifetime);
+  setValue('homeEarnedToday',earnedToday);
+  setValue('homeRedeemedToday',redeemedToday);
+
+  const max=Math.max(earnedToday,redeemedToday,1);
+
+  $('homeEarnedBar').style.width=
+    Math.min(100,(earnedToday/max)*100)+'%';
+
+  $('homeRedeemedBar').style.width=
+    Math.min(100,(redeemedToday/max)*100)+'%';
 
   $('recentTx').innerHTML=table(
     ['Date','Activity','Coins'],
