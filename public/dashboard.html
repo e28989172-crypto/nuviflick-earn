@@ -995,6 +995,74 @@ body[data-intensity="high"]{--effect-opacity:.27}
     <h1 id="hello">Welcome back!</h1>
     <p>Your NUVIFLICK EARN workspace at a glance.</p>
   </div>
+    <!-- HOMEPAGE WALLET OVERVIEW -->
+  <div class="wallet-overview">
+
+    <h2>NUVIFLICK EARN — Wallet Overview</h2>
+
+    <div class="wallet-stat-grid">
+
+      <div class="wallet-stat-card">
+        <div class="wallet-stat-icon">👛</div>
+        <div class="wallet-stat-label">Total Balance</div>
+        <div class="wallet-stat-value" id="homeTotalBalance">—</div>
+        <div class="wallet-stat-note">Total coins</div>
+      </div>
+
+      <div class="wallet-stat-card">
+        <div class="wallet-stat-icon">🪙</div>
+        <div class="wallet-stat-label">Available Coins</div>
+        <div class="wallet-stat-value" id="homeAvailableCoins">—</div>
+        <div class="wallet-stat-note">Ready to use</div>
+      </div>
+
+      <div class="wallet-stat-card">
+        <div class="wallet-stat-icon">🕒</div>
+        <div class="wallet-stat-label">Pending Coins</div>
+        <div class="wallet-stat-value" id="homePendingCoins">—</div>
+        <div class="wallet-stat-note">Under review</div>
+      </div>
+
+      <div class="wallet-stat-card">
+        <div class="wallet-stat-icon">📈</div>
+        <div class="wallet-stat-label">Lifetime Earned</div>
+        <div class="wallet-stat-value" id="homeLifetimeEarned">—</div>
+        <div class="wallet-stat-note">Total earnings</div>
+      </div>
+
+    </div>
+
+    <div class="wallet-progress">
+
+      <h3>Daily Earning Progress</h3>
+
+      <div class="wallet-progress-item">
+        <div class="wallet-progress-head">
+          <span>Earned Today</span>
+          <span id="homeEarnedToday">—</span>
+        </div>
+        <div class="wallet-progress-track">
+          <div class="wallet-progress-fill" id="homeEarnedBar"></div>
+        </div>
+      </div>
+
+      <div class="wallet-progress-item">
+        <div class="wallet-progress-head">
+          <span>Redeemed Today</span>
+          <span id="homeRedeemedToday">—</span>
+        </div>
+        <div class="wallet-progress-track">
+          <div class="wallet-progress-fill" id="homeRedeemedBar"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="wallet-conversion">
+      Conversion Rate: 1,000 Coins = ₹20
+    </p>
+
+  </div>
 
   <div class="card">
     <div class="sectionhead">
