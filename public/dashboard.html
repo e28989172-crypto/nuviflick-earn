@@ -1381,8 +1381,12 @@ function showPage(page){
 
 window.showPage=showPage;
 
-document.querySelectorAll('.navbtn,.bottom-navbtn').forEach(b=>{
-  b.addEventListener('click',()=>showPage(b.dataset.page));
+document.querySelectorAll(
+  '.navbtn,.bottom-navbtn,.header-profile'
+).forEach(b=>{
+  b.addEventListener('click',()=>{
+    showPage(b.dataset.page);
+  });
 });
 
 document.querySelectorAll('[data-goto]').forEach(b=>{
