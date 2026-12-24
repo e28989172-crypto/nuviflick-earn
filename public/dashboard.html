@@ -760,6 +760,32 @@ body[data-intensity="high"]{--effect-opacity:.27}
     transition-duration:.01ms!important;
   }
 }
+
+
+/* PREMIUM GOLD ICONS AND MOBILE APP NAVIGATION */
+.navicon{display:grid!important;place-items:center;width:25px!important;height:25px;flex:0 0 25px!important}
+.navicon svg,.bottom-navbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.navbtn{min-height:46px}
+.navbtn.active{color:var(--gold);background:linear-gradient(110deg,#f5c76b22,#f5c76b08);box-shadow:inset 0 0 0 1px #f5c76b22}
+.bottom-nav{display:none}
+.quick-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.quick-tools .btn{font-size:12px;padding:9px 11px}
+.topright{display:none!important}
+.userpill{display:none!important}
+.topin{justify-content:flex-start}
+@media(max-width:850px){
+ .side{display:none!important}
+ .wrap{display:block;margin:12px auto 0;padding-bottom:108px}
+ .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1500;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,#000);border-top:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));box-shadow:0 -10px 32px #0007;backdrop-filter:blur(18px)}
+ .bottom-navbtn{border:0;background:transparent;color:var(--muted);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px 2px;font-size:11px;font-weight:800}
+ .bottom-navbtn svg{width:23px;height:23px}
+ .bottom-navbtn.active{color:var(--gold)}
+ .bottom-navbtn.active svg{filter:drop-shadow(0 0 6px #f5c76b66)}
+ .topin{min-height:62px}
+ .userpill{display:none!important}
+ .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+
 </style>
 </head>
 
@@ -771,11 +797,7 @@ body[data-intensity="high"]{--effect-opacity:.27}
       <div class="logo">N</div>
       <div>NUVIFLICK EARN<small>SMART LINKS · BETTER REWARDS</small></div>
     </div>
-    <div class="topright">
-      <span class="live-indicator">LIVE SYNC</span>
-      <span class="userpill" id="topUser">Checking account…</span>
-      <button class="btn secondary" id="logoutBtn" type="button">Logout</button>
-    </div>
+    <span class="userpill" id="topUser" aria-hidden="true">Checking account…</span>
   </div>
 </header>
 
@@ -794,14 +816,15 @@ body[data-intensity="high"]{--effect-opacity:.27}
 <div class="wrap hidden" id="appView">
 
   <aside class="side" aria-label="Dashboard navigation">
-    <button class="navbtn active" data-page="overview"><span>⌂</span>Dashboard</button>
-    <button class="navbtn" data-page="missions"><span>✦</span>Earn Coins</button>
-    <button class="navbtn" data-page="spin"><span>◎</span>Spin Wheel</button>
-    <button class="navbtn" data-page="telegram"><span>➤</span>Telegram</button>
-    <button class="navbtn" data-page="links"><span>↗</span>My Links</button>
-    <button class="navbtn" data-page="withdraw"><span>₹</span>Withdraw</button>
-    <button class="navbtn" data-page="referrals"><span>♧</span>Referrals</button>
-    <button class="navbtn" data-page="profile"><span>●</span>Profile</button>
+    <button class="navbtn active" data-page="overview"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span>Home</button>
+    <button class="navbtn" data-page="missions"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 6.2L21 10l-6.8 1.8L12 18l-2.2-6.2L3 10l6.8-1.8z"/></svg></span>Earn</button>
+    <button class="navbtn" data-page="spin"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M20.5 12h-6M12 20.5v-6M3.5 12h6"/></svg></span>Spin</button>
+    <button class="navbtn" data-page="links"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>Links</button>
+    <button class="navbtn" data-page="wallet"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H20v16H5.5A2.5 2.5 0 0 1 3 17.5zM3 8h17"/></svg></span>Wallet</button>
+    <button class="navbtn" data-page="telegram"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.7-7.1L3 10.2zM10.1 13.9l4.5-4.5"/></svg></span>Telegram</button>
+    <button class="navbtn" data-page="withdraw"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6.5c0-2-2.2-3-5-3s-5 1.2-5 3 1.7 3 5 4 5 2 5 4-2 4-5 4-5-1.3-5-3.5"/></svg></span>Withdraw</button>
+    <button class="navbtn" data-page="referrals"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.5 2.5-5.5 6.5-5.5s6.1 2 6.5 5.5M17 5.5a3.5 3.5 0 0 1 0 6.8M17 15c2.7.3 4.2 2 4.5 5"/></svg></span>Referrals</button>
+    <button class="navbtn" data-page="profile"><span class="navicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.5 3.2-7 8-7s7.5 2.5 8 7"/></svg></span>Profile</button>
   </aside>
 
   <main class="main">
@@ -830,6 +853,25 @@ body[data-intensity="high"]{--effect-opacity:.27}
           <button class="btn" type="button" data-goto="missions">Explore Missions</button>
           <button class="btn secondary" type="button" data-goto="spin">Open Spin Wheel</button>
         </div>
+        <div class="quick-tools">
+          <button class="btn secondary" type="button" data-goto="telegram">Telegram Verification</button>
+          <button class="btn secondary" type="button" data-goto="withdraw">Withdraw Coins</button>
+          <button class="btn secondary" type="button" data-goto="referrals">Referrals</button>
+          <button class="btn secondary" type="button" data-goto="profile">My Profile</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLET HISTORY -->
+    <section class="section" id="page-wallet">
+      <div class="welcome"><h1>My Wallet</h1><p>Track your coin balance and wallet transactions.</p></div>
+      <div class="grid">
+        <div class="stat"><span>Available balance</span><strong id="walletBalance">—</strong></div>
+        <div class="stat"><span>Total transactions</span><strong id="walletTxCount">—</strong></div>
+      </div>
+      <div class="card">
+        <div class="sectionhead"><h2 class="paneltitle">Wallet &amp; Transaction History</h2><span class="live-indicator">LIVE</span></div>
+        <div class="tablewrap" id="walletHistory"><div class="muted">Loading wallet history…</div></div>
       </div>
     </section>
 
@@ -1022,12 +1064,23 @@ body[data-intensity="high"]{--effect-opacity:.27}
         <div id="profileStatus" class="muted">—</div>
         <label>Referral code</label>
         <div id="profileRef" class="muted">—</div>
-        <button class="btn" id="saveProfileBtn" type="button" style="margin-top:15px">Save Profile</button>
+        <div class="row" style="margin-top:15px">
+          <button class="btn" id="saveProfileBtn" type="button">Save Profile</button>
+          <button class="btn secondary" id="logoutBtn" type="button">Log Out</button>
+        </div>
       </div>
     </section>
 
   </main>
 </div>
+
+<nav class="bottom-nav" aria-label="Primary navigation">
+  <button class="bottom-navbtn active" data-page="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+  <button class="bottom-navbtn" data-page="missions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 6.2L21 10l-6.8 1.8L12 18l-2.2-6.2L3 10l6.8-1.8z"/></svg><span>Earn</span></button>
+  <button class="bottom-navbtn" data-page="spin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M20.5 12h-6M12 20.5v-6M3.5 12h6"/></svg><span>Spin</span></button>
+  <button class="bottom-navbtn" data-page="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Links</span></button>
+  <button class="bottom-navbtn" data-page="wallet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H20v16H5.5A2.5 2.5 0 0 1 3 17.5zM3 8h17"/></svg><span>Wallet</span></button>
+</nav>
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
@@ -1048,6 +1101,7 @@ let lastActivePage='overview';
 let liveWalletAt=0;
 let livePageAt=0;
 let liveTimer=null;
+let liveListenersBound=false;
 let spinInProgress=false;
 
 const THEME_IDS=new Set([
@@ -1138,7 +1192,7 @@ async function api(path,options={}){
 /* NAVIGATION */
 function showPage(page){
   const allowed=[
-    'overview','missions','spin','telegram',
+    'overview','wallet','missions','spin','telegram',
     'links','withdraw','referrals','profile'
   ];
 
@@ -1150,11 +1204,12 @@ function showPage(page){
     s.classList.toggle('active',s.id==='page-'+page);
   });
 
-  document.querySelectorAll('.navbtn').forEach(b=>{
+  document.querySelectorAll('.navbtn,.bottom-navbtn').forEach(b=>{
     b.classList.toggle('active',b.dataset.page===page);
   });
 
   const loaders={
+    wallet:loadWalletHistory,
     missions:loadMissions,
     spin:loadSpin,
     telegram:loadTelegram,
@@ -1182,7 +1237,7 @@ function showPage(page){
 
 window.showPage=showPage;
 
-document.querySelectorAll('.navbtn').forEach(b=>{
+document.querySelectorAll('.navbtn,.bottom-navbtn').forEach(b=>{
   b.addEventListener('click',()=>showPage(b.dataset.page));
 });
 
@@ -1198,7 +1253,7 @@ document.querySelectorAll('[data-refresh]').forEach(b=>{
 async function loadWallet(){
   const d=await api('/api/user/transactions?limit=100');
   walletData=d.wallet||{};
-  const tx=d.transactions||[];
+  const tx=Array.isArray(d.transactions)?d.transactions:[];
 
   $('recentTx').innerHTML=table(
     ['Date','Activity','Coins'],
@@ -1219,6 +1274,23 @@ async function loadWallet(){
   }
 }
 
+/* FULL WALLET HISTORY */
+async function loadWalletHistory(){
+  const d=await api('/api/user/transactions?limit=100');
+  const wallet=d.wallet||{};
+  const tx=Array.isArray(d.transactions)?d.transactions:[];
+  $('walletBalance').textContent=num(wallet.availableCoins??wallet.balance??0)+' coins';
+  $('walletTxCount').textContent=num(tx.length);
+  $('walletHistory').innerHTML=table(
+    ['Date','Activity','Coins','Status'],
+    tx.map(t=>'<tr><td>'+esc(dateFmt(t.created_at))+'</td>'+
+      '<td>'+esc(t.reason||t.type||'Wallet activity')+'</td>'+
+      '<td style="font-weight:800;color:'+(Number(t.amount)>=0?'#55d6a2':'#ff879a')+'">'+
+      (Number(t.amount)>0?'+':'')+num(t.amount)+'</td>'+
+      '<td>'+badge(t.status||'Completed')+'</td></tr>')
+  );
+}
+
 /* PROFILE */
 async function loadProfile(){
   const d=await api('/api/user/profile');
@@ -1230,8 +1302,9 @@ async function loadProfile(){
   $('profileStatus').innerHTML=badge(profileData.status);
   $('profileRef').textContent=profileData.referralCode||'—';
 
-  if(profileData.picture){
-    $('avatar').src=profileData.picture;
+  const pictureUrl=String(profileData.picture||'');
+  if(pictureUrl && /^https:\/\//i.test(pictureUrl)){
+    $('avatar').src=pictureUrl;
     $('avatar').classList.remove('hidden');
   }else{
     $('avatar').removeAttribute('src');
@@ -1557,8 +1630,10 @@ async function loadTelegram(){
 
   $('tgChannels').innerHTML=channels.length?
     channels.map(c=>{
-      const join=c.inviteUrl?
-        '<a class="btn secondary" href="'+esc(c.inviteUrl)+
+      const invite=String(c.inviteUrl||'');
+      const safeInvite=/^https:\/\//i.test(invite)?invite:'';
+      const join=safeInvite?
+        '<a class="btn secondary" href="'+esc(safeInvite)+
         '" target="_blank" rel="noopener noreferrer">Join channel</a>':
         '';
 
@@ -1620,8 +1695,10 @@ $('tgGenCodeBtn').onclick=async()=>{
       body:'{}'
     });
 
-    const link=r.deepLinkUrl?
-      '<p><a class="btn" href="'+esc(r.deepLinkUrl)+
+    const deepLink=String(r.deepLinkUrl||'');
+    const safeDeepLink=/^https:\/\//i.test(deepLink)?deepLink:'';
+    const link=safeDeepLink?
+      '<p><a class="btn" href="'+esc(safeDeepLink)+
       '" target="_blank" rel="noopener noreferrer">Open Telegram Bot</a></p>':
       '';
 
@@ -1736,7 +1813,7 @@ function updateWithdrawalLimits(c,w){
 
 $('wdCoins').addEventListener('input',()=>{
   const coins=Number($('wdCoins').value);
-  const rate=Number(withdrawalConfig?.coinsPerRupee||50);
+  const rate=Math.max(1,Number(withdrawalConfig?.coinsPerRupee)||50);
   const max=Number($('wdCoins').max||0);
 
   if(coins>0){
@@ -2058,6 +2135,7 @@ function startLiveSync(){
       if(doPage){
         const loaders={
           overview:null,
+          wallet:loadWalletHistory,
           missions:loadMissions,
           spin:loadSpin,
           telegram:loadTelegram,
@@ -2084,14 +2162,13 @@ function startLiveSync(){
 
   liveTimer=setInterval(()=>tick(false),5000);
 
-  document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='visible'){
-      tick(true);
-    }
-  });
-
-  window.addEventListener('focus',()=>tick(true));
-
+  if(!liveListenersBound){
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible')tick(true);
+    });
+    window.addEventListener('focus',()=>tick(true));
+    liveListenersBound=true;
+  }
   tick(true);
 }
 
